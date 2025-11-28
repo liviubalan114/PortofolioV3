@@ -1,0 +1,28 @@
+---
+// Imports
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+// Get all projects
+const projects: CollectionEntry<"projects">[] = await getCollection("projects");
+---
+
+<BaseLayout title="Projects - My Portfolio">
+    <h1>Devine Projects</h1>
+    <p>My development and design work</p>
+
+    <ul>
+        {
+            projects.map((project) => (
+                <li>
+                    <a href={`/projects/${project.slug}`}>
+                        <h2>{project.data.title}</h2>
+                        <p>{project.data.description}</p>
+                        <time>{project.data.date}</time>
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+</BaseLayout>

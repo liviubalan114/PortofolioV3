@@ -1,0 +1,94 @@
+---
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const { title, description = "My Portfolio" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="description" content={description} />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/projects">Projects</a>
+                <a href="/art">Art</a>
+            </nav>
+        </header>
+
+        <main>
+            <slot />
+        </main>
+
+        <footer>
+            <p>&copy; 2025 My Portfolio</p>
+        </footer>
+    </body>
+</html>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family:
+            system-ui,
+            -apple-system,
+            sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: #fff;
+    }
+
+    header {
+        background: #2c3e50;
+        padding: 1rem;
+    }
+
+    nav {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        background: #34495e;
+        border-radius: 4px;
+        font-size: 0.9rem;
+    }
+
+    nav a:hover {
+        background: #1abc9c;
+    }
+
+    main {
+        padding: 2rem 1rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    footer {
+        background: #2c3e50;
+        color: white;
+        text-align: center;
+        padding: 1rem;
+        margin-top: 2rem;
+    }
+</style>

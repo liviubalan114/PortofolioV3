@@ -1,0 +1,28 @@
+---
+// Imports
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+// Get all art pieces
+const artworks: CollectionEntry<"art">[] = await getCollection("art");
+---
+
+<BaseLayout title="Art - My Portfolio">
+    <h1>Art School Work</h1>
+    <p>My artistic creations</p>
+
+    <ul>
+        {
+            artworks.map((art) => (
+                <li>
+                    <a href={`/art/${art.slug}`}>
+                        <h2>{art.data.title}</h2>
+                        <p>{art.data.description}</p>
+                        <time>{art.data.date}</time>
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+</BaseLayout>

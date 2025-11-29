@@ -1,0 +1,30 @@
+---
+// Imports
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+// Get static paths for all art pieces
+export async function getStaticPaths() {
+    const artworks: CollectionEntry<"art">[] = await getCollection("art");
+
+    return artworks.map((art) => ({
+        params: { slug: art.slug },
+        props: { art },
+    }));
+}
+
+// Extract art prop
+const { art } = Astro.props as { art: CollectionEntry<"art"> };
+
+// Render markdown content
+const { Content } = await art.render();
+---
+
+<BaseLayout title={art.data.title}>
+    <h1>{art.data.title}</h1>
+    <p>{art.data.description}</p>
+    <article>
+        <Content />
+    </article>
+</BaseLayout>

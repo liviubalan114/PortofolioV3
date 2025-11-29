@@ -16,7 +16,7 @@ const artworks: CollectionEntry<"art">[] = await getCollection("art");
         {
             artworks.map((art) => (
                 <li>
-                    <a href={`/art/${art.slug}`}>
+                    <a href={`/art/${art.id}`}>
                         <h2>{art.data.title}</h2>
                         <p>{art.data.description}</p>
                         <time>{art.data.date}</time>

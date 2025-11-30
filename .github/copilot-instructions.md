@@ -61,6 +61,49 @@ This is a portfolio website for Balan Liviu, a Devine student, built with Astro 
 - **CI/CD**: Continuous Integration/Deployment - automate build and deploy on every push to main
 - **Goal**: When main is updated, site automatically rebuilds and deploys
 
+## Official Deployment Guide (Teacher's Instructions)
+
+### Step-by-Step Deployment Process:
+
+1. **Check Directory**: Verify you're in the project root with `pwd`
+
+2. **Install Dependencies**: Run `npm install` to ensure all packages are installed
+
+3. **Test Development**: Run `npm run dev` to verify everything works locally
+
+4. **Build Project**: Run `npm run build` to create optimized production files in `/dist`
+
+5. **Preview Build**: Run `npm run preview` to test the production build locally
+
+6. **Configure Base Path**: 
+   - Edit `astro.config.mjs`:
+     ```javascript
+     export default defineConfig({
+       site: 'https://your-github-username.github.io',
+       base: '/repository-name/',
+     });
+     ```
+   - Update ALL internal links to use `import.meta.env.BASE_URL`:
+     ```jsx
+     <a href={`${import.meta.env.BASE_URL}/page`}>Link</a>
+     ```
+
+7. **Setup GitHub Actions**:
+   - Create `.github/workflows/deploy.yml`
+   - Follow [Astro's official GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/)
+   - Workflow triggers on push to `main` branch
+
+8. **Enable GitHub Pages**:
+   - Repository Settings → Pages
+   - Source: "GitHub Actions"
+
+9. **Deploy**: Push to `main` branch to trigger automatic deployment
+
+10. **Monitor**: Check "Actions" tab in GitHub to follow deployment progress
+
+### Deployment URL Format:
+`https://liviubalan114.github.io/portofolio/`
+
 ## Coding Standards
 - No Tailwind CSS
 - Use semantic HTML

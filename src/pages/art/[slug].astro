@@ -1,6 +1,6 @@
 ---
 // Imports
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArtLayout from "../../layouts/ArtLayout.astro";
 import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
@@ -22,10 +22,6 @@ const { art } = Astro.props as { art: CollectionEntry<"art"> };
 const { Content } = await render(art);
 ---
 
-<BaseLayout title={art.data.title}>
-    <h1>{art.data.title}</h1>
-    <p>{art.data.description}</p>
-    <article>
-        <Content />
-    </article>
-</BaseLayout>
+<ArtLayout title={art.data.title} description={art.data.description}>
+    <Content />
+</ArtLayout>

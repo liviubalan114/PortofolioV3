@@ -2,7 +2,7 @@
 title: "Kimono Pattern - Geisha Costume"
 description: "Traditional kimono pattern design for geisha costume"
 date: "2023-11-01"
-heroImage: "../../assets/images/art/geisha-kimono/hero.jpg"
+# heroImage: "../../assets/images/art/geisha-kimono/hero.jpg"
 ---
 
 ## Overview
@@ -18,4 +18,4 @@ Exploration of traditional patterns and motifs...
 ## Final Design
 The completed kimono pattern...
 
-<!-- ![Design view 3](../../assets/images/art/geisha-kimono/image3.jpg) -->
+<!-- ![Design view 3](../../assets/images/art/geisha-kimono/image3.jpg) --> -->

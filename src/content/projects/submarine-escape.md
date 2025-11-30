@@ -2,7 +2,7 @@
 title: "Submarine escape"
 description: "Interactive game project"
 date: "2025-03-01"
-heroImage: "../../assets/images/projects/submarine-escape/hero.jpg"
+# heroImage: "../../assets/images/projects/submarine-escape/hero.jpg"
 ---
 
 ## Overview
@@ -18,4 +18,4 @@ More details about the project...
 ## Results
 Final thoughts and outcomes...
 
-![Project view 3](../../assets/images/projects/submarine-escape/image3.jpg)
+<!-- ![Project view 3](../../assets/images/projects/submarine-escape/image3.jpg) -->

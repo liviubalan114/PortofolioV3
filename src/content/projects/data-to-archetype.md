@@ -2,7 +2,7 @@
 title: "From Data to Archetype"
 description: "Data visualization project"
 date: "2024-10-01"
-heroImage: "../../assets/images/projects/data-to-archetype/hero.jpg"
+# heroImage: "../../assets/images/projects/data-to-archetype/hero.jpg"
 ---
 
 ## Overview
@@ -18,4 +18,4 @@ More details about the project...
 ## Results
 Final thoughts and outcomes...
 
-![Project view 3](../../assets/images/projects/data-to-archetype/image3.jpg)
+<!-- ![Project view 3](../../assets/images/projects/data-to-archetype/image3.jpg) -->

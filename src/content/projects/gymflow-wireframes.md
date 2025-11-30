@@ -2,7 +2,7 @@
 title: "Gymflow wireframes"
 description: "UX/UI design project"
 date: "2025-04-01"
-heroImage: "../../assets/images/projects/gymflow-wireframes/hero.jpg"
+# heroImage: "../../assets/images/projects/gymflow-wireframes/hero.jpg"
 ---
 
 ## Overview
@@ -18,4 +18,4 @@ More details about the project...
 ## Results
 Final thoughts and outcomes...
 
-![Project view 3](../../assets/images/projects/gymflow-wireframes/image3.jpg)
+<!-- ![Project view 3](../../assets/images/projects/gymflow-wireframes/image3.jpg) -->

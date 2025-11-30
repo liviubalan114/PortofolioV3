@@ -2,7 +2,7 @@
 title: "Land of Lost and Found"
 description: "My first ever project"
 date: "2024-09-01"
-heroImage: "../../assets/images/projects/land-of-lost-and-found/hero.jpg"
+# heroImage: "../../assets/images/projects/land-of-lost-and-found/hero.jpg"
 ---
 
 ## Overview
@@ -18,4 +18,4 @@ More details about the project...
 ## Results
 Final thoughts and outcomes...
 
-![Project view 3](../../assets/images/projects/land-of-lost-and-found/image3.jpg)
+<!-- ![Project view 3](../../assets/images/projects/land-of-lost-and-found/image3.jpg) -->

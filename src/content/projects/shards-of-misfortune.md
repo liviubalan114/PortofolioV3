@@ -2,7 +2,7 @@
 title: "Shards of misfortune"
 description: "Game or interactive project"
 date: "2025-01-01"
-heroImage: "../../assets/images/projects/shard-of-misfortune/hero.jpg"
+# heroImage: "../../assets/images/projects/shard-of-misfortune/hero.jpg"
 ---
 
 ## Overview
@@ -18,4 +18,4 @@ More details about the project...
 ## Results
 Final thoughts and outcomes...
 
-![Project view 3](../../assets/images/projects/shard-of-misfortune/image3.jpg)
+<!-- ![Project view 3](../../assets/images/projects/shard-of-misfortune/image3.jpg) -->

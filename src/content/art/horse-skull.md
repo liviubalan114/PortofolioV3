@@ -2,7 +2,7 @@
 title: "Still Life Drawing - Horse Skull"
 description: "Charcoal still life drawing of a horse skull"
 date: "2022-12-01"
-heroImage: "../../assets/images/art/horse-skull/hero.jpg"
+# heroImage: "../../assets/images/art/horse-skull/hero.jpg"
 ---
 
 ## Overview
@@ -18,4 +18,4 @@ Black and white charcoal technique exploring form, shadow, and texture...
 ## Final Drawing
 The completed still life study...
 
-<!-- ![Drawing view 3](../../assets/images/art/horse-skull/image3.jpg) -->
+<!-- ![Drawing view 3](../../assets/images/art/horse-skull/image3.jpg) --> -->

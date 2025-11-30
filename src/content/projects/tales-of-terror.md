@@ -2,7 +2,7 @@
 title: "Tales of terror"
 description: "Workshop project"
 date: "2024-12-01"
-heroImage: "../../assets/images/projects/workshop-of-horror/hero.jpg"
+# heroImage: "../../assets/images/projects/workshop-of-horror/hero.jpg"
 ---
 
 ## Overview
@@ -18,4 +18,4 @@ More details about the project...
 ## Results
 Final thoughts and outcomes...
 
-![Project view 3](../../assets/images/projects/workshop-of-horror/image3.jpg)
+<!-- ![Project view 3](../../assets/images/projects/workshop-of-horror/image3.jpg) -->

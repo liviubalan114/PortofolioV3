@@ -2,7 +2,7 @@
 title: "Echoes of Marie"
 description: "Interactive experience project"
 date: "2024-11-01"
-heroImage: "../../assets/images/projects/echoes-of-marie/hero.jpg"
+# heroImage: "../../assets/images/projects/echoes-of-marie/hero.jpg"
 ---
 
 ## Overview
@@ -18,4 +18,4 @@ More details about the project...
 ## Results
 Final thoughts and outcomes...
 
-![Project view 3](../../assets/images/projects/echoes-of-marie/image3.jpg)
+<!-- ![Project view 3](../../assets/images/projects/echoes-of-marie/image3.jpg) -->

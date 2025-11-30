@@ -2,7 +2,7 @@
 title: "Textile Final Year Project"
 description: "Final year textile design project from art school"
 date: "2024-06-01"
-heroImage: "../../assets/images/art/textile-final-project/hero.jpg"
+# heroImage: "../../assets/images/art/textile-final-project/hero.jpg"
 ---
 
 ## Overview
@@ -18,4 +18,4 @@ Details about the design process and techniques used...
 ## Results
 Final outcome of the project...
 
-<!-- ![Project view 3](../../assets/images/art/textile-final-project/image3.jpg) -->
+<!-- ![Project view 3](../../assets/images/art/textile-final-project/image3.jpg) --> -->

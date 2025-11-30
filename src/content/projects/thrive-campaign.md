@@ -2,7 +2,7 @@
 title: "Thrive campaign"
 description: "Campaign design project"
 date: "2025-02-01"
-heroImage: "../../assets/images/projects/thrive-campaign/hero.jpg"
+# heroImage: "../../assets/images/projects/thrive-campaign/hero.jpg"
 ---
 
 ## Overview
@@ -18,4 +18,4 @@ More details about the project...
 ## Results
 Final thoughts and outcomes...
 
-![Project view 3](../../assets/images/projects/thrive-campaign/image3.jpg)
+<!-- ![Project view 3](../../assets/images/projects/thrive-campaign/image3.jpg) -->

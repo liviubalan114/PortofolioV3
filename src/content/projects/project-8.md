@@ -1,0 +1,21 @@
+---
+title: "Gymflow wireframes"
+description: "UX/UI design project"
+date: "2025-04-01"
+heroImage: "/images/projects/gymflow-wireframes/hero.jpg"
+---
+
+## Overview
+Description of Gymflow Wireframes project goes here...
+
+![Project view 1](/images/projects/gymflow-wireframes/image1.jpg)
+
+## Development
+More details about the project...
+
+![Project view 2](/images/projects/gymflow-wireframes/image2.jpg)
+
+## Results
+Final thoughts and outcomes...
+
+![Project view 3](/images/projects/gymflow-wireframes/image3.jpg)

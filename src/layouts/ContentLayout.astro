@@ -6,9 +6,10 @@ interface Props {
     description?: string;
     date?: string;
     category?: string;
+    heroImage?: string;
 }
 
-const { title, description, date, category } = Astro.props;
+const { title, description, date, category, heroImage } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -18,6 +19,14 @@ const { title, description, date, category } = Astro.props;
             {date && <time>{date}</time>}
             {category && <span class="category">{category}</span>}
         </header>
+
+        {
+            heroImage && (
+                <div class="hero-image">
+                    <img src={heroImage} alt={title} />
+                </div>
+            )
+        }
 
         <div class="content-body">
             <slot />

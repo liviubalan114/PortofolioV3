@@ -13,7 +13,7 @@ My final year textile design project, showcasing the culmination of my textile d
 ## Process
 Details about the design process and techniques used...
 
-![Project view 2](../../assets/art/textil2.jpeg)
+![Project view 2](../../assets/art/decorativeCanva.jpeg)
 
 ## Results
 Final outcome of the project...

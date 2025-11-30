@@ -38,9 +38,21 @@ This is a portfolio website for Balan Liviu, a Devine student, built with Astro 
 4. **Milestone 4**: Final submission with all extras
 
 ## Current Status
-- Working on: milestone/3-deployment branch
+- Working on: milestone/3-deployment branch (READY TO SUBMIT)
 - Goal: Deploy site online with automatic builds when main is updated
 - Deployment URL format: https://liviubalan114.github.io/portofolio/
+
+## Milestone 3 Completed Features
+- ✅ Configured `astro.config.mjs` with site and base path for GitHub Pages
+- ✅ Created `.github/workflows/deploy.yml` for automatic CI/CD deployment
+- ✅ Updated all navigation links to use `import.meta.env.BASE_URL`
+- ✅ Implemented mobile-first global CSS (min-width queries, em values only)
+- ✅ Created `ArtLayout.astro` - responsive two-column layout for art pieces
+- ✅ Created `ProjectLayout.astro` - vertical hero-image layout for projects
+- ✅ Added 10 art images with optimized display in markdown
+- ✅ Added 24+ project images across all 8 projects
+- ✅ Build successfully generates 18 pages with optimized WebP images
+- ✅ All images automatically optimized by Astro (significant size reduction)
 
 ## Deployment Knowledge
 - **Build Process**: `npm run build` creates `/dist` folder with optimized HTML, CSS, JS

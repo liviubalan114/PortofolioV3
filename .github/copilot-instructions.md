@@ -40,6 +40,13 @@ This is a portfolio website for Balan Liviu, a Devine student, built with Astro 
 - Goal: Deploy site online with automatic builds when main is updated
 - Deployment URL format: https://liviubalan114.github.io/portofolio/
 
+## Deployment Knowledge
+- **Build Process**: `npm run build` creates `/dist` folder with optimized HTML, CSS, JS
+- **Base Configuration**: For nested paths (github.io/portofolio), set `base` in config
+- **GitHub Pages**: Push files to repo → GitHub Actions builds → GitHub Pages serves
+- **CI/CD**: Continuous Integration/Deployment - automate build and deploy on every push to main
+- **Goal**: When main is updated, site automatically rebuilds and deploys
+
 ## Coding Standards
 - No Tailwind CSS
 - Use semantic HTML

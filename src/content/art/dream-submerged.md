@@ -1,5 +1,5 @@
 ---
-title: "Dream Contest - Submerged"
+title: "Dream contest - Submerged"
 description: "Dream contest entry exploring underwater themes"
 date: "2023-03-01"
 # heroImage: "../../assets/images/art/dream-submerged/hero.jpg"

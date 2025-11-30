@@ -1,5 +1,5 @@
 ---
-title: "Circle Composition - Traditional Dance"
+title: "Circle Composition - Traditional dance"
 description: "Circular composition depicting traditional dance"
 date: "2023-05-01"
 # heroImage: "../../assets/images/art/traditional-dance/hero.jpg"

@@ -1,5 +1,5 @@
 ---
-title: "Textile Final Year Project"
+title: "Textile final project- Room corner"
 description: "Final year textile design project from art school"
 date: "2024-06-01"
 # heroImage: "../../assets/images/art/textile-final-project/hero.jpg"

@@ -1,5 +1,5 @@
 ---
-title: "Flower for Mom"
+title: "Flower for mom"
 description: "A heartfelt floral artwork dedicated to my mother"
 date: "2023-08-15"
 # heroImage: "../../assets/images/art/flower-for-mom/hero.jpg"

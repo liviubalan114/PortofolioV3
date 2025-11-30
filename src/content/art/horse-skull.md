@@ -1,5 +1,5 @@
 ---
-title: "Still Life Drawing - Horse Skull"
+title: "Still Life Drawing - Horse skull"
 description: "Charcoal still life drawing of a horse skull"
 date: "2022-12-01"
 # heroImage: "../../assets/images/art/horse-skull/hero.jpg"

@@ -1,5 +1,5 @@
 ---
-title: "Kimono Pattern - Geisha Costume"
+title: "Kimono Pattern - Opposites"
 description: "Traditional kimono pattern design for geisha costume"
 date: "2023-11-01"
 # heroImage: "../../assets/images/art/geisha-kimono/hero.jpg"

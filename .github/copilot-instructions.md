@@ -43,9 +43,13 @@ This is a portfolio website for Balan Liviu, a Devine student, built with Astro 
 ## Coding Standards
 - No Tailwind CSS
 - Use semantic HTML
-- Responsive CSS (mobile-first, avoid unnecessary media queries)
+- Responsive CSS (mobile-first):
+  - **Only use min-width media queries** (mobile first approach)
+  - **Only use (r)em values for media queries**, never px
+  - Avoid unnecessary media queries
 - Clean, reusable components
 - Proper SEO meta tags and OG tags
+- Use modern Astro features (Content Collections with glob loaders)
 
 ## Commit Strategy
 Make commits after each meaningful step to show clear progress in git history.

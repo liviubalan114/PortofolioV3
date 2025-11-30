@@ -28,6 +28,8 @@ This is a portfolio website for Balan Liviu, a Devine student, built with Astro 
 - Branch naming: milestone/1-basics, milestone/2-responsive, milestone/3-deployment, milestone/4-final
 - After milestone deadline: no further changes to that milestone branch
 - **Important: Make frequent, meaningful commits**
+- **Collaborators**: Invite simonvanherweghe and vaernewijck as collaborators
+- **Check collaborator invitations are accepted before each submission**
 
 ## Milestones
 1. **Milestone 1 (COMPLETED)**: Basic mobile version, home & about pages, markdown collections, basic navigation

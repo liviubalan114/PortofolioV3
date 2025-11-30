@@ -53,3 +53,31 @@ This is a portfolio website for Balan Liviu, a Devine student, built with Astro 
 
 ## Commit Strategy
 Make commits after each meaningful step to show clear progress in git history.
+
+## Milestone 4 Final Rubric - Key Focus Areas
+1. **Criteria Met (4 pts)**: Implement ALL requirements correctly
+   - Homepage with client-side JS library (p5/GSAP/ML5)
+   - About page with skills (using content collection)
+   - Two different content collections (markdown)
+   - At least two Astro layouts
+   - Responsive (mobile-first, min-width queries, em values)
+   - Reusable components (social media/links + "contact me" CTA)
+
+2. **Astro Best Practices (4 pts)**: Use framework features properly
+   - Components, layouts, SSG
+   - **UP-TO-DATE approach** (glob loaders for content collections)
+   - Follow Astro best practices
+
+3. **Finished Look & Feel (4 pts)**: Professional polish
+   - No malfunctions or errors
+   - Attention to details
+   - Everything works smoothly
+
+4. **Git (4 pts)**: Proper version control
+   - Decent amount of commits with good messages
+   - Feature branches
+   - GitHub Flow with pull requests
+
+5. **Extras (4 pts)**: Go beyond requirements
+   - Dark/light mode, code snippets, SEO/OG tags, search, pagination, RSS feed, etc.
+   - Document extras in a blog post

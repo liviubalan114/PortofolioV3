@@ -8,12 +8,12 @@ heroImage: "../../assets/images/projects/land-of-lost-and-found/hero.jpg"
 ## Overview
 Description of Land of Lost and Found project goes here...
 
-![Project view 1](../../assets/images/projects/land-of-lost-and-found/image1.jpg)
+<!-- ![Project view 1](../../assets/images/projects/land-of-lost-and-found/image1.jpg) -->
 
 ## Development
 More details about the project...
 
-![Project view 2](../../assets/images/projects/land-of-lost-and-found/image2.jpg)
+<!-- ![Project view 2](../../assets/images/projects/land-of-lost-and-found/image2.jpg) -->
 
 ## Results
 Final thoughts and outcomes...

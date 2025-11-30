@@ -6,14 +6,14 @@ heroImage: "../../assets/images/projects/shard-of-misfortune/hero.jpg"
 ---
 
 ## Overview
-Description of Shard of Misfortune project goes here...
+Description of Shards of Misfortune project goes here...
 
-![Project view 1](../../assets/images/projects/shard-of-misfortune/image1.jpg)
+<!-- ![Project view 1](../../assets/images/projects/shard-of-misfortune/image1.jpg) -->
 
 ## Development
 More details about the project...
 
-![Project view 2](../../assets/images/projects/shard-of-misfortune/image2.jpg)
+<!-- ![Project view 2](../../assets/images/projects/shard-of-misfortune/image2.jpg) -->
 
 ## Results
 Final thoughts and outcomes...

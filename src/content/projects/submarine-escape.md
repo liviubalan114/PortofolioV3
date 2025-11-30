@@ -8,12 +8,12 @@ heroImage: "../../assets/images/projects/submarine-escape/hero.jpg"
 ## Overview
 Description of Submarine Escape project goes here...
 
-![Project view 1](../../assets/images/projects/submarine-escape/image1.jpg)
+<!-- ![Project view 1](../../assets/images/projects/submarine-escape/image1.jpg) -->
 
 ## Development
 More details about the project...
 
-![Project view 2](../../assets/images/projects/submarine-escape/image2.jpg)
+<!-- ![Project view 2](../../assets/images/projects/submarine-escape/image2.jpg) -->
 
 ## Results
 Final thoughts and outcomes...

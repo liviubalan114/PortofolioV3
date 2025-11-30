@@ -8,14 +8,14 @@ date: "2024-12-01"
 ## Overview
 Description of Tales of Terror project goes here...
 
-<!-- ![Project view 1](../../assets/images/projects/workshop-of-horror/image1.jpg) -->
+![Project view 1](../../assets/projects/horror1.jpg)
 
 ## Development
 More details about the project...
 
-<!-- ![Project view 2](../../assets/images/projects/workshop-of-horror/image2.jpg) -->
+![Project view 2](../../assets/projects/horror2.jpg)
 
 ## Results
 Final thoughts and outcomes...
 
-<!-- ![Project view 3](../../assets/images/projects/workshop-of-horror/image3.jpg) -->
+![Project view 3](../../assets/projects/horror3.jpg)

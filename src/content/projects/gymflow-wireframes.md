@@ -8,14 +8,14 @@ date: "2025-04-01"
 ## Overview
 Description of GymFlow Wireframes project goes here...
 
-<!-- ![Project view 1](../../assets/images/projects/gymflow-wireframes/image1.jpg) -->
+![Project view 1](../../assets/projects/wireframes1.jpg)
 
 ## Development
 More details about the project...
 
-<!-- ![Project view 2](../../assets/images/projects/gymflow-wireframes/image2.jpg) -->
+![Project view 2](../../assets/projects/wireframes2.jpg)
 
 ## Results
 Final thoughts and outcomes...
 
-<!-- ![Project view 3](../../assets/images/projects/gymflow-wireframes/image3.jpg) -->
+![Project view 3](../../assets/projects/wireframes3.jpg)

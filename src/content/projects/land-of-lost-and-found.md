@@ -8,14 +8,14 @@ date: "2024-09-01"
 ## Overview
 Description of Land of Lost and Found project goes here...
 
-<!-- ![Project view 1](../../assets/images/projects/land-of-lost-and-found/image1.jpg) -->
+![Project view 1](../../assets/projects/land1.jpg)
 
 ## Development
 More details about the project...
 
-<!-- ![Project view 2](../../assets/images/projects/land-of-lost-and-found/image2.jpg) -->
+![Project view 2](../../assets/projects/land2.jpg)
 
 ## Results
 Final thoughts and outcomes...
 
-<!-- ![Project view 3](../../assets/images/projects/land-of-lost-and-found/image3.jpg) -->
+![Project view 3](../../assets/projects/land3.jpg)

@@ -1,6 +1,6 @@
 ---
 title: "Echoes of Marie"
-description: "Interactive experience project"
+description: "Scrollytelling assigment"
 date: "2024-11-01"
 # heroImage: "../../assets/images/projects/echoes-of-marie/hero.jpg"
 ---

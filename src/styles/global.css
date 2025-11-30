@@ -101,7 +101,7 @@ li a:hover {
 }
 
 li h2 {
-    color: #0066cc;
+    color: #007d86;
     margin-bottom: 0.5rem;
 }
 
@@ -176,7 +176,7 @@ footer {
     }
 }
 
-/* Desktop and up (min-width: 64em = 1024px) */
+
 @media (min-width: 64em) {
     body {
         padding: 3rem;

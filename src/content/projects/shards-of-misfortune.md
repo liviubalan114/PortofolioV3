@@ -1,6 +1,6 @@
 ---
 title: "Shards of misfortune"
-description: "Game or interactive project"
+description: "integreation 2 project"
 date: "2025-01-01"
 # heroImage: "../../assets/images/projects/shard-of-misfortune/hero.jpg"
 ---

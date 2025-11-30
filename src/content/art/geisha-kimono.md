@@ -8,7 +8,7 @@ date: "2023-11-01"
 ## Overview
 Kimono pattern design inspired by traditional geisha costumes.
 
-<!-- ![Design view 1](../../assets/images/art/geisha-kimono/image1.jpg) -->
+![Design view 1](../../assets/art/Kimono.jpeg)
 
 ## Design Process
 Exploration of traditional patterns and motifs...

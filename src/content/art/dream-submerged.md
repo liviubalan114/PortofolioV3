@@ -8,7 +8,7 @@ date: "2023-03-01"
 ## Overview
 A dream contest entry exploring the theme of being submerged underwater.
 
-<!-- ![Artwork view 1](../../assets/images/art/dream-submerged/image1.jpg) -->
+![Artwork view 1](../../assets/art/dream.jpeg)
 
 ## Concept
 The piece explores the feeling and atmosphere of being underwater...

@@ -8,7 +8,7 @@ date: "2023-05-01"
 ## Overview
 A circular composition exploring the movement and flow of traditional dance.
 
-<!-- ![Artwork view 1](../../assets/images/art/traditional-dance/image1.jpg) -->
+![Artwork view 1](../../assets/art/dance.jpeg)
 
 ## Concept
 The design captures the essence of traditional dance within a circular frame...

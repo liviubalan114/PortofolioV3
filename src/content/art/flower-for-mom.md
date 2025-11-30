@@ -8,7 +8,7 @@ date: "2023-08-15"
 ## Overview
 A special piece created as a gift for my mother, celebrating her love and support.
 
-<!-- ![Artwork view 1](../../assets/images/art/flower-for-mom/image1.jpg) -->
+![Artwork view 1](../../assets/art/mother'sDay.jpeg)
 
 ## Concept
 The artwork captures the beauty and warmth of flowers, symbolizing appreciation and love...

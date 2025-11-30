@@ -8,7 +8,7 @@ date: "2022-12-01"
 ## Overview
 A charcoal still life drawing focusing on the intricate details of a horse skull.
 
-<!-- ![Drawing view 1](../../assets/images/art/horse-skull/image1.jpg) -->
+![Drawing view 1](../../assets/art/horse.jpeg)
 
 ## Technique
 Black and white charcoal technique exploring form, shadow, and texture...

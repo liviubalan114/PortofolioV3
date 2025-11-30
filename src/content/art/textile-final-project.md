@@ -8,12 +8,12 @@ date: "2024-06-01"
 ## Overview
 My final year textile design project, showcasing the culmination of my textile design studies.
 
-<!-- ![Project view 1](../../assets/images/art/textile-final-project/image1.jpg) -->
+![Project view 1](../../assets/art/textile.jpeg)
 
 ## Process
 Details about the design process and techniques used...
 
-<!-- ![Project view 2](../../assets/images/art/textile-final-project/image2.jpg) -->
+![Project view 2](../../assets/art/textil2.jpeg)
 
 ## Results
 Final outcome of the project...

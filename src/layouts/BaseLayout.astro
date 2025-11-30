@@ -1,4 +1,6 @@
 ---
+import "../styles/global.css";
+
 interface Props {
     title: string;
     description?: string;
@@ -20,10 +22,10 @@ const { title, description = "My Portfolio" } = Astro.props;
     <body>
         <header>
             <nav>
-                <a href="/">Home</a>
-                <a href="/about">About</a>
-                <a href="/projects">Projects</a>
-                <a href="/art">Art</a>
+                <a href={import.meta.env.BASE_URL}>Home</a>
+                <a href={`${import.meta.env.BASE_URL}/about`}>About</a>
+                <a href={`${import.meta.env.BASE_URL}/projects`}>Projects</a>
+                <a href={`${import.meta.env.BASE_URL}/art`}>Art</a>
             </nav>
         </header>
 

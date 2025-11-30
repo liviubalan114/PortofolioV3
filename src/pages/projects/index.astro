@@ -16,7 +16,9 @@ const projects: CollectionEntry<"projects">[] = await getCollection("projects");
         {
             projects.map((project) => (
                 <li>
-                    <a href={`/projects/${project.id}`}>
+                    <a
+                        href={`${import.meta.env.BASE_URL}/projects/${project.id}`}
+                    >
                         <h2>{project.data.title}</h2>
                         <p>{project.data.description}</p>
                         <time>{project.data.date}</time>

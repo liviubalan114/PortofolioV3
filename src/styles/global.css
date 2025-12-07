@@ -155,6 +155,17 @@ ul {
 /* About Page Spacing */
 .about-page h1 {
     margin-bottom: 3rem;
+    text-align: center;
+}
+
+.profile-image {
+    display: block;
+    width: auto;
+    max-width: 25rem;
+    height: auto;
+    border-radius: 0.5rem;
+    margin: 0 auto 3rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
 }
 
 .about-page section {

@@ -20,6 +20,12 @@ body {
 }
 
 /* Typography */
+h1,
+h2,
+h3 {
+    font-family: "DM Serif Text", serif;
+}
+
 h1 {
     font-size: 1.75rem;
     margin-bottom: 1rem;

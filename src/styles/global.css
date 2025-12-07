@@ -58,22 +58,68 @@ header {
     border-bottom: 0.125rem solid #eee;
 }
 
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-nav a {
-    padding: 0.5rem 1rem;
-    background-color: #f5f5f5;
+/* Menu Button */
+.menu {
+    background-color: #0d0950;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 0.3125rem 0.625rem;
+    cursor: pointer;
     border-radius: 0.25rem;
-    transition: background-color 0.2s;
 }
 
-nav a:hover {
-    background-color: #e0e0e0;
+.nav-links {
+    width: 100%;
+    display: none;
+    margin: 0;
+}
+
+.nav-links a {
+    display: block;
+    text-align: center;
+    padding: 0.625rem 0;
     text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    background-color: #f5f5f5;
+    color: #0d0950;
+    border-radius: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+    background-color: #e0e0e0;
+}
+
+:has(.menu[aria-expanded="true"]) .nav-links {
+    display: unset;
+}
+
+@media screen and (min-width: 48em) {
+    .nav-links {
+        margin-left: 5em;
+        display: block;
+        position: static;
+        width: auto;
+        background: none;
+    }
+
+    .nav-links a {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        font-weight: normal;
+        text-transform: none;
+        margin-bottom: 0;
+    }
+
+    .menu {
+        display: none;
+    }
 }
 
 /* Main Content */
@@ -247,7 +293,13 @@ html.dark header {
     border-bottom-color: #333;
 }
 
-html.dark nav a {
+html.dark .menu {
+    background-color: #7dd3fc;
+    color: #0d0950;
+}
+
+html.dark nav a,
+html.dark .nav-links a {
     background-color: #1a1a4d;
     color: #fff;
 }

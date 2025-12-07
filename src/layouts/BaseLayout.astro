@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import ThemeIcon from "../components/ThemeIcon.astro";
+import Menu from "../components/Menu.astro";
 
 interface Props {
     title: string;
@@ -72,17 +73,15 @@ const siteUrl = "https://liviubalan114.github.io/portofolio";
     <body>
         <header>
             <nav>
-                <div class="nav-wrapper">
-                    <div class="nav-links">
-                        <a href={import.meta.env.BASE_URL}>Home</a>
-                        <a href={`${import.meta.env.BASE_URL}/about`}>About</a>
-                        <a href={`${import.meta.env.BASE_URL}/projects`}
-                            >Projects</a
-                        >
-                        <a href={`${import.meta.env.BASE_URL}/art`}>Art</a>
-                    </div>
-                    <ThemeIcon />
+                <Menu />
+                <div class="nav-links">
+                    <a href={import.meta.env.BASE_URL}>Home</a>
+                    <a href={`${import.meta.env.BASE_URL}/about`}>About</a>
+                    <a href={`${import.meta.env.BASE_URL}/projects`}>Projects</a
+                    >
+                    <a href={`${import.meta.env.BASE_URL}/art`}>Art</a>
                 </div>
+                <ThemeIcon />
             </nav>
         </header>
 
@@ -93,11 +92,15 @@ const siteUrl = "https://liviubalan114.github.io/portofolio";
         <footer>
             <p>&copy; 2025 Balan Liviu - Devine Portfolio</p>
         </footer>
+
+        <script>
+            import "../scripts/menu.js";
+        </script>
     </body>
 </html>
 
 <style>
-    .nav-wrapper {
+    nav {
         display: flex;
         justify-content: space-between;
         align-items: center;

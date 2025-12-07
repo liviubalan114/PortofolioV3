@@ -1,0 +1,57 @@
+/* Art Detail Page Styles */
+.art-detail {
+    max-width: 50rem;
+    margin: 0 auto;
+}
+
+.art-header h1 {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.art-content h2 {
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+    color: #0066cc;
+}
+
+.art-content h2:first-of-type {
+    margin-top: 0;
+}
+
+.art-content p {
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    font-size: 1.125rem;
+}
+
+.art-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin: 2rem 0;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+}
+
+/* First image (hero) - extra spacing */
+.art-content h2:first-of-type+p+img {
+    margin-top: 0;
+    margin-bottom: 3rem;
+}
+
+/* Desktop - larger max width */
+@media (min-width: 64em) {
+    .art-detail {
+        max-width: 60rem;
+    }
+
+    .art-content img {
+        margin: 3rem 0;
+    }
+}
+
+/* Dark mode */
+html.dark .art-content h2 {
+    color: #7dd3fc;
+}

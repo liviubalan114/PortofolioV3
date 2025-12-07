@@ -15,8 +15,16 @@ class Particle {
         this.vy = p.random(-0.5, 0.5);
         this.size = p.random(3, 8);
 
+        // Check if dark mode is active
+        const isDark = document.documentElement.classList.contains('dark');
+
         // Beautiful gradient colors (purple/blue theme)
-        const colors = [
+        const colors = isDark ? [
+            p.color(147, 197, 253, 200),  // Light blue
+            p.color(196, 181, 253, 200),  // Light purple
+            p.color(251, 207, 232, 200),  // Light pink
+            p.color(186, 230, 253, 200),  // Sky blue
+        ] : [
             p.color(102, 126, 234, 180),  // Blue-purple
             p.color(118, 75, 162, 180),   // Deep purple
             p.color(237, 100, 166, 180),  // Pink
@@ -59,10 +67,17 @@ class Particle {
         const dy = other.y - this.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        if (dist < 120) {
-            const alpha = p.map(dist, 0, 120, 100, 0);
-            p.stroke(118, 75, 162, alpha);
-            p.strokeWeight(1);
+        if (dist < 150) {
+            const isDark = document.documentElement.classList.contains('dark');
+            const alpha = p.map(dist, 0, 150, 150, 0);
+
+            if (isDark) {
+                p.stroke(196, 181, 253, alpha);  // Light purple for dark mode
+            } else {
+                p.stroke(118, 75, 162, alpha);   // Dark purple for light mode
+            }
+
+            p.strokeWeight(1.5);
             p.line(this.x, this.y, other.x, other.y);
         }
     }
@@ -77,7 +92,7 @@ export function initParticles() {
             canvas.parent('particle-canvas');
 
             // Create particles
-            for (let i = 0; i < 80; i++) {
+            for (let i = 0; i < 100; i++) {
                 particles.push(new Particle(p));
             }
         };

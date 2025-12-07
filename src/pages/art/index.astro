@@ -9,20 +9,29 @@ const artworks: CollectionEntry<"art">[] = await getCollection("art");
 ---
 
 <BaseLayout title="Art - My Portfolio">
-    <h1>Art School Work</h1>
-    <p>My artistic creations</p>
+    <div id="particle-canvas"></div>
 
-    <ul>
-        {
-            artworks.map((art) => (
-                <li>
-                    <a href={`${import.meta.env.BASE_URL}/art/${art.id}`}>
-                        <h2>{art.data.title}</h2>
-                        <p>{art.data.description}</p>
-                        <time>{art.data.date}</time>
-                    </a>
-                </li>
-            ))
-        }
-    </ul>
+    <div class="content">
+        <h1>Art School Work</h1>
+        <p>My artistic creations</p>
+
+        <ul>
+            {
+                artworks.map((art) => (
+                    <li>
+                        <a href={`${import.meta.env.BASE_URL}/art/${art.id}`}>
+                            <h2>{art.data.title}</h2>
+                            <p>{art.data.description}</p>
+                            <time>{art.data.date}</time>
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
 </BaseLayout>
+
+<script>
+    import { initParticles } from "../../scripts/particles";
+    initParticles();
+</script>

@@ -9,22 +9,31 @@ const projects: CollectionEntry<"projects">[] = await getCollection("projects");
 ---
 
 <BaseLayout title="Projects - My Portfolio">
-    <h1>Devine Projects</h1>
-    <p>My development and design work</p>
+    <div id="particle-canvas"></div>
 
-    <ul>
-        {
-            projects.map((project) => (
-                <li>
-                    <a
-                        href={`${import.meta.env.BASE_URL}/projects/${project.id}`}
-                    >
-                        <h2>{project.data.title}</h2>
-                        <p>{project.data.description}</p>
-                        <time>{project.data.date}</time>
-                    </a>
-                </li>
-            ))
-        }
-    </ul>
+    <div class="content">
+        <h1>Devine Projects</h1>
+        <p>My development and design work</p>
+
+        <ul>
+            {
+                projects.map((project) => (
+                    <li>
+                        <a
+                            href={`${import.meta.env.BASE_URL}/projects/${project.id}`}
+                        >
+                            <h2>{project.data.title}</h2>
+                            <p>{project.data.description}</p>
+                            <time>{project.data.date}</time>
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
 </BaseLayout>
+
+<script>
+    import { initParticles } from "../../scripts/particles";
+    initParticles();
+</script>

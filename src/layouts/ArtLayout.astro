@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import "../styles/art.css";
 
 interface Props {
     title: string;
@@ -20,90 +21,3 @@ const { title, description } = Astro.props;
         </div>
     </article>
 </BaseLayout>
-
-<style>
-    .art-detail {
-        max-width: 75rem;
-        margin: 0 auto;
-    }
-
-    .art-header {
-        margin-bottom: 3rem;
-    }
-
-    .art-header h1 {
-        margin-bottom: 1rem;
-    }
-
-    .art-description {
-        font-size: 1.125rem;
-        color: #666;
-    }
-
-    .art-content :global(h2) {
-        margin-top: 3rem;
-        margin-bottom: 1.5rem;
-        font-size: 1.75rem;
-        color: #0066cc;
-    }
-
-    .art-content :global(p) {
-        margin-bottom: 1.5rem;
-        line-height: 1.8;
-    }
-
-    .art-content :global(img) {
-        width: 100%;
-        height: auto;
-        border-radius: 8px;
-        margin: 1rem 0;
-    }
-
-    /* Section grid layouts - alternating left/right */
-    .art-content :global(h2:first-of-type) {
-        grid-column: 1 / -1;
-    }
-
-    /* Tablet and up - two column sections */
-    @media (min-width: 48em) {
-        .art-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .art-content :global(h2) {
-            grid-column: 1 / -1;
-            margin-top: 4rem;
-        }
-
-        .art-content :global(h2:first-of-type) {
-            margin-top: 0;
-        }
-
-        /* First section: text left, image right */
-        .art-content :global(h2:nth-of-type(1) + p) {
-            grid-column: 1;
-        }
-
-        .art-content :global(h2:nth-of-type(1) + p + *) {
-            grid-column: 2;
-        }
-
-        /* Second section: image left, text right */
-        .art-content :global(h2:nth-of-type(2) + p) {
-            grid-column: 2;
-        }
-
-        .art-content :global(h2:nth-of-type(2) + p + *) {
-            grid-column: 1;
-        }
-    }
-
-    /* Desktop - better spacing */
-    @media (min-width: 64em) {
-        .art-content {
-            gap: 3rem;
-        }
-    }
-</style>

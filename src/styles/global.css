@@ -76,6 +76,13 @@ main {
     margin: 0 auto;
 }
 
+/* Responsive Images */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
 /* Lists */
 ul {
     list-style: none;

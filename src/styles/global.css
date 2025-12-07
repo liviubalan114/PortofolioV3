@@ -49,7 +49,7 @@ a:hover {
 header {
     margin-bottom: 2rem;
     padding-bottom: 1rem;
-    border-bottom: 2px solid #eee;
+    border-bottom: 0.125rem solid #eee;
 }
 
 nav {
@@ -61,7 +61,7 @@ nav {
 nav a {
     padding: 0.5rem 1rem;
     background-color: #f5f5f5;
-    border-radius: 4px;
+    border-radius: 0.25rem;
     transition: background-color 0.2s;
 }
 
@@ -109,14 +109,14 @@ ul {
 li {
     background-color: #f9f9f9;
     padding: 1rem;
-    border-radius: 8px;
-    border: 1px solid #e0e0e0;
+    border-radius: 0.5rem;
+    border: 0.0625rem solid #e0e0e0;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
 li:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-0.125rem);
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
 }
 
 li a {
@@ -154,7 +154,7 @@ time {
     display: block;
     padding: 2rem;
     background-color: #f5f5f5;
-    border-radius: 12px;
+    border-radius: 0.75rem;
     text-align: center;
     font-size: 1.25rem;
     font-weight: 500;
@@ -163,7 +163,7 @@ time {
 
 .portfolio-folder:hover {
     background-color: #e0e0e0;
-    transform: translateY(-4px);
+    transform: translateY(-0.25rem);
     text-decoration: none;
 }
 
@@ -171,7 +171,7 @@ time {
 footer {
     margin-top: 3rem;
     padding-top: 2rem;
-    border-top: 2px solid #eee;
+    border-top: 0.125rem solid #eee;
     text-align: center;
     color: #666;
     font-size: 0.875rem;

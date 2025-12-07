@@ -19,7 +19,19 @@ const art = defineCollection({
     }),
 });
 
+const skills = defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/skills' }),
+    schema: z.object({
+        name: z.string(),
+        category: z.enum(['design', 'development', 'tools']),
+        proficiency: z.enum(['beginner', 'intermediate', 'advanced']),
+        description: z.string(),
+        order: z.number(),
+    }),
+});
+
 export const collections = {
     projects,
     art,
+    skills,
 };

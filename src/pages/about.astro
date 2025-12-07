@@ -1,5 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+// Get all skills sorted by order
+const allSkills = await getCollection("skills");
+const skills = allSkills.sort((a, b) => a.data.order - b.data.order);
+
+// Group skills by category
+const skillsByCategory = {
+    development: skills.filter((s) => s.data.category === "development"),
+    design: skills.filter((s) => s.data.category === "design"),
+    tools: skills.filter((s) => s.data.category === "tools"),
+};
 ---
 
 <BaseLayout title="About - My Portfolio">
@@ -24,17 +36,41 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     <section>
         <h2>Skills & Tools</h2>
+
+        <h3>Development</h3>
         <ul>
-            <li>UX/UI Design</li>
-            <li>Visual Design</li>
-            <li>HTML & CSS</li>
-            <li>JavaScript</li>
-            <li>PHP</li>
-            <li>After Effects</li>
-            <li>Photoshop</li>
-            <li>Illustrator</li>
-            <li>ML5</li>
-            <li>GSAP</li>
+            {
+                skillsByCategory.development.map((skill) => (
+                    <li>
+                        <strong>{skill.data.name}</strong> (
+                        {skill.data.proficiency})<p>{skill.data.description}</p>
+                    </li>
+                ))
+            }
+        </ul>
+
+        <h3>Design</h3>
+        <ul>
+            {
+                skillsByCategory.design.map((skill) => (
+                    <li>
+                        <strong>{skill.data.name}</strong> (
+                        {skill.data.proficiency})<p>{skill.data.description}</p>
+                    </li>
+                ))
+            }
+        </ul>
+
+        <h3>Tools</h3>
+        <ul>
+            {
+                skillsByCategory.tools.map((skill) => (
+                    <li>
+                        <strong>{skill.data.name}</strong> (
+                        {skill.data.proficiency})<p>{skill.data.description}</p>
+                    </li>
+                ))
+            }
         </ul>
     </section>
 

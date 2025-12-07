@@ -8,7 +8,7 @@ date: "2023-08-15"
 ## Overview
 This piece wasn't a school assignment—it was a personal gift for my mother's birthday. Throughout my art school years, she frequently asked me to create paintings for her, knowing I was studying art. However, I never particularly enjoyed painting and usually avoided it. This year, knowing I would soon be moving to Belgium for my studies at Devine, I decided to change that and create something special for her.
 
-![Artwork view 1](../../assets/art/mother'sDay.jpeg)
+![Artwork view 1](../../assets/art/momFlower.jpeg)
 
 ## Concept
 I chose to paint her favorite flower, wanting the piece to feel personal and meaningful rather than just technically accomplished. The artwork was meant to capture appreciation and love—a tangible representation of gratitude for her constant support of my artistic journey, even when I resisted working in certain mediums.

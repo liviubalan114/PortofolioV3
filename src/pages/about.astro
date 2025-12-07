@@ -15,76 +15,85 @@ const skillsByCategory = {
 };
 ---
 
-<BaseLayout title="About - My Portfolio">
-    <h1>About Me</h1>
+<BaseLayout
+    title="About - Balan Liviu"
+    description="Learn about Balan Liviu, an international student from Romania studying Devine. Graphic design and textile design background transitioning to web development and UX/UI design."
+>
+    <div class="about-page">
+        <h1>About Me</h1>
 
-    <section>
-        <h2>My Story</h2>
-        <p>
-            I am an international student from Romania, studying Devine for a
-            career in web design. I graduated from the top art school of Romania
-            in 2024 with a focus on textile design.
-        </p>
-        <p>
-            I studied graphic design, painting, clay, and art history for 8
-            years, and went on to do 2 years of textile design. After those
-            years, I realized that I didn't want to do only graphic design my
-            whole life, as I suffered a big burnout due to the sheer pressure of
-            that school. So I shifted my focus to something that I really want
-            to work on in the future, which is how I chose Devine.
-        </p>
-    </section>
+        <section>
+            <h2>My Story</h2>
+            <p>
+                I am an international student from Romania, studying Devine for
+                a career in web design. I graduated from the top art school of
+                Romania in 2024 with a focus on textile design.
+            </p>
+            <p>
+                I studied graphic design, painting, clay, and art history for 8
+                years, and went on to do 2 years of textile design. After those
+                years, I realized that I didn't want to do only graphic design
+                my whole life, as I suffered a big burnout due to the sheer
+                pressure of that school. So I shifted my focus to something that
+                I really want to work on in the future, which is how I chose
+                Devine.
+            </p>
+        </section>
 
-    <section>
-        <h2>Skills & Tools</h2>
+        <section>
+            <h2>Skills & Tools</h2>
 
-        <h3>Development</h3>
-        <ul>
-            {
-                skillsByCategory.development.map((skill) => (
-                    <li>
-                        <strong>{skill.data.name}</strong> (
-                        {skill.data.proficiency})<p>{skill.data.description}</p>
-                    </li>
-                ))
-            }
-        </ul>
+            <h3>Development</h3>
+            <ul>
+                {
+                    skillsByCategory.development.map((skill) => (
+                        <li>
+                            <strong>{skill.data.name}</strong> (
+                            {skill.data.proficiency})
+                            <p>{skill.data.description}</p>
+                        </li>
+                    ))
+                }
+            </ul>
 
-        <h3>Design</h3>
-        <ul>
-            {
-                skillsByCategory.design.map((skill) => (
-                    <li>
-                        <strong>{skill.data.name}</strong> (
-                        {skill.data.proficiency})<p>{skill.data.description}</p>
-                    </li>
-                ))
-            }
-        </ul>
+            <h3>Design</h3>
+            <ul>
+                {
+                    skillsByCategory.design.map((skill) => (
+                        <li>
+                            <strong>{skill.data.name}</strong> (
+                            {skill.data.proficiency})
+                            <p>{skill.data.description}</p>
+                        </li>
+                    ))
+                }
+            </ul>
 
-        <h3>Tools</h3>
-        <ul>
-            {
-                skillsByCategory.tools.map((skill) => (
-                    <li>
-                        <strong>{skill.data.name}</strong> (
-                        {skill.data.proficiency})<p>{skill.data.description}</p>
-                    </li>
-                ))
-            }
-        </ul>
-    </section>
+            <h3>Tools</h3>
+            <ul>
+                {
+                    skillsByCategory.tools.map((skill) => (
+                        <li>
+                            <strong>{skill.data.name}</strong> (
+                            {skill.data.proficiency})
+                            <p>{skill.data.description}</p>
+                        </li>
+                    ))
+                }
+            </ul>
+        </section>
 
-    <section>
-        <h2>Experience</h2>
-        <ul>
-            <li>Graphic Designer</li>
-            <li>Textile Designer</li>
-        </ul>
-    </section>
+        <section>
+            <h2>Experience</h2>
+            <ul>
+                <li>Graphic Designer</li>
+                <li>Textile Designer</li>
+            </ul>
+        </section>
 
-    <section>
-        <h2>Connect With Me</h2>
-        <SocialLinks />
-    </section>
+        <section>
+            <h2>Connect With Me</h2>
+            <SocialLinks />
+        </section>
+    </div>
 </BaseLayout>

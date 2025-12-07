@@ -1,31 +1,80 @@
 ---
 import "../styles/global.css";
+import ThemeIcon from "../components/ThemeIcon.astro";
 
 interface Props {
     title: string;
     description?: string;
+    image?: string;
 }
 
-const { title, description = "My Portfolio" } = Astro.props;
+const {
+    title,
+    description = "Portfolio of Balan Liviu - Devine student specializing in web design, UX/UI, and creative development",
+    image = "/portofolio/og-image.jpg",
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const siteUrl = "https://liviubalan114.github.io/portofolio";
 ---
 
 <!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <meta name="description" content={description} />
         <meta name="viewport" content="width=device-width" />
+
+        <!-- Primary Meta Tags -->
+        <title>{title}</title>
+        <meta name="title" content={title} />
+        <meta name="description" content={description} />
+        <meta name="author" content="Balan Liviu" />
+        <meta
+            name="keywords"
+            content="portfolio, web design, Devine, UX/UI, creative development, art, projects"
+        />
+        <link rel="canonical" href={canonicalURL} />
+
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonicalURL} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={new URL(image, siteUrl)} />
+        <meta property="og:site_name" content="Balan Liviu Portfolio" />
+
+        <!-- Twitter -->
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content={canonicalURL} />
+        <meta property="twitter:title" content={title} />
+        <meta property="twitter:description" content={description} />
+        <meta property="twitter:image" content={new URL(image, siteUrl)} />
+
+        <!-- RSS Feed -->
+        <link
+            rel="alternate"
+            type="application/rss+xml"
+            title="Balan Liviu Portfolio RSS Feed"
+            href={new URL("rss.xml", Astro.site)}
+        />
+
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="generator" content={Astro.generator} />
-        <title>{title}</title>
     </head>
     <body>
         <header>
             <nav>
-                <a href={import.meta.env.BASE_URL}>Home</a>
-                <a href={`${import.meta.env.BASE_URL}/about`}>About</a>
-                <a href={`${import.meta.env.BASE_URL}/projects`}>Projects</a>
-                <a href={`${import.meta.env.BASE_URL}/art`}>Art</a>
+                <div class="nav-wrapper">
+                    <div class="nav-links">
+                        <a href={import.meta.env.BASE_URL}>Home</a>
+                        <a href={`${import.meta.env.BASE_URL}/about`}>About</a>
+                        <a href={`${import.meta.env.BASE_URL}/projects`}
+                            >Projects</a
+                        >
+                        <a href={`${import.meta.env.BASE_URL}/art`}>Art</a>
+                    </div>
+                    <ThemeIcon />
+                </div>
             </nav>
         </header>
 
@@ -38,3 +87,16 @@ const { title, description = "My Portfolio" } = Astro.props;
         </footer>
     </body>
 </html>
+
+<style>
+    .nav-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 1rem;
+    }
+</style>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://liviubalan114.github.io/portofolio/sitemap.xml

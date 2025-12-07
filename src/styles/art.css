@@ -1,20 +1,12 @@
 /* Art Detail Page Styles */
 .art-detail {
-    max-width: 75rem;
+    max-width: 50rem;
     margin: 0 auto;
 }
 
-.art-header {
-    margin-bottom: 3rem;
-}
-
 .art-header h1 {
-    margin-bottom: 1rem;
-}
-
-.art-description {
-    font-size: 1.125rem;
-    color: #666;
+    margin-bottom: 2rem;
+    text-align: center;
 }
 
 .art-content h2 {
@@ -24,55 +16,42 @@
     color: #0066cc;
 }
 
+.art-content h2:first-of-type {
+    margin-top: 0;
+}
+
 .art-content p {
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
     line-height: 1.8;
+    font-size: 1.125rem;
 }
 
 .art-content img {
     width: 100%;
     height: auto;
     border-radius: 0.5rem;
-    margin: 1rem 0;
+    margin: 2rem 0;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
 }
 
-/* Tablet and up - simple two column: text left, images right */
-@media (min-width: 48em) {
-    .art-content {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-        align-items: start;
-    }
-
-    /* All text content (h2 + p) goes to left column */
-    .art-content h2,
-    .art-content p {
-        grid-column: 1;
-    }
-
-    /* All images go to right column */
-    .art-content img {
-        grid-column: 2;
-    }
-
-    .art-content h2:first-of-type {
-        margin-top: 0;
-    }
+/* First image (hero) - extra spacing */
+.art-content h2:first-of-type+p+img {
+    margin-top: 0;
+    margin-bottom: 3rem;
 }
 
-/* Desktop - better spacing */
+/* Desktop - larger max width */
 @media (min-width: 64em) {
-    .art-content {
-        gap: 3rem;
+    .art-detail {
+        max-width: 60rem;
+    }
+
+    .art-content img {
+        margin: 3rem 0;
     }
 }
 
 /* Dark mode */
-html.dark .art-description {
-    color: #cbd5e1;
-}
-
 html.dark .art-content h2 {
     color: #7dd3fc;
 }

@@ -59,10 +59,10 @@ class Particle {
         const dy = other.y - this.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        if (dist < 120) {
-            const alpha = p.map(dist, 0, 120, 100, 0);
+        if (dist < 150) {
+            const alpha = p.map(dist, 0, 150, 150, 0);
             p.stroke(118, 75, 162, alpha);
-            p.strokeWeight(1);
+            p.strokeWeight(1.5);
             p.line(this.x, this.y, other.x, other.y);
         }
     }
@@ -77,7 +77,7 @@ export function initParticles() {
             canvas.parent('particle-canvas');
 
             // Create particles
-            for (let i = 0; i < 80; i++) {
+            for (let i = 0; i < 100; i++) {
                 particles.push(new Particle(p));
             }
         };

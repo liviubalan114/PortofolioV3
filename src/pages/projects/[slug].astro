@@ -10,14 +10,23 @@ export async function getStaticPaths() {
     const projects: CollectionEntry<"projects">[] =
         await getCollection("projects");
 
-    return projects.map((project) => ({
+    return projects.map((project, index) => ({
         params: { slug: project.id },
-        props: { project },
+        props: {
+            project,
+            prevProject: index > 0 ? projects[index - 1] : null,
+            nextProject:
+                index < projects.length - 1 ? projects[index + 1] : null,
+        },
     }));
 }
 
-// Extract project prop
-const { project } = Astro.props as { project: CollectionEntry<"projects"> };
+// Extract props
+const { project, prevProject, nextProject } = Astro.props as {
+    project: CollectionEntry<"projects">;
+    prevProject: CollectionEntry<"projects"> | null;
+    nextProject: CollectionEntry<"projects"> | null;
+};
 
 // Render markdown content
 const { Content } = await render(project);
@@ -28,4 +37,35 @@ const { Content } = await render(project);
     description={project.data.description}
 >
     <Content />
+
+    <nav class="content-nav">
+        {
+            prevProject && (
+                <a
+                    href={`${import.meta.env.BASE_URL}/projects/${prevProject.id}`}
+                    class="nav-prev"
+                >
+                    <span class="arrow">←</span>
+                    <span class="nav-text">
+                        <span class="nav-label">Previous</span>
+                        <span class="nav-title">{prevProject.data.title}</span>
+                    </span>
+                </a>
+            )
+        }
+        {
+            nextProject && (
+                <a
+                    href={`${import.meta.env.BASE_URL}/projects/${nextProject.id}`}
+                    class="nav-next"
+                >
+                    <span class="nav-text">
+                        <span class="nav-label">Next</span>
+                        <span class="nav-title">{nextProject.data.title}</span>
+                    </span>
+                    <span class="arrow">→</span>
+                </a>
+            )
+        }
+    </nav>
 </ProjectLayout>

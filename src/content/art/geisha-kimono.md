@@ -6,16 +6,14 @@ date: "2023-11-01"
 ---
 
 ## Overview
-Kimono pattern design inspired by traditional geisha costumes.
+This assignment challenged us to create a pattern on any clothing material, with the focus on textile design itself rather than the garment structure. The emphasis was on what appears on the clothing, not the clothing form. I chose to work with a kimono design because kimonos showcase some of the most beautiful pattern work in traditional fashion.
 
 ![Design view 1](../../assets/art/Kimono.jpeg)
 
 ## Design Process
-Exploration of traditional patterns and motifs...
+My pattern concept centered on the theme of opposites—specifically two contrasting elements often seen in Japanese festivals: fire and clouds. I used orange to represent fire's warmth and energy, and purple to symbolize the ethereal quality of clouds. This duality created visual tension while maintaining harmony through careful color balance and traditional motifs.
 
-<!-- ![Design view 2](../../assets/images/art/geisha-kimono/image2.jpg) -->
+Coming from a graphic design background rather than textile design, I approached the pattern with a more illustrative mindset, which surprisingly worked in my favor. The design blended my digital design skills with textile pattern conventions.
 
 ## Final Design
-The completed kimono pattern...
-
-<!-- ![Design view 3](../../assets/images/art/geisha-kimono/image3.jpg) --> -->
+The completed kimono pattern received a surprisingly high grade, validating that my graphic design approach could successfully translate to textile work. This piece became another one of my mother's favorites from my portfolio. It demonstrated that sometimes bringing an outside perspective to a traditional medium can yield unexpected and successful results, and that stepping outside your primary discipline can lead to growth and new creative directions.

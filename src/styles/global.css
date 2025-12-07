@@ -83,6 +83,29 @@ ul {
     gap: 1rem;
 }
 
+/* About Page Spacing */
+.about-page h1 {
+    margin-bottom: 3rem;
+}
+
+.about-page section {
+    margin-bottom: 3rem;
+}
+
+.about-page h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.about-page h3 {
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.about-page section:first-of-type h2 {
+    margin-top: 0;
+}
+
 li {
     background-color: #f9f9f9;
     padding: 1rem;

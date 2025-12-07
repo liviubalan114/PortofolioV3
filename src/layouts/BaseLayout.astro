@@ -49,6 +49,14 @@ const siteUrl = "https://liviubalan114.github.io/portofolio";
         <meta property="twitter:title" content={title} />
         <meta property="twitter:description" content={description} />
         <meta property="twitter:image" content={new URL(image, siteUrl)} />
+        
+        <!-- RSS Feed -->
+        <link
+            rel="alternate"
+            type="application/rss+xml"
+            title="Balan Liviu Portfolio RSS Feed"
+            href={new URL("rss.xml", Astro.site)}
+        />
 
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="generator" content={Astro.generator} />

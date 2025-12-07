@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SocialLinks from "../components/SocialLinks.astro";
 import { getCollection } from "astro:content";
 
 // Get all skills sorted by order
@@ -80,5 +81,10 @@ const skillsByCategory = {
             <li>Graphic Designer</li>
             <li>Textile Designer</li>
         </ul>
+    </section>
+
+    <section>
+        <h2>Connect With Me</h2>
+        <SocialLinks />
     </section>
 </BaseLayout>

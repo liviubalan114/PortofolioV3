@@ -190,3 +190,67 @@ footer {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
+/* Dark Mode Styles */
+html.dark {
+    background-color: #0d0950;
+    color: #fff;
+}
+
+html.dark body {
+    background-color: #0d0950;
+    color: #fff;
+}
+
+html.dark header {
+    border-bottom-color: #333;
+}
+
+html.dark nav a {
+    background-color: #1a1a4d;
+    color: #fff;
+}
+
+html.dark nav a:hover {
+    background-color: #2a2a6d;
+}
+
+html.dark li {
+    background-color: #1a1a4d;
+    border-color: #2a2a6d;
+}
+
+html.dark li h2 {
+    color: #7dd3fc;
+}
+
+html.dark li p,
+html.dark time {
+    color: #cbd5e1;
+}
+
+html.dark .portfolio-folder {
+    background-color: #1a1a4d;
+    color: #fff;
+}
+
+html.dark .portfolio-folder:hover {
+    background-color: #2a2a6d;
+}
+
+html.dark footer {
+    border-top-color: #333;
+    color: #cbd5e1;
+}
+
+html.dark a {
+    color: #7dd3fc;
+}
+
+html.dark a:hover {
+    color: #38bdf8;
+}
+
+html.dark #particle-canvas {
+    background: linear-gradient(135deg, #0d0950 0%, #1a1a4d 100%);
+}

@@ -1,0 +1,182 @@
+---
+// ShowreelModal.astro - Modal popup for showreel
+---
+
+<div id="showreel-modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+        <button
+            id="close-modal"
+            class="close-button"
+            aria-label="Close showreel"
+        >
+            <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+            >
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <div class="modal-body">
+            <h2>Showreel</h2>
+            <div class="video-container">
+                <!-- Placeholder for video embed -->
+                <div class="video-placeholder">
+                    <p>Video showreel coming soon</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+    }
+
+    .modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-backdrop {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+        position: relative;
+        background: white;
+        border-radius: 1rem;
+        max-width: 90%;
+        max-height: 90vh;
+        width: 1200px;
+        overflow: auto;
+        z-index: 1;
+        animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .close-button {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: rgba(0, 0, 0, 0.1);
+        border: none;
+        border-radius: 50%;
+        width: 2.5rem;
+        height: 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.2s ease;
+        z-index: 2;
+    }
+
+    .close-button:hover {
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-body {
+        padding: 3rem 2rem 2rem;
+    }
+
+    .modal-body h2 {
+        margin-bottom: 2rem;
+        font-size: 2rem;
+    }
+
+    .video-container {
+        width: 100%;
+    }
+
+    .video-placeholder {
+        aspect-ratio: 16 / 9;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.5rem;
+        font-size: 1.5rem;
+        color: #666;
+    }
+
+    /* Dark mode */
+    :global(html.dark) .modal-content {
+        background: #1a1a1a;
+        color: white;
+    }
+
+    :global(html.dark) .video-placeholder {
+        background: #2a2a2a;
+        color: #aaa;
+    }
+
+    :global(html.dark) .close-button {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    :global(html.dark) .close-button:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+</style>
+
+<script>
+    const modal = document.getElementById("showreel-modal");
+    const closeBtn = document.getElementById("close-modal");
+    const backdrop = modal?.querySelector(".modal-backdrop");
+
+    // Open modal
+    document.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement;
+        if (target.closest(".showreel-link")) {
+            e.preventDefault();
+            modal?.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+    });
+
+    // Close modal
+    const closeModal = () => {
+        modal?.classList.remove("active");
+        document.body.style.overflow = "";
+    };
+
+    closeBtn?.addEventListener("click", closeModal);
+    backdrop?.addEventListener("click", closeModal);
+
+    // Close on ESC key
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal?.classList.contains("active")) {
+            closeModal();
+        }
+    });
+</script>

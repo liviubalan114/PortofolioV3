@@ -7,29 +7,68 @@ import ContactCTA from "../components/ContactCTA.astro";
 	title="Balan Liviu - Devine Student Portfolio"
 	description="Portfolio showcasing web design projects by Balan Liviu, a Devine student from Romania specializing in UX/UI and creative development."
 >
-	<div class="content">
-		<h1>Hello there! I am Balan Liviu, a devine student.</h1>
+	<section class="hero">
+		<div class="hero-content">
+			<h1>Hello there! I am Balan Liviu, a devine student.</h1>
+		</div>
+	</section>
 
-		<section class="portfolio-links">
+	<section class="main-content">
+		<div class="portfolio-links">
 			<a
 				href={`${import.meta.env.BASE_URL}/projects`}
 				class="portfolio-folder"
 			>
 				🗂️ My Devine Projects
 			</a>
-		</section>
+		</div>
 
 		<ContactCTA />
-	</div>
+	</section>
 </BaseLayout>
 
 <style>
-	.content {
-		position: relative;
+	.hero {
+		min-height: 100vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+		padding: 2rem;
+	}
+
+	.hero-content {
+		max-width: 60rem;
+		width: 100%;
+	}
+
+	.hero h1 {
+		font-size: 3rem;
+		color: white;
+		margin: 0;
+		line-height: 1.2;
+	}
+
+	.main-content {
+		padding: 4rem 2rem;
+		max-width: 60rem;
+		margin: 0 auto;
 	}
 
 	.portfolio-links {
 		margin: 2rem 0;
+	}
+
+	@media (min-width: 48em) {
+		.hero h1 {
+			font-size: 4rem;
+		}
+	}
+
+	@media (min-width: 64em) {
+		.hero h1 {
+			font-size: 5rem;
+		}
 	}
 </style>
 margin: 2rem 0; }

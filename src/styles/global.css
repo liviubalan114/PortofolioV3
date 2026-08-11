@@ -15,8 +15,13 @@ body {
     line-height: 1.6;
     color: #333;
     background-color: #fff;
-    padding: 1rem;
+    padding: 0;
     transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Main content padding (not for hero pages) */
+main {
+    padding: 0;
 }
 
 /* Typography */
@@ -236,10 +241,6 @@ footer {
 
 /* Tablet and up (min-width: 48em = 768px) */
 @media (min-width: 48em) {
-    body {
-        padding: 2rem;
-    }
-
     h1 {
         font-size: 2.5rem;
     }
@@ -263,10 +264,6 @@ footer {
 
 
 @media (min-width: 64em) {
-    body {
-        padding: 3rem;
-    }
-
     h1 {
         font-size: 3rem;
     }

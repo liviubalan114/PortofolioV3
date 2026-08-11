@@ -1,7 +1,6 @@
 ---
 import "../styles/global.css";
 import ThemeIcon from "../components/ThemeIcon.astro";
-import Menu from "../components/Menu.astro";
 
 interface Props {
     title: string;
@@ -71,16 +70,21 @@ const siteUrl = "https://liviubalan114.github.io/PortofolioV3";
         <meta name="generator" content={Astro.generator} />
     </head>
     <body>
-        <header>
-            <nav>
-                <Menu />
+        <header class="sticky-header">
+            <nav class="main-nav">
                 <div class="nav-links">
                     <a href={import.meta.env.BASE_URL}>Home</a>
                     <a href={`${import.meta.env.BASE_URL}/about`}>About</a>
                     <a href={`${import.meta.env.BASE_URL}/projects`}>Projects</a
                     >
                 </div>
-                <ThemeIcon />
+                <div class="nav-actions">
+                    <ThemeIcon />
+                    <a
+                        href={`${import.meta.env.BASE_URL}/about#contact`}
+                        class="cta-button">Let's talk</a
+                    >
+                </div>
             </nav>
         </header>
 
@@ -91,9 +95,5 @@ const siteUrl = "https://liviubalan114.github.io/PortofolioV3";
         <footer>
             <p>&copy; 2026 Balan Liviu - Devine Portfolio</p>
         </footer>
-
-        <script>
-            import "../scripts/menu.js";
-        </script>
     </body>
 </html>

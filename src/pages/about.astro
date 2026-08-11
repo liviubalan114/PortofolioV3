@@ -2,8 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
-import profileImage from "../assets/art/Me2.jpeg";
 
 // Get all skills sorted by order
 const allSkills = await getCollection("skills");
@@ -23,13 +21,6 @@ const skillsByCategory = {
 >
     <div class="about-page">
         <h1>About Me</h1>
-
-        <Image
-            src={profileImage}
-            alt="Balan Liviu"
-            class="profile-image"
-            quality="high"
-        />
 
         <section>
             <h2>My Story</h2>

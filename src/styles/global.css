@@ -81,6 +81,14 @@ a:hover {
     align-items: center;
 }
 
+.profile-photo {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #d1d5db;
+    flex-shrink: 0;
+}
+
 .nav-links a {
     text-decoration: none;
     font-weight: 500;

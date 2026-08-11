@@ -1,25 +1,24 @@
 ---
-title: "Land of Lost and Found"
-description: "My first ever project"
-date: "2024-09-01"
-# heroImage: "../../assets/images/projects/land-of-lost-and-found/hero.jpg"
+title: "Lorem Ipsum Project"
+description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+date: "2026-01-01"
 ---
 
 ## Overview
-This was my first real assignment in the visual design class. The brief required us to create an imaginary place with the theme "Land of Lost and Found." The project needed to include three places to visit, two types of food, information about the people, and an information center. We had creative freedom as long as we met these core criteria.
 
-![Project view 1](../../assets/projects/land1.jpg)
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
 
-## Development
-My concept centered around a mysterious location where glaciers contain frozen objects—things people lost or threw away in the sea, down toilets, or were taken by waves. These lost items, places, and even people mysteriously returned, frozen in ice. We don't know why, how, or if they're still alive, but now visitors come to reclaim what they once lost.
+## Key Features
 
-I built the design around two main colors: teal representing the ice, and pink representing the items frozen inside. The entire page used a scroll-based layout inspired by the iceberg meme template—as you scroll, you descend deeper into the sea and the iceberg layers.
+- Lorem ipsum dolor sit amet
+- Consectetur adipiscing elit
+- Sed do eiusmod tempor incididunt
+- Ut labore et dolore magna aliqua
 
-The project was created in Figma, focusing primarily on visual design rather than technical implementation or website structure.
+## Technologies Used
 
-![Project view 2](../../assets/projects/land2.jpg)
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
 
 ## Results
-I delivered a complete Figma prototype that I was genuinely proud of, especially considering my first iteration was purely graphical with no consideration for layout or web structure. While it's obviously a weaker project compared to my current work, I still value showing it because it represents where my design journey began. It taught me the fundamentals of visual storytelling and conceptual thinking that I continue to build upon today.
 
-![Project view 3](../../assets/projects/land3.jpg)
+Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.

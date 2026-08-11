@@ -10,15 +10,6 @@ const projects = defineCollection({
     }),
 });
 
-const art = defineCollection({
-    loader: glob({ pattern: '**/*.md', base: './src/content/art' }),
-    schema: z.object({
-        title: z.string(),
-        description: z.string(),
-        date: z.string(),
-    }),
-});
-
 const skills = defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/skills' }),
     schema: z.object({
@@ -32,6 +23,5 @@ const skills = defineCollection({
 
 export const collections = {
     projects,
-    art,
     skills,
 };

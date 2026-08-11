@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+    title="Showreel - Balan Liviu"
+    description="Watch my showreel showcasing my best work and creative projects."
+>
+    <div class="showreel-page">
+        <section class="showreel-hero">
+            <h1>Showreel</h1>
+            <p>A collection of my best work and creative projects</p>
+        </section>
+
+        <section class="showreel-content">
+            <div class="video-container">
+                <!-- Placeholder for video embed -->
+                <div class="video-placeholder">
+                    <p>Video showreel coming soon</p>
+                </div>
+            </div>
+
+            <div class="showreel-description">
+                <h2>About This Showreel</h2>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. This showreel 
+                    showcases a selection of my best work in web design, UX/UI, and creative development.
+                </p>
+            </div>
+        </section>
+    </div>
+</BaseLayout>
+
+<style>
+    .showreel-page {
+        max-width: 80rem;
+        margin: 0 auto;
+    }
+
+    .showreel-hero {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .showreel-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .showreel-hero p {
+        font-size: 1.25rem;
+        opacity: 0.9;
+    }
+
+    .showreel-content {
+        padding: 4rem 2rem;
+    }
+
+    .video-container {
+        margin-bottom: 3rem;
+    }
+
+    .video-placeholder {
+        aspect-ratio: 16 / 9;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 1rem;
+        font-size: 1.5rem;
+        color: #666;
+    }
+
+    .showreel-description h2 {
+        margin-bottom: 1rem;
+    }
+
+    @media (min-width: 48em) {
+        .showreel-hero h1 {
+            font-size: 4rem;
+        }
+    }
+</style>

@@ -92,6 +92,17 @@ a:hover {
     text-decoration: none;
 }
 
+.showreel-link {
+    padding: 0.5rem 1rem;
+    border: 2px solid currentColor;
+    border-radius: 0.5rem;
+    font-weight: 600 !important;
+}
+
+.showreel-link:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
 .nav-actions {
     display: flex;
     gap: 1rem;
@@ -296,6 +307,10 @@ html.dark .cta-button {
 
 html.dark .cta-button:hover {
     background: #ddd;
+}
+
+html.dark .showreel-link:hover {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 html.dark li {

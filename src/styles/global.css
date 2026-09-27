@@ -185,7 +185,8 @@ time {
 /* Footer */
 .site-footer {
     --footer-accent: #ff4d8d;
-    background: #0a2f2c;
+    --footer-bg: #0a2f2c;
+    background: var(--footer-bg);
     color: #fff;
 }
 
@@ -254,7 +255,7 @@ time {
     height: 3.25rem;
     border-radius: 50%;
     background: var(--footer-accent);
-    color: #fff;
+    color: var(--footer-bg);
     flex-shrink: 0;
 }
 

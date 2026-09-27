@@ -16,6 +16,24 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const siteUrl = "https://liviubalan114.github.io/PortofolioV3";
+
+const footerLinks = [
+    {
+        label: "GitHub",
+        href: "https://github.com/liviubalan114",
+        external: true,
+    },
+    {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/liviu-balan-231700393/",
+        external: true,
+    },
+    {
+        label: "Email Me",
+        href: "mailto:liviubalan11@yahoo.com",
+        external: false,
+    },
+];
 ---
 
 <!doctype html>
@@ -75,15 +93,12 @@ const siteUrl = "https://liviubalan114.github.io/PortofolioV3";
                 <div class="nav-links">
                     <a href="#" class="showreel-link">Showreel</a>
                     <a href={import.meta.env.BASE_URL}>Home</a>
-                    <a href={`${import.meta.env.BASE_URL}/about`}>About</a>
+                    <a href={`${import.meta.env.BASE_URL}#about`}>About</a>
                     <a href={`${import.meta.env.BASE_URL}/projects`}>Projects</a
                     >
                 </div>
                 <div class="nav-actions">
-                    <a
-                        href={`${import.meta.env.BASE_URL}/about#contact`}
-                        class="cta-button">Let's talk</a
-                    >
+                    <a href="#site-footer" class="cta-button">Let's talk</a>
                 </div>
             </nav>
         </header>
@@ -92,8 +107,42 @@ const siteUrl = "https://liviubalan114.github.io/PortofolioV3";
             <slot />
         </main>
 
-        <footer>
-            <p>&copy; 2026 Balan Liviu - Devine Portfolio</p>
+        <footer id="site-footer" class="site-footer">
+            <div class="footer-inner">
+                <h2 class="footer-title">Take a breath. Then say hello.</h2>
+                <div class="footer-links">
+                    {
+                        footerLinks.map((link, index) => (
+                            <a
+                                class="footer-link"
+                                href={link.href}
+                                target={link.external ? "_blank" : undefined}
+                                rel={
+                                    link.external
+                                        ? "noopener noreferrer"
+                                        : undefined
+                                }
+                            >
+                                <span class="footer-link-index">
+                                    {String(index + 1).padStart(2, "0")}
+                                </span>
+                                <span class="footer-link-label">
+                                    {link.label}
+                                </span>
+                                <span
+                                    class="footer-link-arrow"
+                                    aria-hidden="true"
+                                >
+                                    &#8599;
+                                </span>
+                            </a>
+                        ))
+                    }
+                </div>
+                <p class="footer-copyright">
+                    &copy; 2026 Balan Liviu — Devine Portfolio
+                </p>
+            </div>
         </footer>
 
         <ShowreelModal />

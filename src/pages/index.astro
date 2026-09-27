@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ContactCTA from "../components/ContactCTA.astro";
 import { getCollection } from "astro:content";
 
 // Get first 4 projects for the featured section
@@ -69,9 +68,6 @@ const skillReelRows = [
 			</button>
 			<button type="button" class="depth-item" data-target="projects">
 				Projects
-			</button>
-			<button type="button" class="depth-item" data-target="contact">
-				Contact
 			</button>
 			<span class="depth-rail" aria-hidden="true">
 				<span class="depth-fill"></span>
@@ -229,14 +225,6 @@ const skillReelRows = [
 				}
 			</div>
 		</section>
-
-		<section id="contact" class="dive-section dive-section--contact">
-			<div class="section-head">
-				<p class="section-kicker">Come up for air</p>
-				<h2 class="dive-heading">Let's build something together.</h2>
-			</div>
-			<ContactCTA />
-		</section>
 	</div>
 
 	<script src="../scripts/homepage-dive.ts"></script>
@@ -303,7 +291,7 @@ const skillReelRows = [
 	/* ------------------------------------------------------------------ */
 	/* One continuous "underwater" backdrop spanning the whole page. Above
 	   the waterline (the Home section) is plain white; the gradient begins
-	   exactly at the wave and keeps darkening all the way to Contact.      */
+	   exactly at the wave and keeps darkening all the way to Projects.     */
 	/* ------------------------------------------------------------------ */
 	.dive-backdrop {
 		position: absolute;
@@ -853,16 +841,6 @@ const skillReelRows = [
 		margin: 0;
 		line-height: 1.4;
 		color: #fff;
-	}
-
-	/* Retint the shared Contact CTA card to fit the dive palette */
-	:global(.contact-cta) {
-		background: linear-gradient(
-			135deg,
-			var(--dive-teal-1),
-			var(--dive-teal-2)
-		) !important;
-		max-width: 40rem;
 	}
 
 	@media (min-width: 40em) {

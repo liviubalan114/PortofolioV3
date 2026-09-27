@@ -219,10 +219,16 @@ time {
     padding: 3rem 1.5rem 2rem;
 }
 
+.footer-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
 .footer-title {
     font-size: clamp(1.5rem, 5vw, 2.5rem);
     line-height: 1.2;
-    margin-bottom: 2rem;
+    margin: 0;
     color: #fff;
 }
 
@@ -303,6 +309,25 @@ time {
     margin: 1.5rem 0 0;
     font-size: 0.875rem;
     color: rgba(255, 255, 255, 0.6);
+}
+
+@media (min-width: 48em) {
+    .footer-columns {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 3rem;
+    }
+
+    .footer-title {
+        flex: 1 1 45%;
+        max-width: 28rem;
+    }
+
+    .footer-links {
+        flex: 1 1 45%;
+        max-width: 32rem;
+    }
 }
 
 /* Tablet and up (min-width: 48em = 768px) */

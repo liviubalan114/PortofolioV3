@@ -229,7 +229,6 @@ time {
 .footer-links {
     display: flex;
     flex-direction: column;
-    border-top: 0.0625rem solid rgba(255, 255, 255, 0.25);
     border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.25);
 }
 

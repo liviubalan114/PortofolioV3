@@ -265,8 +265,12 @@ const skillReelRows = [
 	   tone directly instead of trying to stretch the gradient into it.
 	   global.css also gives footer a 3rem top margin for breathing room on
 	   text pages, which left a visible white gap between the water and the
-	   footer here -- kill it so the two meet with no seam. */
-	:global(footer) {
+	   footer here -- kill it so the two meet with no seam.
+	   Note: uses the #site-footer id selector (not just `footer`) so its
+	   specificity beats global.css's `.site-footer { background: #0a2f2c }` --
+	   otherwise the class selector there wins and the footer shows a
+	   lighter teal that visibly seams against the near-black water. */
+	:global(#site-footer) {
 		margin-top: 0;
 		background: var(--dive-teal-4);
 		color: rgba(255, 255, 255, 0.65);

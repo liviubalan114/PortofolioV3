@@ -182,30 +182,6 @@ time {
     color: #999;
 }
 
-/* Portfolio Links Section */
-.portfolio-links {
-    display: grid;
-    gap: 1rem;
-    margin-top: 2rem;
-}
-
-.portfolio-folder {
-    display: block;
-    padding: 2rem;
-    background-color: #f5f5f5;
-    border-radius: 0.75rem;
-    text-align: center;
-    font-size: 1.25rem;
-    font-weight: 500;
-    transition: background-color 0.2s, transform 0.2s;
-}
-
-.portfolio-folder:hover {
-    background-color: #e0e0e0;
-    transform: translateY(-0.25rem);
-    text-decoration: none;
-}
-
 /* Footer */
 .site-footer {
     --footer-accent: #ff4d8d;
@@ -235,7 +211,7 @@ time {
 
 .footer-title-highlight {
     display: block;
-    font-size: clamp(4rem, 9vw, 7rem);
+    font-size: clamp(5rem, 13vw, 13rem);
     line-height: 0.85;
     font-weight: 700;
     text-transform: uppercase;
@@ -356,10 +332,6 @@ time {
     ul {
         grid-template-columns: repeat(2, 1fr);
     }
-
-    .portfolio-links {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 
@@ -371,70 +343,6 @@ time {
     ul {
         grid-template-columns: repeat(3, 1fr);
     }
-}
-
-/* Dark Mode Styles */
-html.dark {
-    background-color: #0d0950;
-    color: #fff;
-}
-
-html.dark body {
-    background-color: #000000;
-    color: #fff;
-}
-
-html.dark .sticky-header {
-    background: rgba(0, 0, 0, 0.95);
-    border-bottom-color: rgba(255, 255, 255, 0.1);
-}
-
-html.dark .cta-button {
-    background: #fff;
-    color: #000;
-}
-
-html.dark .cta-button:hover {
-    background: #ddd;
-}
-
-html.dark .showreel-link:hover {
-    background: rgba(255, 255, 255, 0.1);
-}
-
-html.dark li {
-    background-color: #1a1a4d;
-    border-color: #2a2a6d;
-}
-
-html.dark li h2 {
-    color: #7dd3fc;
-}
-
-html.dark li p,
-html.dark time {
-    color: #cbd5e1;
-}
-
-html.dark .portfolio-folder {
-    background-color: #1a1a4d;
-    color: #fff;
-}
-
-html.dark .portfolio-folder:hover {
-    background-color: #2a2a6d;
-}
-
-html.dark .site-footer {
-    background: #000;
-}
-
-html.dark a {
-    color: #7dd3fc;
-}
-
-html.dark a:hover {
-    color: #38bdf8;
 }
 
 /* Content Navigation (Previous/Next) */
@@ -497,25 +405,4 @@ html.dark a:hover {
     font-size: 1rem;
     font-weight: 600;
     color: #0066cc;
-}
-
-html.dark .content-nav {
-    border-top-color: #374151;
-}
-
-html.dark .content-nav a {
-    background: #1f2937;
-    color: #e5e7eb;
-}
-
-html.dark .content-nav a:hover {
-    background: #374151;
-}
-
-html.dark .content-nav .nav-label {
-    color: #9ca3af;
-}
-
-html.dark .content-nav .nav-title {
-    color: #60a5fa;
 }

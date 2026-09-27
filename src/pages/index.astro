@@ -3,94 +3,826 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactCTA from "../components/ContactCTA.astro";
 import { getCollection } from "astro:content";
 
-// Get first 4 projects for featured section
+// Get first 4 projects for the featured section
 const allProjects = await getCollection("projects");
 const featuredProjects = allProjects.slice(0, 4);
+
+// "What I learned" skills reel -- three infinite marquee rows under the
+// About section. Software is split across two rows, skills get the third.
+const softwareRowA = [
+	"Figma",
+	"Miro",
+	"Excel",
+	"HTML/CSS",
+	"JavaScript",
+	"PHP",
+	"Astro",
+];
+const softwareRowB = [
+	"React",
+	"Vite",
+	"FigJam",
+	"After Effects",
+	"Illustrator",
+	"Photoshop",
+];
+const skillsRow = [
+	"UX/UI Design",
+	"Responsive Design",
+	"Motion Design",
+	"Typography",
+	"Front-end / Back-end Development",
+	"Prototyping",
+	"Ideation",
+	"User Research",
+	"Creative Brainstorming",
+];
+const skillReelRows = [
+	{ dir: "left", tag: "Software", items: softwareRowA },
+	{ dir: "right", tag: "Software", items: softwareRowB },
+	{ dir: "left", tag: "Skills", items: skillsRow },
+];
 ---
 
 <BaseLayout
 	title="Balan Liviu - Devine Student Portfolio"
 	description="Portfolio showcasing web design projects by Balan Liviu, a Devine student from Romania specializing in UX/UI and creative development."
 >
-	<section class="hero">
-		<div class="hero-content">
-			<h1>Hello there! I am Balan Liviu, a devine student.</h1>
+	<div class="dive-page">
+		<div class="dive-backdrop" aria-hidden="true">
+			<div class="underwater-gradient"></div>
+			<canvas id="dive-canvas"></canvas>
 		</div>
-	</section>
 
-	<section class="featured-projects">
-		<div class="projects-grid">
-			{
-				featuredProjects.map((project) => (
-					<a
-						href={`${import.meta.env.BASE_URL}/projects/${project.id}`}
-						class="project-card"
-					>
-						<div class="project-image">
-							<div class="image-placeholder" />
-						</div>
-						<h3 class="project-title">{project.data.title}</h3>
-					</a>
-				))
-			}
-		</div>
-	</section>
+		<div class="bubble-layer" id="bubble-layer" aria-hidden="true"></div>
 
-	<section class="main-content">
-		<div class="portfolio-links">
-			<a
-				href={`${import.meta.env.BASE_URL}/projects`}
-				class="portfolio-folder"
+		<nav class="depth-meter on-surface" aria-label="Page sections">
+			<button
+				type="button"
+				class="depth-item is-active"
+				data-target="home"
 			>
-				🗂️ View All Projects
-			</a>
-		</div>
+				Home
+			</button>
+			<button type="button" class="depth-item" data-target="about">
+				About me
+			</button>
+			<button type="button" class="depth-item" data-target="projects">
+				Projects
+			</button>
+			<button type="button" class="depth-item" data-target="contact">
+				Contact
+			</button>
+			<span class="depth-rail" aria-hidden="true">
+				<span class="depth-fill"></span>
+			</span>
+		</nav>
 
-		<ContactCTA />
-	</section>
+		<section id="home" class="dive-section dive-section--home">
+			<div class="dive-copy">
+				<p class="section-kicker">
+					Balan Liviu — UX/UI &amp; creative dev
+				</p>
+				<h1 class="dive-title">Prepare for a deep dive.</h1>
+				<p class="dive-sub">
+					Scroll down to see who I am, what I've built, and how to
+					reach me.
+				</p>
+			</div>
+			<div class="dive-cue" aria-hidden="true">
+				<span>Scroll</span>
+				<i></i>
+			</div>
+			<div class="wave-divider" aria-hidden="true">
+				<svg
+					class="wave-svg"
+					viewBox="0 0 2400 200"
+					preserveAspectRatio="none"
+				>
+					<path
+						class="wave-shape wave-shape--back"
+						d="M0,90 C200,150 400,30 600,90 C800,150 1000,30 1200,90 C1400,150 1600,30 1800,90 C2000,150 2200,30 2400,90 L2400,200 L0,200 Z"
+					></path>
+					<path
+						class="wave-shape wave-shape--front"
+						d="M0,120 C200,60 400,170 600,120 C800,60 1000,170 1200,120 C1400,60 1600,170 1800,120 C2000,60 2200,170 2400,120 L2400,200 L0,200 Z"
+					></path>
+				</svg>
+			</div>
+		</section>
+
+		<section id="about" class="dive-section dive-section--about">
+			<div class="dive-copy">
+				<p class="section-kicker">About me</p>
+				<h2 class="dive-heading">
+					Romanian art-school grad, now building for the web.
+				</h2>
+				<p class="dive-sub">
+					I studied graphic design, painting and textile design for 8
+					years at Romania's top art school before a burnout made me
+					rethink what I wanted long-term. That's how I landed on
+					Devine — I get to keep the design eye I already trained and
+					pair it with hands-on front-end development.
+				</p>
+			</div>
+
+			<div class="skills-reel">
+				<h3 class="skills-reel-title">What I learned</h3>
+
+				{
+					skillReelRows.map((row) => (
+						<div class="reel-row" data-dir={row.dir}>
+							<div class="reel-track">
+								{[0, 1].map((copy) => (
+									<div
+										class="reel-group"
+										aria-hidden={copy === 1}
+									>
+										<span class="reel-tag">{row.tag}</span>
+										{row.items.map((item) => (
+											<span class="reel-item">
+												{item}
+											</span>
+										))}
+									</div>
+								))}
+							</div>
+						</div>
+					))
+				}
+			</div>
+
+			<div class="fish-zone" aria-hidden="true">
+				<div class="fish" id="swimming-fish">
+					<svg
+						class="fish-svg"
+						viewBox="0 0 120 50"
+						width="64"
+						height="27"
+					>
+						<g class="fish-tail-group">
+							<path class="fish-tail" d="M28,25 L2,6 L2,44 Z"
+							></path>
+						</g>
+						<g class="fish-body-group">
+							<path class="fish-fin" d="M55,10 L68,-4 L78,12 Z"
+							></path>
+							<ellipse
+								class="fish-body"
+								cx="70"
+								cy="25"
+								rx="45"
+								ry="17"></ellipse>
+							<circle class="fish-eye" cx="101" cy="19" r="3"
+							></circle>
+						</g>
+					</svg>
+				</div>
+			</div>
+		</section>
+
+		<section id="projects" class="dive-section dive-section--projects">
+			<div class="section-head">
+				<p class="section-kicker">Selected work</p>
+				<h2 class="dive-heading">Four projects worth surfacing</h2>
+			</div>
+			<div class="projects-grid">
+				{
+					featuredProjects.map((project) => (
+						<div class="project-card-wrap">
+							<div class="hook-rig" aria-hidden="true">
+								<span class="hook-rope" />
+								<svg
+									class="hook-icon"
+									viewBox="0 0 40 60"
+									width="28"
+									height="42"
+								>
+									<path
+										d="M20,2 L20,34 C20,46 34,46 34,34"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="4"
+										stroke-linecap="round"
+									/>
+									<circle
+										cx="20"
+										cy="6"
+										r="4"
+										fill="currentColor"
+									/>
+								</svg>
+							</div>
+							<a
+								href={`${import.meta.env.BASE_URL}/projects/${project.id}`}
+								class="project-card"
+							>
+								<div class="project-image">
+									<div class="image-placeholder" />
+								</div>
+								<h3 class="project-title">
+									{project.data.title}
+								</h3>
+							</a>
+						</div>
+					))
+				}
+			</div>
+		</section>
+
+		<section id="contact" class="dive-section dive-section--contact">
+			<div class="section-head">
+				<p class="section-kicker">Come up for air</p>
+				<h2 class="dive-heading">Let's build something together.</h2>
+			</div>
+			<ContactCTA />
+		</section>
+	</div>
+
+	<script src="../scripts/homepage-dive.ts"></script>
 </BaseLayout>
 
 <style>
-	.hero {
+	:global(:root) {
+		--dive-teal-1: #1fae9a;
+		--dive-teal-2: #12786d;
+		--dive-teal-3: #0a4a48;
+		--dive-teal-4: #010708;
+		--dive-accent: #7cf5df;
+		--dive-ink: #073b38;
+	}
+
+	/* global.css caps <main> at 60rem past a breakpoint for regular text
+	   pages; the dive page needs its water backdrop to bleed edge-to-edge,
+	   so it overrides that here (inner content keeps its own max-widths). */
+	:global(main) {
+		max-width: 100% !important;
+		margin: 0 !important;
+	}
+
+	/* The depth-meter already covers page navigation on this page, so the
+	   site's sticky header just eats space -- let it scroll away instead.
+	   NOTE: keep this `relative` (not `static`) -- `static` strips z-index
+	   entirely, which let the fixed decorative canvas/bubble layer below
+	   paint (and intercept clicks) on top of the header's nav links.
+	   Also drop global.css's border-bottom -- against this page's pure
+	   white hero it showed up as a stray hairline right under the header. */
+	:global(.sticky-header) {
+		position: relative !important;
+		border-bottom: none !important;
+	}
+
+	/* Carry the dive all the way down: the footer sits below <main> (and
+	   therefore below the water backdrop), so give it the same near-black
+	   tone directly instead of trying to stretch the gradient into it.
+	   global.css also gives footer a 3rem top margin for breathing room on
+	   text pages, which left a visible white gap between the water and the
+	   footer here -- kill it so the two meet with no seam. */
+	:global(footer) {
+		margin-top: 0;
+		background: var(--dive-teal-4);
+		color: rgba(255, 255, 255, 0.65);
+		border-top: 0.0625rem solid rgba(255, 255, 255, 0.15);
+	}
+
+	/* The copyright line inside the footer picks up global.css's default
+	   paragraph bottom margin, which has nothing below it to push against --
+	   that margin collapses straight through the footer and <body>, adding
+	   invisible height to the document past the footer's dark background
+	   and exposing the page's white base color as a thin line underneath. */
+	:global(footer p) {
+		margin-bottom: 0;
+	}
+
+	.dive-page {
+		position: relative;
+		isolation: isolate;
+		background: #fff;
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* One continuous "underwater" backdrop spanning the whole page. Above
+	   the waterline (the Home section) is plain white; the gradient begins
+	   exactly at the wave and keeps darkening all the way to Contact.      */
+	/* ------------------------------------------------------------------ */
+	.dive-backdrop {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.underwater-gradient {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 100vh;
+		bottom: 0;
+		background: linear-gradient(
+			180deg,
+			var(--dive-teal-1) 0%,
+			var(--dive-teal-2) 10%,
+			var(--dive-teal-3) 22%,
+			var(--dive-teal-4) 38%
+		);
+	}
+
+	#dive-canvas {
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		display: block;
+		opacity: 0.35;
+		pointer-events: none;
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Mouse-trail bubbles (only spawn while underwater, see the script)   */
+	/* ------------------------------------------------------------------ */
+	.bubble-layer {
+		position: fixed;
+		inset: 0;
+		z-index: 15;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	:global(.mouse-bubble) {
+		position: fixed;
+		border-radius: 50%;
+		border: 1px solid rgba(255, 255, 255, 0.45);
+		background: radial-gradient(
+			circle at 30% 28%,
+			rgba(255, 255, 255, 0.65),
+			rgba(255, 255, 255, 0.08) 55%,
+			rgba(255, 255, 255, 0.02) 100%
+		);
+		box-shadow: 0 0 6px rgba(255, 255, 255, 0.15);
+		pointer-events: none;
+		will-change: transform, opacity;
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Right-hand depth meter                                              */
+	/* ------------------------------------------------------------------ */
+	.depth-meter {
+		position: fixed;
+		top: 50%;
+		right: 1.5rem;
+		transform: translateY(-50%);
+		margin-top: 1.5rem;
+		z-index: 20;
+		display: none;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 8rem;
+		padding-right: 2.25rem;
+	}
+
+	.depth-item {
+		position: relative;
+		font: inherit;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, 0.5);
+		background: none;
+		border: none;
+		cursor: pointer;
+		padding: 0;
+		transition:
+			color 0.3s ease,
+			transform 0.3s ease;
+	}
+
+	.depth-item::after {
+		content: "";
+		position: absolute;
+		top: 50%;
+		right: -1.5rem;
+		width: 1.25rem;
+		height: 1px;
+		background: rgba(255, 255, 255, 0.3);
+		transform: translateY(-50%);
+		transition:
+			background 0.3s ease,
+			height 0.3s ease;
+	}
+
+	.depth-item.is-active {
+		color: var(--dive-accent);
+		transform: translateX(-0.25rem);
+	}
+
+	.depth-item.is-active::after {
+		background: var(--dive-accent);
+		height: 2px;
+	}
+
+	.depth-rail {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		right: 0;
+		width: 3px;
+		border-radius: 999px;
+		background: linear-gradient(
+			180deg,
+			rgba(255, 255, 255, 0.5),
+			rgba(255, 255, 255, 0.08)
+		);
+	}
+
+	.depth-fill {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 0%;
+		background: var(--dive-accent);
+		border-radius: 999px;
+		box-shadow: 0 0 12px 2px rgba(124, 245, 223, 0.55);
+		transition: height 0.6s ease;
+	}
+
+	.depth-fill::after {
+		content: "";
+		position: absolute;
+		bottom: -4px;
+		left: 50%;
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		background: var(--dive-accent);
+		transform: translateX(-50%);
+		box-shadow: 0 0 10px 3px rgba(124, 245, 223, 0.7);
+	}
+
+	/* While Home (the bright surface) is active, swap the meter to dark ink
+	   so it stays readable against the light background. */
+	.depth-meter.on-surface .depth-item {
+		color: rgba(7, 59, 56, 0.5);
+	}
+
+	.depth-meter.on-surface .depth-item::after {
+		background: rgba(7, 59, 56, 0.3);
+	}
+
+	.depth-meter.on-surface .depth-item.is-active {
+		color: #0c7d6e;
+	}
+
+	.depth-meter.on-surface .depth-item.is-active::after {
+		background: #0c7d6e;
+	}
+
+	.depth-meter.on-surface .depth-rail {
+		background: linear-gradient(
+			180deg,
+			rgba(7, 59, 56, 0.35),
+			rgba(7, 59, 56, 0.08)
+		);
+	}
+
+	.depth-meter.on-surface .depth-fill {
+		background: #0c7d6e;
+		box-shadow: 0 0 10px 2px rgba(12, 125, 110, 0.45);
+	}
+
+	.depth-meter.on-surface .depth-fill::after {
+		background: #0c7d6e;
+		box-shadow: 0 0 8px 3px rgba(12, 125, 110, 0.55);
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Sections                                                             */
+	/* ------------------------------------------------------------------ */
+	.dive-section {
+		position: relative;
 		min-height: 100vh;
 		display: flex;
+		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-		padding: 2rem;
+		gap: 2rem;
+		padding: 6rem 1.5rem;
+		text-align: center;
+		color: #fff;
 	}
 
-	.hero-content {
-		max-width: 60rem;
-		width: 100%;
+	.dive-copy {
+		position: relative;
+		z-index: 2;
+		max-width: 42rem;
 	}
 
-	.hero h1 {
-		font-size: 3rem;
-		color: white;
-		margin: 0;
+	/* Home = above the water: plain white surface, dark ink text */
+	.dive-section--home {
+		overflow: hidden;
+		background: #fff;
+		color: var(--dive-ink);
+	}
+
+	.dive-section--home .section-kicker {
+		color: #0c7d6e;
+	}
+
+	.dive-section--home .dive-title {
+		color: var(--dive-ink);
+	}
+
+	.dive-section--home .dive-sub {
+		color: rgba(7, 59, 56, 0.75);
+	}
+
+	.dive-section--home .dive-cue {
+		color: rgba(7, 59, 56, 0.65);
+	}
+
+	.dive-section--home .dive-cue i {
+		background: linear-gradient(180deg, rgba(7, 59, 56, 0.7), transparent);
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Wave divider — the "waterline" between the surface and the dive     */
+	/* ------------------------------------------------------------------ */
+	.wave-divider {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -1px;
+		height: 24vh;
+		min-height: 140px;
+		overflow: hidden;
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	.wave-svg {
+		width: 200%;
+		height: 100%;
+		display: block;
+	}
+
+	.wave-shape {
+		fill: var(--dive-teal-1);
+	}
+
+	.wave-shape--back {
+		opacity: 0.5;
+	}
+
+	.wave-shape--front {
+		opacity: 0.9;
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Swimming fish -- ambient wildlife between About and Projects        */
+	/* ------------------------------------------------------------------ */
+	.fish-zone {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 2rem;
+		height: 110px;
+		overflow: hidden;
+		pointer-events: none;
+		z-index: 1;
+	}
+
+	.fish {
+		position: absolute;
+		top: 50%;
+		left: 0;
+		width: 64px;
+		height: 27px;
+		margin-top: -13.5px;
+		will-change: transform;
+	}
+
+	.fish-svg {
+		display: block;
+		overflow: visible;
+	}
+
+	.fish-tail,
+	.fish-fin,
+	.fish-body {
+		fill: #ffb199;
+		stroke: rgba(4, 12, 12, 0.35);
+		stroke-width: 1.5;
+		stroke-linejoin: round;
+	}
+
+	.fish-eye {
+		fill: var(--dive-teal-4);
+	}
+
+	.section-kicker {
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--dive-accent);
+		margin-bottom: 1rem;
+	}
+
+	.dive-title {
+		font-size: clamp(2.2rem, 8vw, 4.2rem);
+		line-height: 1.1;
+		margin: 0 0 1rem;
+		color: #fff;
+	}
+
+	.dive-heading {
+		font-size: clamp(1.5rem, 4vw, 2.25rem);
 		line-height: 1.2;
+		margin: 0 0 1rem;
+		color: #fff;
 	}
 
-	.main-content {
-		padding: 4rem 2rem;
-		max-width: 60rem;
-		margin: 0 auto;
+	.dive-sub {
+		font-size: 1.05rem;
+		color: rgba(255, 255, 255, 0.85);
+		margin: 0 0 1.5rem;
 	}
 
-	.featured-projects {
-		padding: 4rem 2rem;
-		max-width: 80rem;
-		margin: 0 auto;
+	.dive-cue {
+		position: absolute;
+		bottom: 2.5rem;
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, 0.8);
 	}
 
+	.dive-cue i {
+		display: block;
+		width: 1px;
+		height: 2rem;
+		background: linear-gradient(
+			180deg,
+			rgba(255, 255, 255, 0.8),
+			transparent
+		);
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* "What I learned" skills reel -- three infinite marquee rows of      */
+	/* software/skills tags, only start moving once scrolled into view.    */
+	/* ------------------------------------------------------------------ */
+	.skills-reel {
+		position: relative;
+		z-index: 2;
+		width: 100%;
+		max-width: 64rem;
+		margin-top: 2rem;
+		text-align: left;
+	}
+
+	.skills-reel-title {
+		font-size: clamp(2rem, 7vw, 3.5rem);
+		line-height: 1.05;
+		margin: 0 0 2rem;
+		color: #fff;
+	}
+
+	.reel-row {
+		width: 100%;
+		overflow: hidden;
+		margin-bottom: 1.25rem;
+		-webkit-mask-image: linear-gradient(
+			90deg,
+			transparent,
+			#000 8%,
+			#000 92%,
+			transparent
+		);
+		mask-image: linear-gradient(
+			90deg,
+			transparent,
+			#000 8%,
+			#000 92%,
+			transparent
+		);
+	}
+
+	.reel-row:last-child {
+		margin-bottom: 0;
+	}
+
+	.reel-track {
+		display: flex;
+		width: max-content;
+		will-change: transform;
+	}
+
+	.reel-group {
+		display: flex;
+		align-items: center;
+		gap: 2.25rem;
+		padding-right: 2.25rem;
+		flex-shrink: 0;
+	}
+
+	.reel-tag {
+		flex-shrink: 0;
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--dive-teal-4);
+		background: var(--dive-accent);
+		padding: 0.4em 0.9em;
+		border-radius: 999px;
+	}
+
+	.reel-item {
+		display: inline-flex;
+		white-space: nowrap;
+		font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+		font-weight: 600;
+		color: rgba(255, 255, 255, 0.85);
+	}
+
+	.reel-item + .reel-item::before {
+		content: "•";
+		margin-right: 2.25rem;
+		color: var(--dive-accent);
+		opacity: 0.4;
+	}
+
+	@media (min-width: 40em) {
+		.skills-reel {
+			text-align: right;
+		}
+	}
+
+	.section-head {
+		max-width: 40rem;
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Projects grid (dark background variant)                             */
+	/* ------------------------------------------------------------------ */
+	/* Desktop-first for now: one stacked column, not a row of squares. */
 	.projects-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-		gap: 2rem;
+		grid-template-columns: 1fr;
+		row-gap: 8rem;
+		max-width: 30rem;
+		width: 100%;
+		margin-top: 4rem;
+	}
+
+	.project-card-wrap {
+		position: relative;
+	}
+
+	.hook-rig {
+		position: absolute;
+		top: -240px;
+		left: 50%;
+		transform: translateX(-50%);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		z-index: 3;
+		color: rgba(255, 255, 255, 0.85);
+		pointer-events: none;
+	}
+
+	.hook-rope {
+		display: block;
+		width: 2px;
+		height: 220px;
+		background: linear-gradient(
+			180deg,
+			rgba(255, 255, 255, 0.05),
+			rgba(255, 255, 255, 0.75)
+		);
+		transform-origin: top center;
+		transform: scaleY(0);
+	}
+
+	.hook-icon {
+		margin-top: -2px;
+		opacity: 0;
 	}
 
 	.project-card {
+		position: relative;
 		display: block;
 		text-decoration: none;
 		color: inherit;
@@ -101,6 +833,7 @@ const featuredProjects = allProjects.slice(0, 4);
 
 	.project-card:hover {
 		transform: translateY(-8px);
+		text-decoration: none;
 	}
 
 	.project-image {
@@ -114,40 +847,40 @@ const featuredProjects = allProjects.slice(0, 4);
 	.image-placeholder {
 		width: 100%;
 		height: 100%;
-		background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		font-size: 1rem;
-		color: #666;
+		background: linear-gradient(
+			135deg,
+			rgba(255, 255, 255, 0.25),
+			rgba(255, 255, 255, 0.05)
+		);
 	}
 
 	.project-title {
-		font-size: 1.25rem;
+		font-size: 1.1rem;
 		font-weight: 600;
 		margin: 0;
 		line-height: 1.4;
+		color: #fff;
 	}
 
-	.portfolio-links {
-		margin: 2rem 0;
+	/* Retint the shared Contact CTA card to fit the dive palette */
+	:global(.contact-cta) {
+		background: linear-gradient(
+			135deg,
+			var(--dive-teal-1),
+			var(--dive-teal-2)
+		) !important;
+		max-width: 40rem;
 	}
 
-	@media (min-width: 48em) {
-		.hero h1 {
-			font-size: 4rem;
+	@media (min-width: 40em) {
+		.depth-meter {
+			display: flex;
 		}
-
-		.projects-grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
 	}
 
-	@media (min-width: 64em) {
-		.hero h1 {
-			font-size: 5rem;
+	@media (prefers-reduced-motion: reduce) {
+		.dive-cue i {
+			animation: none !important;
 		}
 	}
 </style>
-margin: 2rem 0; }
-

@@ -349,20 +349,6 @@ html.dark a:hover {
     color: #38bdf8;
 }
 
-#particle-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-}
-
-html.dark #particle-canvas {
-    background: linear-gradient(135deg, #0d0950 0%, #1a1a4d 100%);
-}
-
 /* Content Navigation (Previous/Next) */
 .content-nav {
     display: flex;

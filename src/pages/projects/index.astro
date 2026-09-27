@@ -9,8 +9,6 @@ const projects: CollectionEntry<"projects">[] = await getCollection("projects");
 ---
 
 <BaseLayout title="Projects - My Portfolio">
-    <div id="particle-canvas"></div>
-
     <div class="content">
         <h1>Devine Projects</h1>
         <p>My development and design work</p>
@@ -32,8 +30,3 @@ const projects: CollectionEntry<"projects">[] = await getCollection("projects");
         </ul>
     </div>
 </BaseLayout>
-
-<script>
-    import { initParticles } from "../../scripts/particles";
-    initParticles();
-</script>

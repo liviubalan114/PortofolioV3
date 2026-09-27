@@ -399,79 +399,98 @@ if (fishZone && fish && fishTailGroup && !prefersReducedMotion) {
 }
 
 // --- "What I learned" skills reel: infinite marquee rows ------------------
-// Each row's track holds its item list twice back-to-back, so animating it
-// exactly one copy-width to the left (or right) and looping is a perfectly
-// seamless "film roll" -- the moment content exits one edge, an identical
-// copy is already reappearing on the other. Rows only start moving once
-// scrolled into view, alternating direction per row (left / right / left).
+// Each row's track holds its item list duplicated as many times as needed to
+// always cover the row edge-to-edge, however wide the viewport is -- so
+// translating by exactly one copy's width and looping is a perfectly
+// seamless "film roll": the moment content exits one edge, an identical
+// copy is already filling the other. Rows sit fully hidden until scrolled
+// into view, then swoop in fast from off-screen (opposite of their steady
+// drift direction) and settle into a slow, perpetual crawl.
 const reelRows = Array.from(
     document.querySelectorAll<HTMLElement>(".reel-row"),
 );
 
-if (reelRows.length) {
-    if (prefersReducedMotion) {
-        // Leave the rows static; still readable, just not scrolling.
-    } else {
-        const speeds = [16, 20, 18]; // px/sec, one per row -- slow ambient drift
+reelRows.forEach((row) => {
+    const track = row.querySelector<HTMLElement>(".reel-track");
+    const unit = track?.querySelector<HTMLElement>(".reel-group");
+    if (!track || !unit) return;
+    const unitWidth = unit.getBoundingClientRect().width;
+    if (!unitWidth) return;
+    // Guarantee at least two full copies' worth of width beyond the row's
+    // own width, so there's never a gap at the end of the track.
+    const targetWidth = row.clientWidth * 2 + unitWidth;
+    while (track.scrollWidth < targetWidth) {
+        const clone = unit.cloneNode(true) as HTMLElement;
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+    }
+});
 
-        const startReel = (row: HTMLElement, index: number) => {
-            const track = row.querySelector<HTMLElement>(".reel-track");
-            if (!track) return;
-            const groupWidth = track.scrollWidth / 2;
-            const speed = speeds[index % speeds.length];
-            const duration = groupWidth / speed;
+if (reelRows.length && !prefersReducedMotion) {
+    const speeds = [16, 20, 18]; // px/sec, one per row -- slow ambient crawl
 
-            const beginDrift = () => {
-                if (row.dataset.dir === "right") {
-                    gsap.fromTo(
-                        track,
-                        { xPercent: -50 },
-                        { xPercent: 0, duration, ease: "none", repeat: -1 },
-                    );
-                } else {
-                    gsap.to(track, {
-                        xPercent: -50,
-                        duration,
-                        ease: "none",
-                        repeat: -1,
-                    });
-                }
-            };
+    // Hide every row up front -- the "water" is empty until it's scrolled
+    // into view.
+    reelRows.forEach((row) => {
+        const track = row.querySelector<HTMLElement>(".reel-track");
+        if (track) gsap.set(track, { autoAlpha: 0 });
+    });
 
-            // Quick left-to-right "pop in" of the visible tag/items over
-            // ~2s, then settle into the slow, continuous drift above.
-            const introItems = track.querySelectorAll<HTMLElement>(
-                ".reel-group:first-child > *",
-            );
-            if (introItems.length) {
-                gsap.set(introItems, { autoAlpha: 0, y: 10 });
-                gsap.to(introItems, {
-                    autoAlpha: 1,
-                    y: 0,
-                    duration: 0.35,
-                    ease: "back.out(1.7)",
-                    stagger: { each: 1.6 / introItems.length, from: 0 },
-                    onComplete: beginDrift,
-                });
+    const startReel = (row: HTMLElement, index: number) => {
+        const track = row.querySelector<HTMLElement>(".reel-track");
+        const unit = track?.querySelector<HTMLElement>(".reel-group");
+        if (!track || !unit) return;
+        const unitWidth = unit.getBoundingClientRect().width;
+        const speed = speeds[index % speeds.length];
+        const duration = unitWidth / speed;
+        const isRight = row.dataset.dir === "right";
+        const restX = isRight ? -unitWidth : 0;
+        const entryOffset = Math.max(row.clientWidth, unitWidth) || unitWidth;
+        // Swoop in opposite of the steady drift direction: "left" rows drift
+        // left forever, so they enter travelling right (and vice versa).
+        const entryX = isRight ? restX + entryOffset : restX - entryOffset;
+
+        const beginDrift = () => {
+            if (isRight) {
+                gsap.fromTo(
+                    track,
+                    { x: -unitWidth },
+                    { x: 0, duration, ease: "none", repeat: -1 },
+                );
             } else {
-                beginDrift();
+                gsap.to(track, {
+                    x: -unitWidth,
+                    duration,
+                    ease: "none",
+                    repeat: -1,
+                });
             }
         };
 
-        const reelObserver = new IntersectionObserver(
-            (entries, observer) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    const row = entry.target as HTMLElement;
-                    const index = reelRows.indexOf(row);
-                    startReel(row, index === -1 ? 0 : index);
-                    observer.unobserve(row);
-                });
-            },
-            { threshold: 0.2 },
-        );
+        // Swoop in from fully outside the row, fast, opposite of the
+        // steady drift direction, then hand off into the slow loop above.
+        gsap.set(track, { x: entryX, autoAlpha: 1 });
+        gsap.to(track, {
+            x: restX,
+            duration: 1,
+            ease: "power3.out",
+            onComplete: beginDrift,
+        });
+    };
 
-        reelRows.forEach((row) => reelObserver.observe(row));
-    }
+    const reelObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const row = entry.target as HTMLElement;
+                const index = reelRows.indexOf(row);
+                startReel(row, index === -1 ? 0 : index);
+                observer.unobserve(row);
+            });
+        },
+        { threshold: 0.2 },
+    );
+
+    reelRows.forEach((row) => reelObserver.observe(row));
 }
 

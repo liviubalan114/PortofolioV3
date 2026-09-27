@@ -226,10 +226,18 @@ time {
 }
 
 .footer-title {
-    font-size: clamp(1.5rem, 5vw, 2.5rem);
-    line-height: 1.2;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    line-height: 1.25;
     margin: 0;
     color: #fff;
+    font-weight: 600;
+}
+
+.footer-title-highlight {
+    display: block;
+    font-size: clamp(3.5rem, 11vw, 7.5rem);
+    line-height: 0.95;
+    font-weight: 700;
 }
 
 .footer-links {
@@ -314,19 +322,19 @@ time {
 @media (min-width: 48em) {
     .footer-columns {
         flex-direction: row;
-        align-items: flex-start;
+        align-items: center;
         justify-content: space-between;
         gap: 3rem;
     }
 
     .footer-title {
-        flex: 1 1 45%;
-        max-width: 28rem;
+        flex: 1 1 55%;
+        max-width: 40rem;
     }
 
     .footer-links {
-        flex: 1 1 45%;
-        max-width: 32rem;
+        flex: 1 1 35%;
+        max-width: 26rem;
     }
 }
 

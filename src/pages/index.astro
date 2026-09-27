@@ -126,32 +126,6 @@ const skillReelRows = [
 				</p>
 			</div>
 
-			<div class="skills-reel">
-				<h3 class="skills-reel-title">What I learned</h3>
-
-				{
-					skillReelRows.map((row) => (
-						<div class="reel-row" data-dir={row.dir}>
-							<div class="reel-track">
-								{[0, 1].map((copy) => (
-									<div
-										class="reel-group"
-										aria-hidden={copy === 1}
-									>
-										<span class="reel-tag">{row.tag}</span>
-										{row.items.map((item) => (
-											<span class="reel-item">
-												{item}
-											</span>
-										))}
-									</div>
-								))}
-							</div>
-						</div>
-					))
-				}
-			</div>
-
 			<div class="fish-zone" aria-hidden="true">
 				<div class="fish" id="swimming-fish">
 					<svg
@@ -178,6 +152,32 @@ const skillReelRows = [
 						</g>
 					</svg>
 				</div>
+			</div>
+
+			<div class="skills-reel">
+				<h3 class="skills-reel-title">What I learned</h3>
+
+				{
+					skillReelRows.map((row) => (
+						<div class="reel-row" data-dir={row.dir}>
+							<div class="reel-track">
+								{[0, 1].map((copy) => (
+									<div
+										class="reel-group"
+										aria-hidden={copy === 1}
+									>
+										<span class="reel-tag">{row.tag}</span>
+										{row.items.map((item) => (
+											<span class="reel-item">
+												{item}
+											</span>
+										))}
+									</div>
+								))}
+							</div>
+						</div>
+					))
+				}
 			</div>
 		</section>
 
@@ -583,10 +583,8 @@ const skillReelRows = [
 	/* Swimming fish -- ambient wildlife between About and Projects        */
 	/* ------------------------------------------------------------------ */
 	.fish-zone {
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: 2rem;
+		position: relative;
+		width: 100%;
 		height: 110px;
 		overflow: hidden;
 		pointer-events: none;
@@ -692,10 +690,11 @@ const skillReelRows = [
 	}
 
 	.skills-reel-title {
-		font-size: clamp(2rem, 7vw, 3.5rem);
-		line-height: 1.05;
-		margin: 0 0 2rem;
+		font-size: clamp(1.1rem, 3vw, 1.5rem);
+		line-height: 1.2;
+		margin: 0 0 1.25rem;
 		color: #fff;
+		text-align: left;
 	}
 
 	.reel-row {
@@ -761,12 +760,6 @@ const skillReelRows = [
 		margin-right: 2.25rem;
 		color: var(--dive-accent);
 		opacity: 0.4;
-	}
-
-	@media (min-width: 40em) {
-		.skills-reel {
-			text-align: right;
-		}
 	}
 
 	.section-head {

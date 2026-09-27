@@ -412,7 +412,7 @@ if (reelRows.length) {
     if (prefersReducedMotion) {
         // Leave the rows static; still readable, just not scrolling.
     } else {
-        const speeds = [42, 50, 46]; // px/sec, one per row, for a less mechanical feel
+        const speeds = [16, 20, 18]; // px/sec, one per row -- slow ambient drift
 
         const startReel = (row: HTMLElement, index: number) => {
             const track = row.querySelector<HTMLElement>(".reel-track");
@@ -421,19 +421,40 @@ if (reelRows.length) {
             const speed = speeds[index % speeds.length];
             const duration = groupWidth / speed;
 
-            if (row.dataset.dir === "right") {
-                gsap.fromTo(
-                    track,
-                    { xPercent: -50 },
-                    { xPercent: 0, duration, ease: "none", repeat: -1 },
-                );
-            } else {
-                gsap.to(track, {
-                    xPercent: -50,
-                    duration,
-                    ease: "none",
-                    repeat: -1,
+            const beginDrift = () => {
+                if (row.dataset.dir === "right") {
+                    gsap.fromTo(
+                        track,
+                        { xPercent: -50 },
+                        { xPercent: 0, duration, ease: "none", repeat: -1 },
+                    );
+                } else {
+                    gsap.to(track, {
+                        xPercent: -50,
+                        duration,
+                        ease: "none",
+                        repeat: -1,
+                    });
+                }
+            };
+
+            // Quick left-to-right "pop in" of the visible tag/items over
+            // ~2s, then settle into the slow, continuous drift above.
+            const introItems = track.querySelectorAll<HTMLElement>(
+                ".reel-group:first-child > *",
+            );
+            if (introItems.length) {
+                gsap.set(introItems, { autoAlpha: 0, y: 10 });
+                gsap.to(introItems, {
+                    autoAlpha: 1,
+                    y: 0,
+                    duration: 0.35,
+                    ease: "back.out(1.7)",
+                    stagger: { each: 1.6 / introItems.length, from: 0 },
+                    onComplete: beginDrift,
                 });
+            } else {
+                beginDrift();
             }
         };
 

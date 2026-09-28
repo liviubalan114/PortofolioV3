@@ -95,13 +95,10 @@ const footerLinks = [
             <nav class="main-nav">
                 <div class="nav-links">
                     <a href="#" class="showreel-link">Showreel</a>
-                    <a href={import.meta.env.BASE_URL}>Home</a>
                     <a href={`${import.meta.env.BASE_URL}#about`}>About</a>
                     <a href={`${import.meta.env.BASE_URL}/projects`}>Projects</a
                     >
-                </div>
-                <div class="nav-actions">
-                    <a href="#site-footer" class="cta-button">Let's talk</a>
+                    <a href="#site-footer">Let's talk</a>
                 </div>
             </nav>
         </header>
@@ -188,5 +185,7 @@ const footerLinks = [
         </footer>
 
         <ShowreelModal />
+
+        <script src="../scripts/nav-interactions.ts"></script>
     </body>
 </html>

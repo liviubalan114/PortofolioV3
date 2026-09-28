@@ -1,11 +1,148 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 
 const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
 ).matches;
+
+// --- Hero hook: fishing-hook line art draws itself in on load --------------
+const heroHookPath = document.querySelector<SVGPathElement>(".hero-hook-path");
+
+if (heroHookPath) {
+    if (prefersReducedMotion) {
+        gsap.set(heroHookPath, { drawSVG: "100%" });
+    } else {
+        gsap.fromTo(
+            heroHookPath,
+            { drawSVG: "0%" },
+            { drawSVG: "100%", duration: 1.8, ease: "power2.inOut", delay: 0.3 },
+        );
+    }
+}
+
+// --- About section: staggered reveal + a settling photo card --------------
+// The text lines rise in one after another, the pull-quote's oversized
+// quotation mark pops in with a bit of overshoot, and the photo card
+// un-tilts into its resting angle -- a bit more alive than a plain fade.
+const aboutSection = document.querySelector<HTMLElement>(
+    ".dive-section--about",
+);
+
+if (aboutSection && !prefersReducedMotion) {
+    const kicker = aboutSection.querySelector(".section-kicker");
+    const heading = aboutSection.querySelector(".dive-heading");
+    const paragraphs = aboutSection.querySelectorAll(".dive-sub");
+    const quoteMark = aboutSection.querySelector(".about-quote-mark");
+    const quoteText = aboutSection.querySelector(".about-quote p");
+    const photoTileA = aboutSection.querySelector(".about-photo-tile--a");
+    const photoTileB = aboutSection.querySelector(".about-photo-tile--b");
+    const photoTileC = aboutSection.querySelector(".about-photo-tile--c");
+    const photoString = aboutSection.querySelector(
+        ".about-photo-string-path",
+    );
+    const stringPath = aboutSection.querySelector<SVGPathElement>(
+        ".about-string-path",
+    );
+
+    const tl = gsap.timeline({
+        scrollTrigger: {
+            trigger: aboutSection,
+            start: "top 70%",
+            once: true,
+        },
+    });
+
+    if (kicker)
+        tl.from(
+            kicker,
+            { y: 28, opacity: 0, scale: 0.9, duration: 0.65, ease: "power2.out" },
+            0,
+        );
+    if (heading)
+        tl.from(heading, { y: 24, opacity: 0, duration: 0.6 }, 0.55);
+    if (stringPath)
+        tl.fromTo(
+            stringPath,
+            { drawSVG: "0%" },
+            { drawSVG: "100%", duration: 0.9, ease: "power2.inOut" },
+            0.65,
+        );
+    if (paragraphs.length)
+        tl.from(
+            paragraphs,
+            { y: 20, opacity: 0, duration: 0.55, stagger: 0.12 },
+            0.7,
+        );
+    if (photoString)
+        tl.from(
+            photoString,
+            { opacity: 0, duration: 0.6, ease: "power1.out" },
+            0.1,
+        );
+    if (photoTileA)
+        tl.from(
+            photoTileA,
+            {
+                rotate: -32,
+                scale: 0.6,
+                opacity: 0,
+                duration: 0.7,
+                ease: "back.out(1.7)",
+            },
+            0.2,
+        );
+    if (photoTileB)
+        tl.from(
+            photoTileB,
+            {
+                rotate: 30,
+                scale: 0.6,
+                opacity: 0,
+                duration: 0.7,
+                ease: "back.out(1.7)",
+            },
+            0.32,
+        );
+    if (photoTileC)
+        tl.from(
+            photoTileC,
+            {
+                rotate: -29,
+                scale: 0.6,
+                opacity: 0,
+                duration: 0.7,
+                ease: "back.out(1.7)",
+            },
+            0.44,
+        );
+    if (quoteMark)
+        tl.from(
+            quoteMark,
+            { scale: 0, opacity: 0, duration: 0.5, ease: "back.out(2.4)" },
+            0.55,
+        );
+    if (quoteText)
+        tl.from(quoteText, { y: 14, opacity: 0, duration: 0.5 }, 0.65);
+
+    // A slow, gentle up/down drift on each tile, each with its own
+    // duration/delay so the three never sync up -- keeps the photo
+    // cluster feeling alive instead of static once revealed.
+    const floaters = [photoTileA, photoTileB, photoTileC];
+    floaters.forEach((tile, i) => {
+        if (!tile) return;
+        gsap.to(tile, {
+            y: i % 2 === 0 ? "+=10" : "-=10",
+            duration: 2.4 + i * 0.4,
+            delay: i * 0.3,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+        });
+    });
+}
 
 // --- Ambient wave canvas --------------------------------------------------
 // A few translucent sine layers drifting behind every section, giving the
@@ -137,6 +274,37 @@ if (bubbleLayer && !prefersReducedMotion) {
         lastSpawn = now;
         spawnBubble(event.clientX, event.clientY);
     });
+
+    // Scrolling stirs up its own little current of bubbles rising from the
+    // bottom of the screen -- fast or slow, so the water always feels alive
+    // while you move through the page, not just when the mouse wiggles.
+    // Throttled on a fixed timer (not tied to scroll speed) so a fast flick
+    // can't flood the DOM; faster scrolling just earns a couple of extra
+    // bubbles per tick instead of firing more often.
+    const SCROLL_SPAWN_INTERVAL = 120; // ms between scroll-triggered bubbles
+    let lastScrollSpawn = 0;
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener(
+        "scroll",
+        () => {
+            const currentScrollY = window.scrollY;
+            const delta = Math.abs(currentScrollY - lastScrollY);
+            lastScrollY = currentScrollY;
+            if (!isUnderwater) return;
+            const now = performance.now();
+            if (now - lastScrollSpawn < SCROLL_SPAWN_INTERVAL) return;
+            lastScrollSpawn = now;
+
+            const count = delta > 40 ? 2 : 1;
+            for (let i = 0; i < count; i++) {
+                const x = gsap.utils.random(0, window.innerWidth);
+                const y = window.innerHeight + gsap.utils.random(0, 20);
+                spawnBubble(x, y);
+            }
+        },
+        { passive: true },
+    );
 
     // A wide scatter of bubbles from every edge of the screen, staggered
     // slightly so they don't all pop into existence in the same frame --
@@ -353,13 +521,17 @@ if (fishZone && fish && fishTailGroup && !prefersReducedMotion) {
     });
 
     let facing = 1; // 1 = facing/moving right, -1 = facing/moving left
-    gsap.set(fish, { x: fishZone.offsetWidth * 0.3 });
+    const margin = 90;
+
+    // Keep the fish parked just off the left edge (and invisible) until the
+    // zone is actually about to scroll into view -- that way it's never
+    // wandered off-frame by the time the visitor gets here.
+    gsap.set(fish, { x: -margin, opacity: 0 });
 
     function swimOnce() {
         const zoneWidth = fishZone!.offsetWidth;
         // Let the target sometimes fall outside the zone's own width so the
         // fish genuinely swims off-frame before turning back.
-        const margin = 90;
         const targetX = gsap.utils.random(-margin, zoneWidth + margin);
         const currentX = Number(gsap.getProperty(fish, "x")) || 0;
         const distance = Math.abs(targetX - currentX);
@@ -395,7 +567,25 @@ if (fishZone && fish && fishTailGroup && !prefersReducedMotion) {
         });
     }
 
-    swimOnce();
+    // The first time the fish zone is about to be seen, make sure the fish
+    // is genuinely swimming onto the screen from off-frame -- guaranteeing
+    // the visitor catches it -- then hand off to the regular free-roam loop.
+    ScrollTrigger.create({
+        trigger: fishZone,
+        start: "top 90%",
+        once: true,
+        onEnter: () => {
+            const zoneWidth = fishZone!.offsetWidth;
+            gsap.set(fish, { x: -margin, opacity: 1, scaleX: 1 });
+            facing = 1;
+            gsap.to(fish, {
+                x: zoneWidth * 0.35,
+                duration: 2.2,
+                ease: "sine.inOut",
+                onComplete: swimOnce,
+            });
+        },
+    });
 }
 
 // --- "What I learned" skills reel: infinite marquee rows ------------------

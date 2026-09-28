@@ -1,7 +1,8 @@
 ---
-title: "Lorem Ipsum Project"
+title: "You Are a Beast"
 description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
 date: "2026-01-01"
+tags: ["UX/UI", "Visual Design", "Coding"]
 ---
 
 ## Overview

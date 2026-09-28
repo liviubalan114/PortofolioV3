@@ -1,7 +1,8 @@
 ---
-title: "Lorem Ipsum Project"
+title: "Growing Up With Screens"
 description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
 date: "2026-01-01"
+tags: ["UX/UI", "Research"]
 ---
 
 ## Overview

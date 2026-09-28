@@ -2,9 +2,19 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
-// Get first 4 projects for the featured section
+// Featured section on the homepage -- pinned to specific slugs (in this
+// exact order) rather than relying on collection read order, which isn't
+// guaranteed to be stable.
 const allProjects = await getCollection("projects");
-const featuredProjects = allProjects.slice(0, 4);
+const featuredSlugs = [
+	"building-my-portfolio",
+	"data-to-archetype",
+	"echoes-of-marie",
+	"shards-of-misfortune",
+];
+const featuredProjects = featuredSlugs
+	.map((slug) => allProjects.find((project) => project.id === slug))
+	.filter((project) => project !== undefined);
 
 // "What I learned" skills reel -- three infinite marquee rows under the
 // About section. Software is split across two rows, skills get the third.
@@ -278,7 +288,7 @@ const skillReelRows = [
 			</div>
 			<div class="projects-grid">
 				{
-					featuredProjects.map((project) => (
+					featuredProjects.map((project, i) => (
 						<div class="project-card-wrap">
 							<div class="hook-rig" aria-hidden="true">
 								<span class="hook-rope" />
@@ -310,9 +320,30 @@ const skillReelRows = [
 								<div class="project-image">
 									<div class="image-placeholder" />
 								</div>
-								<h3 class="project-title">
-									{project.data.title}
-								</h3>
+								<div class="project-meta">
+									<span
+										class="project-index"
+										aria-hidden="true"
+									>
+										{String(i + 1).padStart(2, "0")}
+									</span>
+									<div class="project-info">
+										<h3 class="project-title">
+											{project.data.title}
+										</h3>
+										{project.data.tags && (
+											<ul class="project-tags">
+												{project.data.tags.map(
+													(tag) => (
+														<li class="project-tag">
+															{tag}
+														</li>
+													),
+												)}
+											</ul>
+										)}
+									</div>
+								</div>
 							</a>
 						</div>
 					))
@@ -866,8 +897,14 @@ const skillReelRows = [
 	}
 
 	.hero-hook {
-		width: 4rem;
-		margin: 0 0 1rem;
+		position: absolute;
+		top: calc(50% - 3rem);
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: 32rem;
+		margin: 0;
+		z-index: -1;
+		pointer-events: none;
 	}
 
 	.hero-hook-svg {
@@ -880,14 +917,14 @@ const skillReelRows = [
 	.hero-hook-path {
 		fill: none;
 		stroke: #ee2a7b;
-		stroke-width: 6;
+		stroke-width: 3;
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}
 
 	@media (min-width: 48em) {
 		.hero-hook {
-			width: 5.5rem;
+			width: 45rem;
 		}
 	}
 
@@ -1068,7 +1105,7 @@ const skillReelRows = [
 	   a normal heading sitting above them. */
 	.skills-reel-title {
 		position: absolute;
-		top: -5.5rem;
+		top: -6rem;
 		left: 50%;
 		transform: translateX(-50%);
 		width: 100%;
@@ -1254,11 +1291,55 @@ const skillReelRows = [
 	}
 
 	.project-title {
-		font-size: 1.1rem;
-		font-weight: 600;
+		font-family: "DM Serif Text", serif;
+		font-size: 1.6rem;
+		font-weight: 400;
 		margin: 0;
-		line-height: 1.4;
+		line-height: 1.25;
 		color: #fff;
+	}
+
+	.project-meta {
+		display: flex;
+		align-items: flex-start;
+		gap: 1.1rem;
+	}
+
+	.project-index {
+		font-family: "DM Serif Text", serif;
+		font-size: 1.9rem;
+		line-height: 1;
+		color: var(--dive-accent);
+		opacity: 0.55;
+	}
+
+	.project-info {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.project-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		list-style: none;
+		margin: 0.7rem 0 0;
+		padding: 0;
+	}
+
+	.project-tag {
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--dive-teal-4);
+		background: var(--dive-accent);
+		padding: 0.35em 0.85em;
+		border-radius: 999rem;
+	}
+
+	.project-tag:nth-child(even) {
+		background: rgba(255, 255, 255, 0.85);
 	}
 
 	@media (min-width: 40em) {

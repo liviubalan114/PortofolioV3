@@ -23,125 +23,250 @@ if (heroHookPath) {
     }
 }
 
-// --- About section: staggered reveal + a settling photo card --------------
-// The text lines rise in one after another, the pull-quote's oversized
-// quotation mark pops in with a bit of overshoot, and the photo card
-// un-tilts into its resting angle -- a bit more alive than a plain fade.
+// --- Trails: one long line through a set of anchor points, drawn on scroll -
+// Anchors are measured with offsetLeft/offsetTop (not getBoundingClientRect)
+// so in-flight reveal transforms on the cards never bend the line.
+type Point = { x: number; y: number };
+
+function offsetWithin(el: HTMLElement, ancestor: HTMLElement): Point {
+    let x = 0;
+    let y = 0;
+    let node: HTMLElement | null = el;
+    while (node && node !== ancestor) {
+        x += node.offsetLeft;
+        y += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
+    }
+    return { x, y };
+}
+
+// Each segment's control points overshoot sideways past its endpoints, so
+// the line swings in loose S-curves instead of going point to point.
+function trailPath(points: Point[], overshoot = 0.35) {
+    let d = `M${points[0].x},${points[0].y}`;
+    for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1];
+        const b = points[i];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        d += ` C${a.x - dx * overshoot},${a.y + dy * 0.55} ${b.x + dx * overshoot},${b.y - dy * 0.55} ${b.x},${b.y}`;
+    }
+    return d;
+}
+
+function setupTrail(
+    container: HTMLElement,
+    svg: SVGSVGElement,
+    path: SVGPathElement,
+    getPoints: () => Point[],
+    start: string,
+    end: string,
+) {
+    let tween: gsap.core.Tween | null = null;
+
+    const build = () => {
+        svg.setAttribute(
+            "viewBox",
+            `0 0 ${container.offsetWidth} ${container.offsetHeight}`,
+        );
+        path.setAttribute("d", trailPath(getPoints()));
+        if (prefersReducedMotion) return;
+        tween?.scrollTrigger?.kill();
+        tween?.kill();
+        tween = gsap.fromTo(
+            path,
+            { drawSVG: "0%" },
+            {
+                drawSVG: "100%",
+                ease: "none",
+                scrollTrigger: { trigger: container, start, end, scrub: 0.6 },
+            },
+        );
+    };
+
+    build();
+    window.addEventListener("load", build);
+    let resizeTimer = 0;
+    window.addEventListener("resize", () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(build, 200);
+    });
+}
+
+// --- About: hello line, story stops on a string, word-by-word quote --------
 const aboutSection = document.querySelector<HTMLElement>(
     ".dive-section--about",
 );
 
-if (aboutSection && !prefersReducedMotion) {
-    const kicker = aboutSection.querySelector(".section-kicker");
-    const heading = aboutSection.querySelector(".dive-heading");
-    const paragraphs = aboutSection.querySelectorAll(".dive-sub");
-    const quoteMark = aboutSection.querySelector(".about-quote-mark");
-    const quoteText = aboutSection.querySelector(".about-quote p");
-    const photoTileA = aboutSection.querySelector(".about-photo-tile--a");
-    const photoTileB = aboutSection.querySelector(".about-photo-tile--b");
-    const photoTileC = aboutSection.querySelector(".about-photo-tile--c");
-    const photoString = aboutSection.querySelector(
-        ".about-photo-string-path",
+if (aboutSection) {
+    const journey = aboutSection.querySelector<HTMLElement>(".about-journey");
+    const trailSvg = aboutSection.querySelector<SVGSVGElement>(".about-trail");
+    const trailPathEl =
+        aboutSection.querySelector<SVGPathElement>(".about-trail-path");
+    const stops = Array.from(
+        aboutSection.querySelectorAll<HTMLElement>(".about-stop"),
     );
-    const stringPath = aboutSection.querySelector<SVGPathElement>(
-        ".about-string-path",
-    );
+    const quoteText =
+        aboutSection.querySelector<HTMLElement>(".about-quote-text");
 
-    const tl = gsap.timeline({
-        scrollTrigger: {
-            trigger: aboutSection,
-            start: "top 70%",
-            once: true,
-        },
-    });
-
-    if (kicker)
-        tl.from(
-            kicker,
-            { y: 28, opacity: 0, scale: 0.9, duration: 0.65, ease: "power2.out" },
-            0,
-        );
-    if (heading)
-        tl.from(heading, { y: 24, opacity: 0, duration: 0.6 }, 0.55);
-    if (stringPath)
-        tl.fromTo(
-            stringPath,
-            { drawSVG: "0%" },
-            { drawSVG: "100%", duration: 0.9, ease: "power2.inOut" },
-            0.65,
-        );
-    if (paragraphs.length)
-        tl.from(
-            paragraphs,
-            { y: 20, opacity: 0, duration: 0.55, stagger: 0.12 },
-            0.7,
-        );
-    if (photoString)
-        tl.from(
-            photoString,
-            { opacity: 0, duration: 0.6, ease: "power1.out" },
-            0.1,
-        );
-    if (photoTileA)
-        tl.from(
-            photoTileA,
-            {
-                rotate: -32,
-                scale: 0.6,
-                opacity: 0,
-                duration: 0.7,
-                ease: "back.out(1.7)",
-            },
-            0.2,
-        );
-    if (photoTileB)
-        tl.from(
-            photoTileB,
-            {
-                rotate: 30,
-                scale: 0.6,
-                opacity: 0,
-                duration: 0.7,
-                ease: "back.out(1.7)",
-            },
-            0.32,
-        );
-    if (photoTileC)
-        tl.from(
-            photoTileC,
-            {
-                rotate: -29,
-                scale: 0.6,
-                opacity: 0,
-                duration: 0.7,
-                ease: "back.out(1.7)",
-            },
-            0.44,
-        );
-    if (quoteMark)
-        tl.from(
-            quoteMark,
-            { scale: 0, opacity: 0, duration: 0.5, ease: "back.out(2.4)" },
-            0.55,
-        );
-    if (quoteText)
-        tl.from(quoteText, { y: 14, opacity: 0, duration: 0.5 }, 0.65);
-
-    // A slow, gentle up/down drift on each tile, each with its own
-    // duration/delay so the three never sync up -- keeps the photo
-    // cluster feeling alive instead of static once revealed.
-    const floaters = [photoTileA, photoTileB, photoTileC];
-    floaters.forEach((tile, i) => {
-        if (!tile) return;
-        gsap.to(tile, {
-            y: i % 2 === 0 ? "+=10" : "-=10",
-            duration: 2.4 + i * 0.4,
-            delay: i * 0.3,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
+    // Split the quote into word spans so it can light up word by word.
+    const quoteWords: HTMLElement[] = [];
+    if (quoteText) {
+        const words = (quoteText.textContent ?? "").trim().split(/\s+/);
+        quoteText.textContent = "";
+        words.forEach((word, i) => {
+            const span = document.createElement("span");
+            span.className = "quote-word";
+            span.textContent = i < words.length - 1 ? `${word} ` : word;
+            quoteText.appendChild(span);
+            quoteWords.push(span);
         });
-    });
+    }
+
+    // The string runs from the hello down through each stop's doodle and
+    // off toward the quote.
+    if (journey && trailSvg && trailPathEl) {
+        setupTrail(
+            journey,
+            trailSvg,
+            trailPathEl,
+            () => {
+                const w = journey.offsetWidth;
+                const h = journey.offsetHeight;
+                const anchors = stops.map((stop) => {
+                    const doodle =
+                        stop.querySelector<HTMLElement>(".about-doodle-wrap") ??
+                        stop;
+                    const o = offsetWithin(doodle, journey);
+                    return {
+                        x: o.x + doodle.offsetWidth / 2,
+                        y: o.y + doodle.offsetHeight / 2,
+                    };
+                });
+                return [{ x: w * 0.08, y: -90 }, ...anchors, { x: w * 0.5, y: h + 110 }];
+            },
+            "top 75%",
+            "bottom 55%",
+        );
+    }
+
+    if (!prefersReducedMotion) {
+        const kicker = aboutSection.querySelector(".about-kicker");
+        const helloLine = aboutSection.querySelector(
+            ".about-line:first-child .about-line-inner",
+        );
+        const helloSub = aboutSection.querySelector(".about-line--sub");
+        const face = aboutSection.querySelector(".about-face");
+        const underline = aboutSection.querySelector(".about-underline path");
+
+        const helloTl = gsap.timeline({
+            scrollTrigger: { trigger: aboutSection, start: "top 70%", once: true },
+        });
+        if (kicker)
+            helloTl.from(kicker, {
+                y: 28,
+                opacity: 0,
+                scale: 0.9,
+                duration: 0.65,
+                ease: "power2.out",
+            }, 0);
+        if (helloLine)
+            helloTl.from(helloLine, { yPercent: 110, duration: 0.9, ease: "power4.out" }, 0.35);
+        if (face)
+            helloTl.from(face, {
+                scale: 0,
+                rotation: -45,
+                duration: 0.8,
+                ease: "back.out(2.2)",
+            }, 0.7);
+        if (helloSub)
+            helloTl.from(helloSub, { y: 30, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.75);
+        if (underline)
+            helloTl.fromTo(
+                underline,
+                { drawSVG: "0%" },
+                { drawSVG: "100%", duration: 0.8, ease: "power2.inOut" },
+                1.25,
+            );
+
+        stops.forEach((stop) => {
+            const card = stop.querySelector(".about-stop-card");
+            const doodleParts = stop.querySelectorAll(
+                ".about-doodle path, .about-doodle circle",
+            );
+            const textBits = stop.querySelectorAll(
+                ".about-stop-meta, .about-stop-title, .about-stop-body",
+            );
+            const chips = stop.querySelectorAll(".about-chips li");
+            const tilt = stop.dataset.side === "right" ? 5 : -5;
+
+            const tl = gsap.timeline({
+                scrollTrigger: { trigger: stop, start: "top 80%", once: true },
+            });
+            if (card)
+                tl.from(card, {
+                    y: 80,
+                    rotation: tilt,
+                    opacity: 0,
+                    duration: 0.9,
+                    ease: "back.out(1.4)",
+                }, 0);
+            if (doodleParts.length)
+                tl.fromTo(
+                    doodleParts,
+                    { drawSVG: "0%" },
+                    { drawSVG: "100%", duration: 0.7, ease: "power2.inOut", stagger: 0.12 },
+                    0.3,
+                );
+            if (textBits.length)
+                tl.from(textBits, {
+                    y: 18,
+                    opacity: 0,
+                    duration: 0.55,
+                    ease: "power2.out",
+                    stagger: 0.08,
+                }, 0.35);
+            if (chips.length)
+                tl.fromTo(
+                    chips,
+                    { scale: 0, rotation: (i: number) => (i % 2 ? 12 : -12) },
+                    {
+                        scale: 1,
+                        rotation: 0,
+                        duration: 0.6,
+                        ease: "back.out(2.5)",
+                        stagger: 0.09,
+                    },
+                    0.75,
+                );
+        });
+
+        const quoteMark = aboutSection.querySelector(".about-quote-mark");
+        if (quoteMark)
+            gsap.from(quoteMark, {
+                scale: 0,
+                rotation: -20,
+                duration: 0.7,
+                ease: "back.out(2.4)",
+                scrollTrigger: { trigger: quoteMark, start: "top 85%", once: true },
+            });
+        if (quoteText && quoteWords.length)
+            gsap.fromTo(
+                quoteWords,
+                { opacity: 0.15 },
+                {
+                    opacity: 1,
+                    ease: "none",
+                    stagger: 0.1,
+                    scrollTrigger: {
+                        trigger: quoteText,
+                        start: "top 80%",
+                        end: "bottom 50%",
+                        scrub: true,
+                    },
+                },
+            );
+    }
 }
 
 // --- Ambient wave canvas --------------------------------------------------
@@ -182,22 +307,46 @@ if (canvas) {
         ctx.fill();
     }
 
-    function render(time: number) {
+    function draw(time: number) {
         if (!ctx) return;
         const t = time / 1000;
         ctx.clearRect(0, 0, width, height);
         drawLayer(t, 18, 260, height * 0.2, 0.35, 0.08);
         drawLayer(t, 24, 220, height * 0.45, 0.28, 0.06);
         drawLayer(t, 30, 300, height * 0.7, 0.22, 0.05);
-        requestAnimationFrame(render);
     }
 
     resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
-    if (!prefersReducedMotion) {
-        requestAnimationFrame(render);
+
+    if (prefersReducedMotion) {
+        draw(0);
+        window.addEventListener("resize", () => {
+            resizeCanvas();
+            draw(0);
+        });
     } else {
-        render(0);
+        window.addEventListener("resize", resizeCanvas);
+
+        // The canvas only shows through the underwater gradient (the white
+        // hero covers it), so only animate while that area is on screen.
+        let frame = 0;
+        const loop = (time: number) => {
+            draw(time);
+            frame = requestAnimationFrame(loop);
+        };
+        const water = document.querySelector(".underwater-gradient");
+        if (water) {
+            new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting && !frame) {
+                    frame = requestAnimationFrame(loop);
+                } else if (!entry.isIntersecting && frame) {
+                    cancelAnimationFrame(frame);
+                    frame = 0;
+                }
+            }).observe(water);
+        } else {
+            frame = requestAnimationFrame(loop);
+        }
     }
 }
 
@@ -267,13 +416,17 @@ if (bubbleLayer && !prefersReducedMotion) {
             }, duration * 0.65);
     }
 
-    window.addEventListener("mousemove", (event) => {
-        if (!isUnderwater) return;
-        const now = performance.now();
-        if (now - lastSpawn < SPAWN_INTERVAL) return;
-        lastSpawn = now;
-        spawnBubble(event.clientX, event.clientY);
-    });
+    window.addEventListener(
+        "mousemove",
+        (event) => {
+            if (!isUnderwater) return;
+            const now = performance.now();
+            if (now - lastSpawn < SPAWN_INTERVAL) return;
+            lastSpawn = now;
+            spawnBubble(event.clientX, event.clientY);
+        },
+        { passive: true },
+    );
 
     // Scrolling stirs up its own little current of bubbles rising from the
     // bottom of the screen -- fast or slow, so the water always feels alive
@@ -443,63 +596,159 @@ if (!prefersReducedMotion) {
     });
 }
 
-// --- Fish hooks: each project card gets reeled up into place --------------
-// Each hook falls fast from way above, grabs its card, and drags it into
-// place within a short scroll window; columns are staggered slightly so the
-// hooks feel like a relay (one grabs, then the next one over starts) rather
-// than every card in a row snapping in unison.
+// --- Projects: fishing line trail + hook-and-reel card reveals -------------
+const projectsGrid = document.querySelector<HTMLElement>(".projects-grid");
 const projectWraps = Array.from(
     document.querySelectorAll<HTMLElement>(".project-card-wrap"),
 );
 
-if (projectWraps.length) {
-    projectWraps.forEach((wrap, i) => {
-        const rope = wrap.querySelector<HTMLElement>(".hook-rope");
-        const hookIcon = wrap.querySelector<HTMLElement>(".hook-icon");
-        const card = wrap.querySelector<HTMLElement>(".project-card");
-        if (!rope || !hookIcon || !card) return;
-
-        if (prefersReducedMotion) {
-            // Skip the animation entirely; leave the card in its natural place.
-            return;
-        }
-
-        // Odd columns start their fall a little later than even columns, so
-        // side-by-side cards don't get hooked at the exact same instant.
-        const isOffset = i % 2 === 1;
-        const start = isOffset ? "top 82%" : "top 95%";
-        const end = isOffset ? "top 50%" : "top 63%";
-
-        gsap.timeline({
-            scrollTrigger: {
-                trigger: wrap,
-                start,
-                end,
-                scrub: 0.3,
+if (projectsGrid) {
+    const svg = projectsGrid.querySelector<SVGSVGElement>(".projects-trail");
+    const path = projectsGrid.querySelector<SVGPathElement>(
+        ".projects-trail-path",
+    );
+    if (svg && path && projectWraps.length) {
+        setupTrail(
+            projectsGrid,
+            svg,
+            path,
+            () => {
+                const w = projectsGrid.offsetWidth;
+                const h = projectsGrid.offsetHeight;
+                const anchors = projectWraps.map((wrap) => {
+                    const visual =
+                        wrap.querySelector<HTMLElement>(".project-visual") ?? wrap;
+                    const o = offsetWithin(visual, projectsGrid);
+                    return {
+                        x: o.x + visual.offsetWidth / 2,
+                        y: o.y + visual.offsetHeight / 2,
+                    };
+                });
+                return [{ x: w * 0.5, y: -160 }, ...anchors, { x: w * 0.5, y: h + 120 }];
             },
-        })
-            .fromTo(
-                rope,
-                { scaleY: 0 },
-                { scaleY: 1, ease: "none" },
-                0,
-            )
-            .fromTo(
-                hookIcon,
-                { opacity: 0, y: -10 },
-                { opacity: 1, y: 0, ease: "none" },
-                0.05,
-            )
-            .fromTo(
-                card,
-                { y: 90, opacity: 0, rotate: -2 },
-                { y: 0, opacity: 1, rotate: 0, ease: "none" },
-                0.25,
-            )
-            .to(rope, { scaleY: 0.55, ease: "none" }, 0.65)
-            .to(hookIcon, { opacity: 0, ease: "none" }, 0.75);
-    });
+            "top 70%",
+            "bottom 60%",
+        );
+    }
 }
+
+// Each card: fishing lines streak across, the hook drops and bites, reels
+// the image up with a bounce and lets go; the stack fans out, the string-art
+// shape draws itself, and only then does the text come in.
+projectWraps.forEach((wrap) => {
+    const card = wrap.querySelector<HTMLElement>(".project-card");
+    const rig = wrap.querySelector<HTMLElement>(".hook-rig");
+    const frame = wrap.querySelector<HTMLElement>(".project-frame");
+    if (!card || !rig || !frame || prefersReducedMotion) return;
+
+    const lines = wrap.querySelectorAll(".project-line");
+    const stackBack = wrap.querySelector(".project-stack--back");
+    const stackOutline = wrap.querySelector(".project-stack--outline");
+    const decoPath = wrap.querySelector(".project-deco path");
+    const tags = wrap.querySelectorAll(".project-tag");
+    const bignum = wrap.querySelector(".project-bignum");
+    const index = wrap.querySelector(".project-index");
+    const words = wrap.querySelectorAll(".project-title .word");
+    const description = wrap.querySelector(".project-description");
+    const cta = wrap.querySelector(".project-cta");
+    const isRight = wrap.dataset.side === "right";
+
+    const CATCH_DEPTH = 170; // px below its resting spot where the hook bites
+    const above = -window.innerHeight;
+
+    if (bignum)
+        gsap.fromTo(
+            bignum,
+            { y: 90 },
+            {
+                y: -90,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: wrap,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true,
+                },
+            },
+        );
+
+    gsap.set(frame, {
+        y: CATCH_DEPTH,
+        opacity: 0,
+        rotation: isRight ? 6 : -6,
+        transformPerspective: 900,
+    });
+    gsap.set(rig, { y: above });
+    if (lines.length) gsap.set(lines, { drawSVG: "0% 0%", visibility: "visible" });
+    if (decoPath) gsap.set(decoPath, { drawSVG: "0%" });
+
+    const tl = gsap.timeline({
+        scrollTrigger: { trigger: wrap, start: "top 72%", once: true },
+    });
+
+    lines.forEach((line, i) => {
+        const at = i * 0.12;
+        tl.to(line, { drawSVG: "0% 100%", duration: 0.6, ease: "power2.inOut" }, at)
+            .to(line, { drawSVG: "100% 100%", duration: 0.6, ease: "power2.in" }, at + 0.45);
+    });
+
+    // Parked a screen above its card, a waiting hook would hang over the
+    // previous card, so it only becomes visible for its own drop.
+    tl.set(rig, { visibility: "visible" }, 0.15)
+        .to(rig, { y: CATCH_DEPTH, duration: 0.6, ease: "power3.in" }, 0.15)
+        .to(frame, { opacity: 1, duration: 0.15 }, 0.72)
+        .to([rig, frame], {
+            y: CATCH_DEPTH + 18,
+            duration: 0.12,
+            ease: "power2.out",
+            yoyo: true,
+            repeat: 1,
+        }, 0.75)
+        .to([rig, frame], { y: 0, duration: 0.85, ease: "back.out(1.5)" }, 1)
+        .to(frame, { rotation: 0, duration: 1.1, ease: "elastic.out(1, 0.45)" }, 1)
+        .to(rig, { y: above, duration: 0.55, ease: "power3.in" }, 1.85)
+        .set(rig, { visibility: "hidden" });
+
+    if (stackBack)
+        tl.from(stackBack, { x: 0, y: 0, rotation: 0, duration: 0.7, ease: "back.out(2)" }, 1.9);
+    if (stackOutline)
+        tl.from(stackOutline, { x: 0, y: 0, rotation: 0, duration: 0.7, ease: "back.out(2)" }, 1.98);
+    if (decoPath)
+        tl.to(decoPath, { drawSVG: "100%", duration: 1.2, ease: "power2.inOut" }, 1.95);
+
+    if (bignum)
+        tl.from(bignum, { opacity: 0, x: isRight ? -120 : 120, duration: 1, ease: "power3.out" }, 2.05);
+    if (index)
+        tl.from(index, { scale: 0, opacity: 0, duration: 0.5, ease: "back.out(2.5)" }, 2.1);
+    if (words.length)
+        tl.from(words, { yPercent: 115, duration: 0.7, ease: "power4.out", stagger: 0.07 }, 2.2);
+    if (tags.length)
+        tl.from(tags, {
+            y: -40,
+            opacity: 0,
+            rotation: (i: number) => (i % 2 ? 20 : -20),
+            duration: 1.1,
+            ease: "elastic.out(1, 0.4)",
+            stagger: 0.1,
+        }, 2.3);
+    if (description)
+        tl.from(description, { y: 20, opacity: 0, duration: 0.6, ease: "power2.out" }, 2.45);
+    if (cta)
+        tl.from(cta, { x: -16, opacity: 0, duration: 0.5, ease: "power2.out" }, 2.6);
+
+    // Hover: the frame tilts toward the pointer in 3D.
+    const tiltX = gsap.quickTo(frame, "rotationX", { duration: 0.5, ease: "power3" });
+    const tiltY = gsap.quickTo(frame, "rotationY", { duration: 0.5, ease: "power3" });
+    card.addEventListener("pointermove", (event) => {
+        const r = frame.getBoundingClientRect();
+        tiltY(((event.clientX - r.left) / r.width - 0.5) * 12);
+        tiltX(-((event.clientY - r.top) / r.height - 0.5) * 12);
+    }, { passive: true });
+    card.addEventListener("pointerleave", () => {
+        tiltX(0);
+        tiltY(0);
+    });
+});
 
 // --- Swimming fish: ambient wildlife between About and Projects -----------
 // Drawn facing left by default (head/nose at the low-x end of the artwork),

@@ -97,15 +97,9 @@ const footerLinks = [
     </head>
     <body>
         <div id="preloader" class="preloader" aria-hidden="true">
-            <div class="preloader-bubbles">
-                <span class="preloader-bubble preloader-bubble--a"></span>
-                <span class="preloader-bubble preloader-bubble--b"></span>
-                <span class="preloader-bubble preloader-bubble--c"></span>
-                <span class="preloader-bubble preloader-bubble--d"></span>
-                <span class="preloader-bubble preloader-bubble--e"></span>
-                <span class="preloader-bubble preloader-bubble--f"></span>
-            </div>
+            <div class="preloader-backdrop"></div>
             <div class="preloader-mark-wrap" set:html={logoMarkup} />
+            <div class="preloader-bubbles"></div>
         </div>
         <noscript>
             <style>
@@ -131,8 +125,7 @@ const footerLinks = [
                 <div class="nav-links">
                     <a href="#" class="showreel-link">Showreel</a>
                     <a href={`${import.meta.env.BASE_URL}#about`}>About</a>
-                    <a href={`${import.meta.env.BASE_URL}/projects`}>Projects</a
-                    >
+                    <a href={`${import.meta.env.BASE_URL}#projects`}>Projects</a>
                     <a href="#site-footer">Let's talk</a>
                 </div>
             </nav>

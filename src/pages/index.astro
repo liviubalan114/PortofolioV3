@@ -136,97 +136,144 @@ const skillReelRows = [
 			<div class="about-layout">
 				<span class="about-bg-word" aria-hidden="true">Liviu</span>
 				<p class="section-kicker about-kicker">Who am I</p>
-				<div class="about-content">
-					<div class="dive-copy">
-						<span class="about-blob" aria-hidden="true"></span>
-						<svg
-							class="about-string"
-							aria-hidden="true"
-							viewBox="0 0 160 90"
-							fill="none"
-						>
-							<path
-								class="about-string-path"
-								d="M4,70 C30,20 55,95 82,45 C100,10 120,55 156,18"
-							></path>
-						</svg>
-						<h2 class="dive-heading">
-							Hi, I'm Liviu. I'm a visual and UX designer who
-							likes to take ideas <span class="about-highlight"
-								>somewhere unexpected</span
+
+				<h2 class="about-hello">
+					<span class="about-line">
+						<span class="about-line-inner">
+							Hi, I'm
+							<span class="about-face" aria-hidden="true">
+								<Image
+									src={liviuFace}
+									alt=""
+									width={240}
+									height={240}
+								/>
+							</span>
+							Liviu.
+						</span>
+					</span>
+					<span class="about-line about-line--sub">
+						<span class="about-line-inner">
+							A visual &amp; UX designer who likes to take ideas
+							<span class="about-highlight"
+								>somewhere unexpected<svg
+									class="about-underline"
+									viewBox="0 0 300 24"
+									preserveAspectRatio="none"
+									aria-hidden="true"
+									><path
+										d="M4,16 C60,4 110,22 160,12 S250,4 296,14"
+									></path></svg
+								></span
 							>.
-						</h2>
-						<p class="dive-sub">
-							I grew up in Romania and spent eight years in art
-							school. That gave me a strong visual foundation, but
-							by the end I was burned out and knew I didn't want
-							to make the same kind of work forever. Studying
-							Digital Arts and Entertainment at Howest gave me a
-							new way to use what I'd learned: designing things
-							people can explore, use and feel.
-						</p>
-						<p class="dive-sub">
-							I'm drawn to projects where visual design,
-							interaction and motion meet.
-						</p>
-						<blockquote class="about-quote">
-							<span class="about-quote-mark" aria-hidden="true"
-								>&ldquo;</span
+						</span>
+					</span>
+				</h2>
+
+				<div class="about-journey">
+					<svg class="about-trail" aria-hidden="true">
+						<path class="about-trail-path"></path>
+					</svg>
+
+					<div class="about-stop" data-side="left">
+						<div class="about-stop-card">
+							<span class="about-doodle-wrap"><svg
+								class="about-doodle"
+								viewBox="0 0 100 100"
+								aria-hidden="true"
 							>
-							<p>
-								I love finding an unusual angle, then working
-								through the details until the idea makes sense.
-							</p>
-						</blockquote>
+								<path
+									d="M58,12 C28,12 8,33 8,57 C8,80 27,91 43,89 C53,88 54,79 50,73 C45,66 51,59 60,61 C73,64 92,64 92,44 C92,25 78,12 58,12 Z"
+								></path>
+								<circle cx="30" cy="42" r="6"></circle>
+								<circle cx="48" cy="28" r="6"></circle>
+								<circle cx="70" cy="32" r="6"></circle>
+								<path d="M62,86 L90,58"></path>
+							</svg></span>
+							<div class="about-stop-text">
+								<p class="about-stop-meta">
+									<span class="about-stop-num">01</span> Romania
+								</p>
+								<h3 class="about-stop-title">
+									Eight years of art school
+								</h3>
+								<p class="about-stop-body">
+									I grew up in Romania and spent eight years in
+									art school. That gave me a strong visual
+									foundation, but by the end I was burned out
+									and knew I didn't want to make the same kind
+									of work forever.
+								</p>
+							</div>
+						</div>
 					</div>
 
-					<div class="about-photo-wrap">
-						<svg
-							class="about-photo-string"
-							aria-hidden="true"
-							viewBox="0 0 200 200"
-							fill="none"
-						>
-							<path
-								class="about-photo-string-path"
-								d="M12,150 C45,55 95,195 125,95 C155,5 178,125 192,45"
-							></path>
-						</svg>
-						<div
-							class="about-photo-tile about-photo-tile--a"
-							aria-hidden="true"
-						>
-							<span
-								class="about-photo-corner about-photo-corner--tl"
-							></span>
-							<span
-								class="about-photo-corner about-photo-corner--br"
-							></span>
+					<div class="about-stop" data-side="right">
+						<div class="about-stop-card">
+							<span class="about-doodle-wrap"><svg
+								class="about-doodle"
+								viewBox="0 0 100 100"
+								aria-hidden="true"
+							>
+								<path d="M16,22 H84 V66 H16 Z"></path>
+								<path d="M6,76 H94 L88,86 H12 Z"></path>
+								<path d="M44,36 L44,54 L49,49 L54,58 L58,56 L53,47 L60,46 Z"
+								></path>
+							</svg></span>
+							<div class="about-stop-text">
+								<p class="about-stop-meta">
+									<span class="about-stop-num">02</span> Howest
+								</p>
+								<h3 class="about-stop-title">
+									Digital Arts &amp; Entertainment
+								</h3>
+								<p class="about-stop-body">
+									Studying Digital Arts and Entertainment at
+									Howest gave me a new way to use what I'd
+									learned: designing things people can explore,
+									use and feel.
+								</p>
+							</div>
 						</div>
-						<div
-							class="about-photo-tile about-photo-tile--b"
-							aria-hidden="true"
-						>
-							<span
-								class="about-photo-corner about-photo-corner--tl"
-							></span>
-							<span
-								class="about-photo-corner about-photo-corner--br"
-							></span>
-						</div>
-						<div
-							class="about-photo-tile about-photo-tile--c"
-							aria-hidden="true"
-						>
-							<span
-								class="about-photo-corner about-photo-corner--tl"
-							></span>
-							<span
-								class="about-photo-corner about-photo-corner--br"
-							></span>
+					</div>
+
+					<div class="about-stop" data-side="left">
+						<div class="about-stop-card">
+							<span class="about-doodle-wrap"><svg
+								class="about-doodle"
+								viewBox="0 0 100 100"
+								aria-hidden="true"
+							>
+								<circle cx="36" cy="38" r="24"></circle>
+								<circle cx="64" cy="38" r="24"></circle>
+								<circle cx="50" cy="62" r="24"></circle>
+							</svg></span>
+							<div class="about-stop-text">
+								<p class="about-stop-meta">
+									<span class="about-stop-num">03</span> Now
+								</p>
+								<h3 class="about-stop-title">Where it all meets</h3>
+								<p class="about-stop-body">
+									I'm drawn to projects where visual design,
+									interaction and motion meet.
+								</p>
+								<ul class="about-chips">
+									<li>Visual design</li>
+									<li>Interaction</li>
+									<li>Motion</li>
+								</ul>
+							</div>
 						</div>
 					</div>
 				</div>
+
+				<blockquote class="about-quote">
+					<span class="about-quote-mark" aria-hidden="true">&ldquo;</span>
+					<p class="about-quote-text">
+						I love finding an unusual angle, then working through the
+						details until the idea makes sense.
+					</p>
+				</blockquote>
 			</div>
 
 			<div class="fish-zone" aria-hidden="true">
@@ -301,6 +348,9 @@ const skillReelRows = [
 						<ProjectCard project={project} index={i} />
 					))
 				}
+				<svg class="projects-trail" aria-hidden="true">
+					<path class="projects-trail-path"></path>
+				</svg>
 			</div>
 		</section>
 	</div>
@@ -594,32 +644,19 @@ const skillReelRows = [
 	}
 
 	/* ------------------------------------------------------------------ */
-	/* About section: text + a photo placeholder, side by side instead of  */
-	/* stacked/centered like the other sections. A pull-quote and a tilted */
-	/* accent card behind the photo add a bit more personality than a      */
-	/* plain two-column layout.                                            */
+	/* About: a big hello with a face bubble, the story as three stops     */
+	/* joined by a pink string that draws on scroll, and a quote that      */
+	/* lights up word by word.                                             */
 	/* ------------------------------------------------------------------ */
 	.about-layout {
 		position: relative;
 		z-index: 2;
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		gap: 7rem;
+		align-items: stretch;
 		width: 100%;
 		max-width: 68rem;
-	}
-
-	/* The two-column row (bio copy + photo tiles) lives in its own wrapper
-	   now, so the big "Who am I" kicker above can sit as a standalone line
-	   instead of being squeezed into the copy column. */
-	.about-content {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 4rem;
-		width: 100%;
+		text-align: left;
 	}
 
 	.dive-section--about {
@@ -627,31 +664,22 @@ const skillReelRows = [
 		padding-top: 30rem;
 	}
 
-	.dive-section--about .dive-copy {
-		max-width: 44rem;
-		text-align: left;
-	}
-
-	/* A huge, faint name tucked behind both columns -- a bit of oversized
-	   background typography so the section isn't just two flat blocks. */
+	/* A huge, faint name tucked behind everything. */
 	.about-bg-word {
 		position: absolute;
-		top: 50%;
+		top: 38%;
 		left: 50%;
 		transform: translate(-50%, -50%);
 		font-family: "DM Serif Text", serif;
-		font-size: clamp(5rem, 26vw, 13rem);
+		font-size: clamp(5rem, 26vw, 16rem);
 		line-height: 1;
-		color: rgba(124, 245, 223, 0.08);
+		color: rgba(124, 245, 223, 0.06);
 		white-space: nowrap;
 		pointer-events: none;
 		user-select: none;
 		z-index: 0;
 	}
 
-	/* The kicker doubles as a big "preview" line here -- it's the first
-	   thing you see when the section scrolls into view, with the actual
-	   heading/bio following shortly after in the reveal timeline. */
 	.dive-section--about .section-kicker.about-kicker {
 		position: relative;
 		z-index: 2;
@@ -665,190 +693,280 @@ const skillReelRows = [
 		text-transform: none;
 		line-height: 1;
 		color: var(--dive-accent);
-		margin: -15rem 0 1rem;
+		margin: -15rem 0 3rem;
 	}
 
-	/* A soft pink glow tucked behind the text, plus a thin hand-drawn
-	   string looping near the heading -- ties back into the site's
-	   fishing-hook motif and adds a bit of color/movement to the copy
-	   itself, not just the photo stack. */
-	.about-blob {
-		position: absolute;
-		top: -2.5rem;
-		left: -3rem;
-		width: 10rem;
-		height: 10rem;
-		border-radius: 50%;
-		background: radial-gradient(
-			circle,
-			rgba(255, 77, 141, 0.55) 0%,
-			rgba(255, 77, 141, 0) 70%
-		);
-		filter: blur(1.5rem);
-		z-index: -1;
-		pointer-events: none;
+	/* --- Hello ---------------------------------------------------------- */
+	.about-hello {
+		position: relative;
+		z-index: 2;
+		margin: 0 0 8rem;
+		font-family: "DM Serif Text", serif;
+		font-weight: 400;
+		color: #fff;
 	}
 
-	.about-string {
-		position: absolute;
-		top: -1.75rem;
-		right: -1.5rem;
-		width: 6.5rem;
-		height: auto;
+	.about-line {
+		display: block;
+		overflow: hidden;
+		padding-bottom: 0.12em;
+	}
+
+	.about-line-inner {
+		display: block;
+	}
+
+	.about-line:first-child {
+		font-size: clamp(3rem, 9vw, 6.5rem);
+		line-height: 1.05;
+	}
+
+	.about-line--sub {
+		max-width: 46rem;
+		margin-top: 0.75rem;
+		font-size: clamp(1.4rem, 3vw, 2.2rem);
+		line-height: 1.3;
+		color: rgba(255, 255, 255, 0.85);
 		overflow: visible;
-		pointer-events: none;
-		z-index: 1;
 	}
 
-	.about-string-path {
-		fill: none;
-		stroke: #ff4d8d;
-		stroke-width: 3;
-		stroke-linecap: round;
-		stroke-linejoin: round;
+	/* Liviu's face as a bubble sitting inline in the headline. */
+	.about-face {
+		position: relative;
+		display: inline-block;
+		width: 0.95em;
+		height: 0.95em;
+		margin: 0 0.12em;
+		vertical-align: -0.12em;
+		border-radius: 50%;
+		overflow: hidden;
+		border: 0.05em solid var(--dive-accent);
+		box-shadow: 0 0 0 0.08em rgba(124, 245, 223, 0.2);
+	}
+
+	.about-face :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 
 	.about-highlight {
+		position: relative;
+		white-space: nowrap;
 		background: linear-gradient(90deg, #ff4d8d, var(--dive-accent));
 		-webkit-background-clip: text;
 		background-clip: text;
 		color: transparent;
 	}
 
+	.about-underline {
+		position: absolute;
+		left: 0;
+		bottom: -0.3em;
+		width: 100%;
+		height: 0.45em;
+		overflow: visible;
+	}
+
+	.about-underline path {
+		fill: none;
+		stroke: #ff4d8d;
+		stroke-width: 4;
+		stroke-linecap: round;
+		vector-effect: non-scaling-stroke;
+	}
+
+	/* --- Journey -------------------------------------------------------- */
+	.about-journey {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		gap: 5rem;
+		margin-bottom: 9rem;
+	}
+
+	.about-trail {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	.about-trail-path {
+		fill: none;
+		stroke: #ff4d8d;
+		stroke-width: 3;
+		stroke-linecap: round;
+		opacity: 0.75;
+	}
+
+	.about-stop {
+		position: relative;
+		z-index: 1;
+		width: min(100%, 34rem);
+	}
+
+	.about-stop-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		padding: 2rem;
+		border-radius: 1.75rem;
+		background: rgba(4, 44, 43, 0.82);
+		border: 0.0625rem solid rgba(124, 245, 223, 0.22);
+		-webkit-backdrop-filter: blur(0.5rem);
+		backdrop-filter: blur(0.5rem);
+		box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.2);
+	}
+
+	.about-doodle-wrap {
+		position: relative;
+		display: block;
+		flex-shrink: 0;
+		width: 5.5rem;
+		height: 5.5rem;
+	}
+
+	.about-doodle {
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+
+	.about-doodle path,
+	.about-doodle circle {
+		fill: none;
+		stroke: #ff4d8d;
+		stroke-width: 3.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.about-stop-meta {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin: 0 0 0.5rem;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--dive-accent);
+	}
+
+	.about-stop-num {
+		font-family: "DM Serif Text", serif;
+		font-size: 1.5rem;
+		letter-spacing: 0;
+		color: #ff7aa8;
+	}
+
+	.about-stop-title {
+		margin: 0 0 0.75rem;
+		font-family: "DM Serif Text", serif;
+		font-size: clamp(1.6rem, 3vw, 2.1rem);
+		font-weight: 400;
+		line-height: 1.15;
+		color: #fff;
+	}
+
+	.about-stop-body {
+		margin: 0;
+		font-size: 1.05rem;
+		line-height: 1.65;
+		color: rgba(255, 255, 255, 0.78);
+	}
+
+	.about-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 1.25rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.about-chips li {
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--dive-teal-4);
+		background: var(--dive-accent);
+		padding: 0.45em 0.95em;
+		border-radius: 999rem;
+	}
+
+	.about-chips li:nth-child(2) {
+		background: #fff;
+	}
+
+	.about-chips li:nth-child(3) {
+		background: #ff7aa8;
+	}
+
+	/* --- Quote ---------------------------------------------------------- */
 	.about-quote {
 		position: relative;
-		margin: 1.75rem 0 0 1.25rem;
-		padding-left: 1.5rem;
-		border-left: 0.1875rem solid var(--dive-accent);
-		transform: rotate(1deg);
+		z-index: 2;
+		max-width: 56rem;
+		margin: 0 auto 4rem;
+		padding: 0;
+		text-align: center;
 	}
 
 	.about-quote-mark {
 		display: block;
 		font-family: "DM Serif Text", serif;
-		font-size: 3rem;
+		font-size: clamp(6rem, 14vw, 10rem);
 		line-height: 0.6;
-		color: var(--dive-accent);
-		margin-bottom: 0.25rem;
+		color: #ff4d8d;
+		margin-bottom: 0.5rem;
 	}
 
-	.about-quote p {
+	.about-quote-text {
+		margin: 0;
 		font-family: "DM Serif Text", serif;
 		font-style: italic;
-		font-size: clamp(1.15rem, 2.4vw, 1.4rem);
-		line-height: 1.4;
+		font-size: clamp(1.8rem, 4.2vw, 3.2rem);
+		line-height: 1.25;
 		color: #fff;
 	}
 
-	.about-photo-wrap {
-		position: relative;
-		flex-shrink: 0;
-		width: 10rem;
-		height: 23rem;
-		margin: 1.5rem;
-	}
-
-	/* A bold pink string looping behind the whole column of tiles -- the
-	   large, unmistakably pink element tying the three tiles together even
-	   though they're spread apart vertically. */
-	.about-photo-string {
-		position: absolute;
-		inset: -3.5rem;
-		width: calc(100% + 7rem);
-		height: calc(100% + 7rem);
-		overflow: visible;
-		pointer-events: none;
-		z-index: -1;
-	}
-
-	.about-photo-string-path {
-		fill: none;
-		stroke: #ff4d8d;
-		stroke-width: 9;
-		stroke-linecap: round;
-		opacity: 0.65;
-	}
-
-	.about-photo-tile {
-		position: absolute;
-		width: 6rem;
-		height: 6rem;
-		border-radius: 1.1rem;
-		background: linear-gradient(135deg, #f4f4f5 0%, #d4d4d8 100%);
-		box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.35);
-	}
-
-	.about-photo-tile--a {
-		top: 0;
-		left: 0;
-		transform: rotate(-8deg);
-	}
-
-	.about-photo-tile--b {
-		top: 8.5rem;
-		right: 0;
-		transform: rotate(6deg);
-	}
-
-	.about-photo-tile--c {
-		bottom: 0;
-		left: 1.5rem;
-		transform: rotate(-5deg);
-	}
-
-	.about-photo-corner {
-		position: absolute;
-		width: 1.1rem;
-		height: 1.1rem;
-		border: 0.125rem solid rgba(1, 7, 8, 0.2);
-	}
-
-	.about-photo-corner--tl {
-		top: 0.5rem;
-		left: 0.5rem;
-		border-right: none;
-		border-bottom: none;
-		border-top-left-radius: 0.25rem;
-	}
-
-	.about-photo-corner--br {
-		bottom: 0.5rem;
-		right: 0.5rem;
-		border-left: none;
-		border-top: none;
-		border-bottom-right-radius: 0.25rem;
+	.about-quote-text :global(.quote-word) {
+		display: inline-block;
+		white-space: pre;
 	}
 
 	@media (min-width: 48em) {
-		.about-layout {
-			align-items: flex-start;
-		}
-
-		.about-content {
+		.about-stop-card {
 			flex-direction: row;
 			align-items: flex-start;
-			justify-content: flex-start;
-			gap: 6rem;
+			gap: 2rem;
+			padding: 2.5rem;
 		}
 
-		.about-photo-wrap {
-			width: 13rem;
-			height: 30rem;
-			margin-top: 0.5rem;
-			order: -1;
+		.about-stop[data-side="left"] {
+			align-self: flex-start;
 		}
 
-		.about-photo-tile {
-			width: 8rem;
-			height: 8rem;
+		.about-stop[data-side="right"] {
+			align-self: flex-end;
 		}
 
-		.about-photo-tile--b {
-			top: 11rem;
+		.about-stop:nth-child(4) {
+			margin-left: 12%;
 		}
 
-		.about-photo-tile--c {
-			left: 2rem;
+		.about-journey {
+			gap: 3rem;
 		}
 	}
 
@@ -1183,92 +1301,71 @@ const skillReelRows = [
 	   the text itself always stays left-aligned within its own column
 	   (never centered). */
 	.projects-grid {
+		position: relative;
 		display: grid;
 		grid-template-columns: 1fr;
 		row-gap: 15rem;
 		max-width: 66rem;
 		width: 100%;
-		margin-top: 4rem;
+		margin-top: 8rem;
 	}
 
-	/* The depth-meter nav is fixed to the viewport's right edge (not part
-	   of document flow), so once cards run edge-to-edge on larger screens
-	   they can run underneath its labels. Reserve some breathing room on
-	   that side once the meter becomes visible -- but not more than the
-	   meter's own footprint (~8.5rem: its 1.5rem right offset + own width)
-	   plus a small buffer, or cards get pushed back further than they
-	   need to be. */
-	@media (min-width: 40em) {
-		.dive-section--projects {
-			padding-right: 10rem;
+	/* One long fishing line winding through every project, drawn as you
+	   scroll (path is built from the cards' positions in the script). */
+	.projects-trail {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	.projects-trail-path {
+		fill: none;
+		stroke: rgba(124, 245, 223, 0.3);
+		stroke-width: 1.5;
+		stroke-linecap: round;
+	}
+
+	/* The fanned stacks, shapes and fishing lines deliberately spill past
+	   the cards; clip them so they never cause sideways scrolling. */
+	.dive-section--projects {
+		overflow-x: clip;
+	}
+
+	/* Single column: every anchor sits on the same vertical, so the trail
+	   would just run straight down through the text. */
+	@media (max-width: 59.99em) {
+		.projects-trail {
+			display: none;
 		}
 	}
 
-	/* ProjectCard.astro renders .project-card-wrap in its own scope, so
-	   these selectors need :global() to actually reach it from here. */
-	:global(.project-card-wrap) {
-		position: relative;
-		width: 100%;
-	}
-
+	/* Let the grid span the full section so right-side cards reach the real
+	   edge (card layout itself lives in ProjectCard.astro). The left padding
+	   gives left-side cards, whose fanned stack spills past the image, the
+	   same breathing room the right side gets from the depth-meter gutter. */
 	@media (min-width: 60em) {
-		/* .dive-section centers its flex children (align-items: center),
-		   and .projects-grid has its own max-width -- so without this, the
-		   grid becomes a centered box narrower than the section, and
-		   "justify-self: end" only reaches that box's edge, not the
-		   section's real right edge. Stretching the section's cross-axis
-		   and letting the grid fill it lets the right-side cards actually
-		   reach out toward the true edge instead of looking centered. */
 		.dive-section--projects {
 			align-items: stretch;
+			padding-left: clamp(4rem, 8vw, 9rem);
 		}
 
 		.projects-grid {
 			max-width: none;
-		}
-
-		/* Even cards mirror the row: image swaps to the right and text
-		   sits on the left, so the layout zig-zags left/right/left/right
-		   instead of the image always leading. */
-		:global(.project-card-wrap:nth-child(even) .project-card) {
-			flex-direction: row-reverse;
-		}
-
-		/* Cards run narrower than the grid at this breakpoint and sit off
-		   to whichever side matches their text column -- odd (text on the
-		   right) hugs the left, even (text on the left) gets pushed hard
-		   toward the right edge. Even is still noticeably narrower than
-		   odd so the offset reads, but wide enough that the fixed-size
-		   image (see ProjectCard.astro) plus a readable text column both
-		   fit without the image ever having to shrink. */
-		:global(.project-card-wrap) {
-			width: 90%;
-		}
-
-		:global(.project-card-wrap:nth-child(odd)) {
-			justify-self: start;
-		}
-
-		:global(.project-card-wrap:nth-child(even)) {
-			width: 75%;
-			justify-self: end;
-		}
-
-		/* Give the text some breathing room on its outer edge -- the side
-		   away from the image -- so it never sits flush against the card
-		   boundary. */
-		:global(.project-card-wrap:nth-child(odd) .project-content) {
-			padding-right: 2.5rem;
-		}
-
-		:global(.project-card-wrap:nth-child(even) .project-content) {
-			padding-left: 2.5rem;
 		}
 	}
 
 	@media (min-width: 40em) {
 		.depth-meter {
 			display: flex;
+		}
+
+		/* Keeps cards clear of the fixed depth meter on the right. */
+		.dive-section--projects {
+			padding-right: 10rem;
 		}
 	}
 

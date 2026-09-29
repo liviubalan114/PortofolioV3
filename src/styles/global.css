@@ -16,12 +16,13 @@ html.is-loading {
     height: 100%;
 }
 
-/* Loading screen: the full-colour logo mark (ring + monogram, wordmark
-   cropped off) that GSAP scales/fades in, holds briefly, then a row of the
-   site's own glassy "underwater" bubbles rises up from the bottom, sweeps
-   over the logo and off the top of the screen -- that sweep is the reveal,
-   the real site is already sitting underneath. The favicon stays a
-   separate, dedicated file for the tab. */
+/* Loading screen: the full-colour logo mark pops in, holds briefly, then a
+   scatter of the site's own glassy "underwater" bubbles pop up at random
+   spots/times/sizes and rise off the top of the screen, spongebob-transition
+   style -- the white backdrop behind them is cut the instant they've swept
+   over the logo, so what the eye reads is bubbles peeling away to reveal the
+   real site underneath, not a cross-fade. The favicon stays a separate,
+   dedicated file for the tab. */
 .preloader {
     position: fixed;
     inset: 0;
@@ -30,18 +31,22 @@ html.is-loading {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+}
+
+.preloader-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
     background: #fff;
 }
 
-/* The inlined Logo.svg is 169x148 with the wordmark living in the bottom
-   ~11 units; cropping it means rendering the svg oversized and clipping the
-   wrapper to the 169x137 ring+monogram portion only. */
+/* The inlined Logo.svg is 169x148 (ring + monogram + wordmark), shown in
+   full at a larger size. */
 .preloader-mark-wrap {
     position: relative;
     z-index: 1;
-    width: min(45vw, 18rem);
-    aspect-ratio: 169 / 137;
-    overflow: hidden;
+    width: min(60vw, 26rem);
+    aspect-ratio: 169 / 148;
     opacity: 0;
 }
 
@@ -50,7 +55,7 @@ html.is-loading {
     top: 0;
     left: 0;
     width: 100%;
-    height: calc(100% * 148 / 137);
+    height: 100%;
 }
 
 /* The hook loop + tiny eye dot are genuine strokes (no fill), so they get a
@@ -63,58 +68,43 @@ html.is-loading {
 }
 
 /* Same glassy "mouse-bubble" look used for the underwater cursor trail on
-   the homepage (see .mouse-bubble in index.astro), just reused here at a
-   much bigger scale. Six of them, spaced/sized to tile across the full
-   width, rise together from below the fold and sweep up over the logo. */
+   the homepage (see .mouse-bubble in index.astro), reused here at a much
+   bigger scale. Bubbles are generated (count/size/position/timing) at
+   runtime by preloader.ts so each load's pop-up feels random rather than a
+   uniform left-to-right sweep. */
 .preloader-bubbles {
     position: absolute;
     inset: 0;
+    z-index: 2;
     overflow: hidden;
     pointer-events: none;
 }
 
+/* The .mouse-bubble recipe (thin ring, soft glow, lit spot at 30%/28%
+   fading out by 55%) in the site's teal for use on white. Sized via
+   font-size = diameter in px (set by preloader.ts); the ring stays thin and
+   crisp at any size, like the 1px ring on the small bubbles. */
 .preloader-bubble {
     position: absolute;
-    bottom: -40vw;
-    aspect-ratio: 1 / 1;
+    top: 0;
+    left: 0;
+    width: 1em;
+    height: 1em;
     border-radius: 50%;
-    border: 0.0625rem solid rgba(255, 255, 255, 0.45);
-    background: radial-gradient(circle at 30% 28%,
-            rgba(255, 255, 255, 0.65),
-            rgba(255, 255, 255, 0.08) 55%,
-            rgba(255, 255, 255, 0.02) 100%);
-    box-shadow: 0 0 0.375rem rgba(255, 255, 255, 0.15);
+    border: max(0.125rem, 0.018em) solid rgba(12, 125, 110, 0.6);
+    background:
+        radial-gradient(circle at 30% 28%,
+            rgba(255, 255, 255, 0.95) 0,
+            rgba(255, 255, 255, 0) 12%),
+        radial-gradient(circle at 30% 28%,
+            rgba(12, 125, 110, 0.32),
+            rgba(12, 125, 110, 0.05) 55%,
+            rgba(12, 125, 110, 0.12) 100%);
+    box-shadow:
+        0 0 0.08em rgba(12, 125, 110, 0.18),
+        inset 0 0 0.08em rgba(12, 125, 110, 0.15);
     opacity: 0;
-}
-
-.preloader-bubble--a {
-    left: -6%;
-    width: 30vw;
-}
-
-.preloader-bubble--b {
-    left: 16%;
-    width: 34vw;
-}
-
-.preloader-bubble--c {
-    left: 38%;
-    width: 28vw;
-}
-
-.preloader-bubble--d {
-    left: 56%;
-    width: 36vw;
-}
-
-.preloader-bubble--e {
-    left: 76%;
-    width: 30vw;
-}
-
-.preloader-bubble--f {
-    left: 92%;
-    width: 32vw;
+    will-change: transform, opacity;
 }
 
 body {
@@ -234,14 +224,17 @@ img {
     display: block;
 }
 
-/* Lists */
-ul {
+/* Card-style lists for the projects list and project detail pages only.
+   :where() keeps specificity identical to plain `ul`/`li`, but stops these
+   boxes (and their transform transition, which fights GSAP) leaking into
+   the homepage's tags and chips. */
+:where(.content, .project-detail) ul {
     list-style: none;
     display: grid;
     gap: 1rem;
 }
 
-li {
+:where(.content, .project-detail) li {
     background-color: #f9f9f9;
     padding: 1rem;
     border-radius: 0.5rem;
@@ -249,26 +242,26 @@ li {
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-li:hover {
+:where(.content, .project-detail) li:hover {
     transform: translateY(-0.125rem);
     box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
 }
 
-li a {
+:where(.content, .project-detail) li a {
     display: block;
     color: inherit;
 }
 
-li a:hover {
+:where(.content, .project-detail) li a:hover {
     text-decoration: none;
 }
 
-li h2 {
+:where(.content, .project-detail) li h2 {
     color: #007d86;
     margin-bottom: 0.5rem;
 }
 
-li p {
+:where(.content, .project-detail) li p {
     color: #666;
     margin-bottom: 0.5rem;
 }

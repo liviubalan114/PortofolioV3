@@ -1,0 +1,381 @@
+---
+// Reusable "featured project" layout: image + a small floating decoration
+// unique to that project's slot, floating tag chips, and index/title/blurb/
+// CTA content. Used by every card in the homepage's projects section so
+// they all share one layout instead of repeating markup per project.
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    project: CollectionEntry<"projects">;
+    index: number;
+}
+
+const { project, index } = Astro.props;
+
+// Cycles through a small set of playful decorations so consecutive cards
+// don't repeat the same shape (circle, star, wave, bubble cluster, ...).
+const decorations = ["circle", "star", "wave", "shell"] as const;
+const decoration = decorations[index % decorations.length];
+const tags = project.data.tags ?? [];
+---
+
+<div class="project-card-wrap" data-decoration={decoration}>
+    <div class="hook-rig" aria-hidden="true">
+        <span class="hook-rope"></span>
+        <svg class="hook-icon" viewBox="0 0 40 60" width="28" height="42">
+            <path
+                d="M20,2 L20,34 C20,46 34,46 34,34"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linecap="round"></path>
+            <circle cx="20" cy="6" r="4" fill="currentColor"></circle>
+        </svg>
+    </div>
+
+    <a
+        href={`${import.meta.env.BASE_URL}/projects/${project.id}`}
+        class="project-card"
+    >
+        <div class="project-visual">
+            {
+                decoration === "circle" && (
+                    <svg
+                        class="project-deco project-deco--circle"
+                        viewBox="0 0 200 200"
+                        aria-hidden="true"
+                    >
+                        <path d="M170,42 C206,86 204,148 152,174 C100,200 34,182 14,132 C-4,82 22,26 78,12 C122,1 150,12 168,40" />
+                    </svg>
+                )
+            }
+            {
+                decoration === "star" && (
+                    <svg
+                        class="project-deco project-deco--star"
+                        viewBox="0 0 200 200"
+                        aria-hidden="true"
+                    >
+                        <path d="M100,10 L152.9,172.8 L14.4,72.2 L185.6,72.2 L47.1,172.8 Z" />
+                    </svg>
+                )
+            }
+            {
+                decoration === "wave" && (
+                    <svg
+                        class="project-deco project-deco--wave"
+                        viewBox="0 0 200 200"
+                        aria-hidden="true"
+                    >
+                        <path d="M100,15 C130,15 130,45 155,45 C185,45 185,75 175,100 C165,125 185,145 160,165 C135,185 120,165 100,185 C80,165 65,185 40,165 C15,145 35,125 25,100 C15,75 15,45 45,45 C70,45 70,15 100,15 Z" />
+                    </svg>
+                )
+            }
+            {
+                decoration === "shell" && (
+                    <svg
+                        class="project-deco project-deco--shell"
+                        viewBox="52 40 96 131"
+                        aria-hidden="true"
+                    >
+                        <path d="M100,100 C100,78 122,78 122,100 C122,133 78,133 78,88 C78,44 144,44 144,100 C144,167 56,167 56,80" />
+                    </svg>
+                )
+            }
+
+            <div class="project-image">
+                <div class="image-placeholder"></div>
+            </div>
+
+            {
+                tags.length > 0 && (
+                    <ul class="project-tags">
+                        {tags.map((tag, i) => (
+                            <li
+                                class="project-tag"
+                                style={`--tag-delay:${(i * 0.5).toFixed(2)}s; --tag-dur:${(3.4 + (i % 3) * 0.5).toFixed(2)}s; --tag-rot:${i % 2 === 0 ? "-3deg" : "4deg"};`}
+                            >
+                                {tag}
+                            </li>
+                        ))}
+                    </ul>
+                )
+            }
+        </div>
+
+        <div class="project-content">
+            <div class="project-info">
+                <span class="project-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 class="project-title">{project.data.title}</h3>
+                <p class="project-description">{project.data.description}</p>
+                <span class="project-cta">
+                    View project
+                    <svg
+                        class="project-cta-arrow"
+                        viewBox="0 0 24 24"
+                        width="16"
+                        height="16"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M4 12h15M13 5l7 7-7 7"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                    </svg>
+                </span>
+            </div>
+        </div>
+    </a>
+</div>
+
+<style>
+    .hook-rig {
+        position: absolute;
+        top: -15rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 3;
+        color: rgba(255, 255, 255, 0.85);
+        pointer-events: none;
+    }
+
+    .hook-rope {
+        display: block;
+        width: 0.125rem;
+        height: 13.75rem;
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.05),
+            rgba(255, 255, 255, 0.75)
+        );
+        transform-origin: top center;
+        transform: scaleY(0);
+    }
+
+    .hook-icon {
+        margin-top: -0.125rem;
+        opacity: 0;
+    }
+
+    .project-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.3s ease;
+    }
+
+    .project-card:hover {
+        transform: translateY(-0.5rem);
+        text-decoration: none;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* Visual side: image + a background decoration peeking out of frame */
+    /* plus tag chips that spill off the corner and gently float.        */
+    /* ---------------------------------------------------------------- */
+    .project-visual {
+        position: relative;
+    }
+
+    .project-image {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border-radius: 1rem;
+    }
+
+    .image-placeholder {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.25),
+            rgba(255, 255, 255, 0.05)
+        );
+    }
+
+    /* All four decorations share one "string art" treatment -- pink,
+       hand-drawn-looking outline, no fill -- and the same footprint so
+       whichever shape a card gets, it reads at the same scale. Centered
+       directly behind the image square (not peeking off a corner) and
+       sized as a share of the image itself so they stay big and bold at
+       every card width. */
+    .project-deco {
+        position: absolute;
+        z-index: 0;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 92%;
+        height: 92%;
+        pointer-events: none;
+        overflow: visible;
+    }
+
+    /* Drawn once on load instead of looping -- the stroke reveals itself
+       like it's being sketched, then holds still. */
+    .project-deco path {
+        fill: none;
+        stroke: var(--dive-fun-pink);
+        stroke-width: 6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.9;
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+        animation: deco-draw 2.4s ease-out 0.15s forwards;
+    }
+
+    @keyframes deco-draw {
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+
+    .project-tags {
+        position: absolute;
+        z-index: 2;
+        right: -0.5rem;
+        bottom: -0.9rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        list-style: none;
+        margin: 0;
+        max-width: 85%;
+    }
+
+    .project-tag {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--dive-teal-4);
+        background: var(--dive-accent);
+        padding: 0.35em 0.85em;
+        border-radius: 999rem;
+        animation: tag-float var(--tag-dur, 4s) ease-in-out infinite;
+        animation-delay: var(--tag-delay, 0s);
+        transform: rotate(var(--tag-rot, 0deg));
+    }
+
+    .project-tag:nth-child(even) {
+        background: rgba(255, 255, 255, 0.85);
+    }
+
+    @keyframes tag-float {
+        0%,
+        100% {
+            transform: translateY(0) rotate(var(--tag-rot, 0deg));
+        }
+        50% {
+            transform: translateY(-0.45rem) rotate(var(--tag-rot, 0deg));
+        }
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* Content side: index number, title, blurb, CTA. Always left-       */
+    /* aligned -- these are big preview blocks, not centered captions.   */
+    /* ---------------------------------------------------------------- */
+    .project-content {
+        text-align: left;
+    }
+
+    .project-info {
+        min-width: 0;
+        text-align: left;
+    }
+
+    .project-index {
+        display: inline-block;
+        font-family: "DM Serif Text", serif;
+        font-size: 1.6rem;
+        line-height: 1;
+        color: var(--dive-fun-pink);
+        padding-bottom: 0.55rem;
+        margin-bottom: 1.1rem;
+        border-bottom: 0.15rem solid var(--dive-fun-pink);
+    }
+
+    .project-title {
+        font-family: "DM Serif Text", serif;
+        font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+        font-weight: 400;
+        margin: 0 0 0.75rem;
+        line-height: 1.2;
+        color: #fff;
+    }
+
+    .project-description {
+        font-size: clamp(1.1rem, 1.15vw, 1.2rem);
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.75);
+        margin: 0 0 1.3rem;
+        max-width: 30rem;
+    }
+
+    .project-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--dive-accent);
+    }
+
+    .project-cta-arrow {
+        transition: transform 0.25s ease;
+    }
+
+    .project-card:hover .project-cta-arrow {
+        transform: translateX(0.3rem);
+    }
+
+    @media (min-width: 60em) {
+        .project-card {
+            flex-direction: row;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        /* Fixed size instead of a percentage of the card's own width --
+           right-sided cards have a narrower wrap (to sit pushed further
+           right), but that must only shrink the text column, never the
+           image itself, or the two sides stop matching. */
+        .project-visual {
+            flex: 0 0 36.9rem;
+        }
+
+        .project-content {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .project-tag {
+            animation: none !important;
+        }
+
+        .project-deco path {
+            animation: none !important;
+            stroke-dashoffset: 0;
+        }
+    }
+</style>

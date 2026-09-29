@@ -9,6 +9,114 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Locked while the preloader is animating in, so the page can't be scrolled
+   underneath it before the reveal. */
+html.is-loading {
+    overflow: hidden;
+    height: 100%;
+}
+
+/* Loading screen: the full-colour logo mark (ring + monogram, wordmark
+   cropped off) that GSAP scales/fades in, holds briefly, then a row of the
+   site's own glassy "underwater" bubbles rises up from the bottom, sweeps
+   over the logo and off the top of the screen -- that sweep is the reveal,
+   the real site is already sitting underneath. The favicon stays a
+   separate, dedicated file for the tab. */
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #fff;
+}
+
+/* The inlined Logo.svg is 169x148 with the wordmark living in the bottom
+   ~11 units; cropping it means rendering the svg oversized and clipping the
+   wrapper to the 169x137 ring+monogram portion only. */
+.preloader-mark-wrap {
+    position: relative;
+    z-index: 1;
+    width: min(45vw, 18rem);
+    aspect-ratio: 169 / 137;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.preloader-mark-wrap svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% * 148 / 137);
+}
+
+/* The hook loop + tiny eye dot are genuine strokes (no fill), so they get a
+   drawSVG "trace" flourish instead of just popping in with everything else.
+   On the white preloader background the mark's natural brand colours (ring
+   pink, dark teal monogram) already read fine, so no recolour is needed. */
+.preloader-mark-wrap svg path[stroke],
+.preloader-mark-wrap svg circle[stroke] {
+    fill: none;
+}
+
+/* Same glassy "mouse-bubble" look used for the underwater cursor trail on
+   the homepage (see .mouse-bubble in index.astro), just reused here at a
+   much bigger scale. Six of them, spaced/sized to tile across the full
+   width, rise together from below the fold and sweep up over the logo. */
+.preloader-bubbles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.preloader-bubble {
+    position: absolute;
+    bottom: -40vw;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 0.0625rem solid rgba(255, 255, 255, 0.45);
+    background: radial-gradient(circle at 30% 28%,
+            rgba(255, 255, 255, 0.65),
+            rgba(255, 255, 255, 0.08) 55%,
+            rgba(255, 255, 255, 0.02) 100%);
+    box-shadow: 0 0 0.375rem rgba(255, 255, 255, 0.15);
+    opacity: 0;
+}
+
+.preloader-bubble--a {
+    left: -6%;
+    width: 30vw;
+}
+
+.preloader-bubble--b {
+    left: 16%;
+    width: 34vw;
+}
+
+.preloader-bubble--c {
+    left: 38%;
+    width: 28vw;
+}
+
+.preloader-bubble--d {
+    left: 56%;
+    width: 36vw;
+}
+
+.preloader-bubble--e {
+    left: 76%;
+    width: 30vw;
+}
+
+.preloader-bubble--f {
+    left: 92%;
+    width: 32vw;
+}
+
 body {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
         sans-serif;
@@ -69,10 +177,21 @@ a:hover {
 
 .main-nav {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    max-width: 80rem;
-    margin: 0 auto;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    line-height: 0;
+    flex-shrink: 0;
+}
+
+.nav-brand-mark {
+    display: block;
+    width: 3.75rem;
+    height: auto;
 }
 
 .nav-links {

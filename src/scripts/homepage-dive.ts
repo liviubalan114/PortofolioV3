@@ -502,7 +502,9 @@ if (projectWraps.length) {
 }
 
 // --- Swimming fish: ambient wildlife between About and Projects -----------
-// Drawn facing right by default. It wanders back and forth across its zone
+// Drawn facing left by default (head/nose at the low-x end of the artwork),
+// so scaleX is inverted relative to travel direction: scaleX -1 = facing
+// right, scaleX 1 = facing left. It wanders back and forth across its zone
 // at varying speed/distance, sometimes swimming fully off one edge before
 // turning back, with a continuously flicking tail for a natural feel.
 const fishZone = document.querySelector<HTMLElement>(".fish-zone");
@@ -511,9 +513,12 @@ const fishTailGroup = fish?.querySelector<SVGGElement>(".fish-tail-group");
 
 if (fishZone && fish && fishTailGroup && !prefersReducedMotion) {
     // Continuous tail flick, independent of how fast the fish is travelling.
+    // Pivots from the tail's own left edge (0%), which is where it overlaps
+    // and attaches to the body -- the fin tip on the right is the free end
+    // that should swing, not the other way around.
     gsap.to(fishTailGroup, {
         rotation: 22,
-        transformOrigin: "100% 50%",
+        transformOrigin: "0% 50%",
         duration: 0.28,
         ease: "sine.inOut",
         repeat: -1,
@@ -544,7 +549,7 @@ if (fishZone && fish && fishTailGroup && !prefersReducedMotion) {
 
         if (newFacing !== facing) {
             facing = newFacing;
-            gsap.to(fish, { scaleX: facing, duration: 0.3, ease: "power1.inOut" });
+            gsap.to(fish, { scaleX: -facing, duration: 0.3, ease: "power1.inOut" });
         }
 
         gsap.to(fish, {
@@ -576,7 +581,7 @@ if (fishZone && fish && fishTailGroup && !prefersReducedMotion) {
         once: true,
         onEnter: () => {
             const zoneWidth = fishZone!.offsetWidth;
-            gsap.set(fish, { x: -margin, opacity: 1, scaleX: 1 });
+            gsap.set(fish, { x: -margin, opacity: 1, scaleX: -1 });
             facing = 1;
             gsap.to(fish, {
                 x: zoneWidth * 0.35,

@@ -149,10 +149,22 @@ const skillReelRows = [
 			<div class="about-layout">
 				<span class="about-bg-word" aria-hidden="true">Liviu</span>
 				<div class="about-intro">
-				<svg class="about-rope" aria-hidden="true">
-					<path class="about-rope-path"></path>
+				<svg class="about-chain" aria-hidden="true">
+					<path class="about-chain-path"></path>
 				</svg>
-				<p class="section-kicker about-kicker">Who am I</p>
+				<div class="about-drop">
+					<span class="about-anchor" aria-hidden="true">
+						<svg viewBox="0 0 60 80">
+							<circle cx="30" cy="8" r="6"></circle>
+							<path d="M30,14 V72"></path>
+							<path d="M17,25 H43"></path>
+							<path d="M7,50 C9,66 20,73 30,73 C40,73 51,66 53,50"></path>
+							<path d="M3,55 L7,48 L13,55"></path>
+							<path d="M57,55 L53,48 L47,55"></path>
+						</svg>
+					</span>
+					<p class="section-kicker about-kicker">Who am I</p>
+				</div>
 
 				<h2 class="about-hello">
 					<span class="about-line">
@@ -186,17 +198,6 @@ const skillReelRows = [
 						</span>
 					</span>
 				</h2>
-
-				<span class="about-anchor" aria-hidden="true">
-					<svg viewBox="0 0 60 80">
-						<circle cx="30" cy="8" r="6"></circle>
-						<path d="M30,14 V72"></path>
-						<path d="M17,25 H43"></path>
-						<path d="M7,50 C9,66 20,73 30,73 C40,73 51,66 53,50"></path>
-						<path d="M3,55 L7,48 L13,55"></path>
-						<path d="M57,55 L53,48 L47,55"></path>
-					</svg>
-				</span>
 				</div>
 
 				<div class="about-journey">
@@ -742,7 +743,7 @@ const skillReelRows = [
 	   down through (see the anchor pull in homepage-dive.ts). */
 	.dive-section--about {
 		overflow: hidden;
-		padding-top: 34rem;
+		padding-top: 28rem;
 	}
 
 	/* A huge, faint name tucked behind everything. */
@@ -774,16 +775,17 @@ const skillReelRows = [
 		text-transform: none;
 		line-height: 1;
 		color: var(--dive-accent);
-		margin: 0 0 3rem;
+		margin: 0;
 	}
 
-	/* --- Anchor pull: rope from "Who am I" to a sinking anchor --------- */
+	/* --- Anchor drop: "Who am I" rides an anchor down a chain from the
+	   waterline and lands on the hello (see homepage-dive.ts). ---------- */
 	.about-intro {
 		position: relative;
 		margin-bottom: 8rem;
 	}
 
-	.about-rope {
+	.about-chain {
 		position: absolute;
 		inset: 0;
 		width: 100%;
@@ -793,22 +795,28 @@ const skillReelRows = [
 		z-index: 1;
 	}
 
-	.about-rope-path {
+	.about-chain-path {
 		fill: none;
 		stroke: #ff4d8d;
-		stroke-width: 2.5;
+		stroke-width: 3;
 		stroke-linecap: round;
+		stroke-dasharray: 0.1 7;
 	}
 
-	/* Rests off to the right of the title, clear of the hello text, so the
-	   rope never cuts across it. */
+	.about-drop {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		align-items: flex-end;
+		gap: clamp(0.75rem, 2vw, 1.25rem);
+		width: fit-content;
+		margin-bottom: 3rem;
+	}
+
 	.about-anchor {
-		position: absolute;
-		top: 1.5rem;
-		right: 8%;
-		z-index: 1;
 		display: block;
-		width: clamp(3rem, 6vw, 4.5rem);
+		flex-shrink: 0;
+		width: clamp(2.5rem, 5vw, 4rem);
 	}
 
 	.about-anchor svg {

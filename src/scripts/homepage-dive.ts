@@ -125,107 +125,105 @@ function setupTrail(
     });
 }
 
-// --- "Who am I" anchor pull (scroll-scrubbed) ------------------------------
-// The title starts bobbing just under the waterline with an anchor tied to
-// it. Scrolling sinks the anchor; once the rope goes taut it drags the title
-// down into place above the hello, and the anchor settles beside it.
-function setupAnchorPull(section: HTMLElement) {
+// --- "Who am I" anchor drop (scroll-scrubbed) ------------------------------
+// The title rides an anchor that hangs on a chain from the waterline. Once
+// it reaches ~35% down the screen it holds there while you scroll (sinking
+// through the water at your pace, swaying a little), then lands on the
+// hello with a small thud as the chain goes slack.
+function setupAnchorDrop(section: HTMLElement) {
     const intro = section.querySelector<HTMLElement>(".about-intro");
-    const kicker = intro?.querySelector<HTMLElement>(".about-kicker");
-    const anchor = intro?.querySelector<HTMLElement>(".about-anchor");
-    const ropeSvg = intro?.querySelector<SVGSVGElement>(".about-rope");
-    const ropePath = intro?.querySelector<SVGPathElement>(".about-rope-path");
-    if (!intro || !kicker || !anchor || !ropeSvg || !ropePath) return;
+    const unit = intro?.querySelector<HTMLElement>(".about-drop");
+    const anchor = unit?.querySelector<HTMLElement>(".about-anchor");
+    const chainSvg = intro?.querySelector<SVGSVGElement>(".about-chain");
+    const chainPath = intro?.querySelector<SVGPathElement>(".about-chain-path");
+    if (!intro || !unit || !anchor || !chainSvg || !chainPath) return;
 
-    const rope = { slack: 26 };
+    const chain = { slack: 0 };
+    const HOLD_AT = 0.35; // fraction of the viewport the unit sinks at
 
-    // Resting-position geometry in the intro's own coordinates, measured
-    // with offsets so the pull's own transforms never skew it.
+    // Resting geometry in the intro's coordinates, measured with offsets so
+    // the unit's own transforms never skew it.
     const measure = () => {
-        const k = offsetWithin(kicker, intro);
         const a = offsetWithin(anchor, intro);
         const introTop = offsetWithin(intro, section).y;
-        ropeSvg.setAttribute(
+        chainSvg.setAttribute(
             "viewBox",
             `0 0 ${intro.offsetWidth} ${intro.offsetHeight}`,
         );
-        const kx = k.x + kicker.offsetWidth + 8;
-        const ky = k.y + kicker.offsetHeight * 0.6;
         const ax = a.x + anchor.offsetWidth / 2;
-        const ay = a.y + 2;
-        const drop = Math.max(0, introTop + k.y - 70);
+        gsap.set(unit, { transformOrigin: `${ax - unit.offsetLeft}px 0px` });
         return {
-            kx,
-            ky,
             ax,
-            ay,
-            drop,
-            startX: kx + 30 - ax,
-            startY: ky - drop + 60 - ay,
+            ay: a.y + anchor.offsetWidth * 0.05,
+            surface: -introTop,
+            sink: Math.max(0, introTop - 80),
         };
     };
     let geo = measure();
 
-    const drawRope = () => {
-        const kx = geo.kx + Number(gsap.getProperty(kicker, "x"));
-        const ky = geo.ky + Number(gsap.getProperty(kicker, "y"));
-        const ax = geo.ax + Number(gsap.getProperty(anchor, "x"));
-        const ay = geo.ay + Number(gsap.getProperty(anchor, "y"));
-        const midY = (ky + ay) / 2 + rope.slack;
-        ropePath.setAttribute("d", `M${kx},${ky} Q${(kx + ax) / 2},${midY} ${ax},${ay}`);
+    const drawChain = () => {
+        const bottom = geo.ay + Number(gsap.getProperty(unit, "y"));
+        const midY = (geo.surface + bottom) / 2;
+        chainPath.setAttribute(
+            "d",
+            `M${geo.ax},${geo.surface} Q${geo.ax + chain.slack},${midY} ${geo.ax},${bottom}`,
+        );
     };
 
     if (prefersReducedMotion) {
-        drawRope();
+        drawChain();
         window.addEventListener("resize", () => {
             geo = measure();
-            drawRope();
+            drawChain();
         });
         return;
     }
 
+    const anchorIcon = anchor.querySelector("svg");
+    const land = () => {
+        if (anchorIcon)
+            gsap.fromTo(
+                anchorIcon,
+                { y: 0 },
+                { y: 7, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1 },
+            );
+        gsap.to(chain, {
+            slack: 22,
+            duration: 1.4,
+            ease: "elastic.out(1, 0.4)",
+            onUpdate: drawChain,
+        });
+    };
+    const lift = () => {
+        gsap.to(chain, { slack: 0, duration: 0.4, onUpdate: drawChain });
+    };
+
+    // Scroll distance equals the sink distance and the tween is linear, so
+    // while it runs the unit stays put on screen as the water scrolls by.
     gsap.timeline({
-        defaults: { ease: "none" },
-        onUpdate: drawRope,
+        onUpdate: drawChain,
         scrollTrigger: {
             trigger: intro,
-            start: () => `top-=${geo.drop} 92%`,
-            end: "top 22%",
-            scrub: 0.8,
+            start: () => `top-=${geo.sink} ${HOLD_AT * 100}%`,
+            end: `top ${HOLD_AT * 100}%`,
+            scrub: true,
             invalidateOnRefresh: true,
             onRefreshInit: () => {
                 geo = measure();
             },
-            onRefresh: drawRope,
+            onRefresh: drawChain,
+            onLeave: land,
+            onEnterBack: lift,
         },
     })
-        // 1. At the surface: the anchor sinks, the rope pulls taut and the
-        //    title tips toward it.
-        .fromTo(kicker, { y: () => -geo.drop, rotation: -3 }, {
-            y: () => -geo.drop,
-            rotation: 4,
-            duration: 0.35,
-            ease: "sine.inOut",
-        }, 0)
-        .fromTo(anchor, {
-            x: () => geo.startX,
-            y: () => geo.startY,
-            rotation: -30,
-        }, {
-            x: () => geo.startX * 0.5,
-            y: () => geo.startY * 0.55,
-            rotation: 12,
-            duration: 0.35,
-        }, 0)
-        .fromTo(rope, { slack: 70 }, { slack: 0, duration: 0.35 }, 0)
-        // 2. The anchor drags the title down to its resting spot.
-        .to(kicker, { y: 0, duration: 0.55, ease: "power1.in" }, 0.35)
-        .to(anchor, { x: 0, y: 0, rotation: 0, duration: 0.55, ease: "power1.in" }, 0.35)
-        // 3. It lands: the title rights itself and the rope goes slack.
-        .to(kicker, { rotation: -3, duration: 0.3, ease: "back.out(2)" }, 0.8)
-        .to(rope, { slack: 26, duration: 0.2, ease: "power2.out" }, 0.9);
+        .fromTo(unit, { y: () => -geo.sink }, { y: 0, ease: "none", duration: 1 }, 0)
+        .to(unit, {
+            keyframes: { rotation: [0, 3, -3, 2, -1, 0], easeEach: "sine.inOut" },
+            ease: "none",
+            duration: 1,
+        }, 0);
 
-    drawRope();
+    drawChain();
 }
 
 // --- About: hello line, story stops on a string, word-by-word quote --------
@@ -285,7 +283,7 @@ if (aboutSection) {
         );
     }
 
-    setupAnchorPull(aboutSection);
+    setupAnchorDrop(aboutSection);
 
     if (!prefersReducedMotion) {
         const hello = aboutSection.querySelector(".about-hello");
@@ -297,7 +295,7 @@ if (aboutSection) {
         const underline = aboutSection.querySelector(".about-underline path");
 
         const helloTl = gsap.timeline({
-            scrollTrigger: { trigger: hello, start: "top 80%", once: true },
+            scrollTrigger: { trigger: hello, start: "top 62%", once: true },
         });
         if (helloLine)
             helloTl.from(helloLine, { yPercent: 110, duration: 0.9, ease: "power4.out" }, 0);

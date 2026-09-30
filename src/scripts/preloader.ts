@@ -12,6 +12,17 @@ gsap.registerPlugin(DrawSVGPlugin);
 // pages doesn't replay the whole thing on every single navigation.
 const preloader = document.getElementById("preloader");
 
+// Page scripts wait for this before starting their entrance animations, so
+// nothing plays hidden under the loading screen. The flag covers scripts
+// that load after the event has already fired.
+function announceReveal() {
+    if (document.documentElement.dataset.revealed) return;
+    document.documentElement.dataset.revealed = "true";
+    window.dispatchEvent(new Event("site:revealed"));
+}
+
+if (!preloader) announceReveal();
+
 if (preloader) {
     const backdrop =
         preloader.querySelector<HTMLElement>(".preloader-backdrop");
@@ -39,6 +50,7 @@ if (preloader) {
     function revealSite() {
         preloader?.remove();
         document.documentElement.classList.remove("is-loading");
+        announceReveal();
     }
 
     if (prefersReducedMotion) {
@@ -161,6 +173,7 @@ if (preloader) {
                 "rise+=0.95",
             );
         }
+        tl.call(announceReveal, [], "rise+=1.05");
         tl.set(preloader, { pointerEvents: "none" }, "rise+=1.2");
         tl.call(
             () => document.documentElement.classList.remove("is-loading"),

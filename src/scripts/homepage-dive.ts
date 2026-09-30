@@ -8,19 +8,51 @@ const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
 ).matches;
 
-// --- Hero hook: fishing-hook line art draws itself in on load --------------
-const heroHookPath = document.querySelector<SVGPathElement>(".hero-hook-path");
+// Runs once the preloader has revealed the page (see preloader.ts).
+function onSiteRevealed(callback: () => void) {
+    if (document.documentElement.dataset.revealed) callback();
+    else window.addEventListener("site:revealed", callback, { once: true });
+}
 
-if (heroHookPath) {
-    if (prefersReducedMotion) {
-        gsap.set(heroHookPath, { drawSVG: "100%" });
-    } else {
-        gsap.fromTo(
-            heroHookPath,
+// --- Hero entrance: text rises in and the hook line draws itself ----------
+// Built paused (so the hidden start state applies straight away, under the
+// preloader) and played the moment the page is revealed.
+if (!prefersReducedMotion) {
+    const heroTl = gsap.timeline({ paused: true });
+    heroTl
+        .from(".dive-section--home .section-kicker", {
+            opacity: 0,
+            y: 16,
+            duration: 0.7,
+            ease: "power3.out",
+        }, 0)
+        .from(".dive-section--home .dive-title", {
+            opacity: 0,
+            y: 24,
+            duration: 0.8,
+            ease: "power3.out",
+        }, 0.1)
+        .from(".dive-section--home .dive-sub", {
+            opacity: 0,
+            y: 20,
+            duration: 0.7,
+            ease: "power3.out",
+        }, 0.25)
+        .fromTo(
+            ".hero-hook-path",
             { drawSVG: "0%" },
-            { drawSVG: "100%", duration: 1.8, ease: "power2.inOut", delay: 0.3 },
+            { drawSVG: "100%", duration: 1.8, ease: "power2.inOut" },
+            0.2,
         );
-    }
+    onSiteRevealed(() => heroTl.play());
+
+    gsap.to(".dive-cue i", {
+        y: 8,
+        repeat: -1,
+        yoyo: true,
+        duration: 1.1,
+        ease: "sine.inOut",
+    });
 }
 
 // --- Trails: one long line through a set of anchor points, drawn on scroll -
@@ -93,6 +125,109 @@ function setupTrail(
     });
 }
 
+// --- "Who am I" anchor pull (scroll-scrubbed) ------------------------------
+// The title starts bobbing just under the waterline with an anchor tied to
+// it. Scrolling sinks the anchor; once the rope goes taut it drags the title
+// down into place above the hello, and the anchor settles beside it.
+function setupAnchorPull(section: HTMLElement) {
+    const intro = section.querySelector<HTMLElement>(".about-intro");
+    const kicker = intro?.querySelector<HTMLElement>(".about-kicker");
+    const anchor = intro?.querySelector<HTMLElement>(".about-anchor");
+    const ropeSvg = intro?.querySelector<SVGSVGElement>(".about-rope");
+    const ropePath = intro?.querySelector<SVGPathElement>(".about-rope-path");
+    if (!intro || !kicker || !anchor || !ropeSvg || !ropePath) return;
+
+    const rope = { slack: 26 };
+
+    // Resting-position geometry in the intro's own coordinates, measured
+    // with offsets so the pull's own transforms never skew it.
+    const measure = () => {
+        const k = offsetWithin(kicker, intro);
+        const a = offsetWithin(anchor, intro);
+        const introTop = offsetWithin(intro, section).y;
+        ropeSvg.setAttribute(
+            "viewBox",
+            `0 0 ${intro.offsetWidth} ${intro.offsetHeight}`,
+        );
+        const kx = k.x + kicker.offsetWidth + 8;
+        const ky = k.y + kicker.offsetHeight * 0.6;
+        const ax = a.x + anchor.offsetWidth / 2;
+        const ay = a.y + 2;
+        const drop = Math.max(0, introTop + k.y - 70);
+        return {
+            kx,
+            ky,
+            ax,
+            ay,
+            drop,
+            startX: kx + 30 - ax,
+            startY: ky - drop + 60 - ay,
+        };
+    };
+    let geo = measure();
+
+    const drawRope = () => {
+        const kx = geo.kx + Number(gsap.getProperty(kicker, "x"));
+        const ky = geo.ky + Number(gsap.getProperty(kicker, "y"));
+        const ax = geo.ax + Number(gsap.getProperty(anchor, "x"));
+        const ay = geo.ay + Number(gsap.getProperty(anchor, "y"));
+        const midY = (ky + ay) / 2 + rope.slack;
+        ropePath.setAttribute("d", `M${kx},${ky} Q${(kx + ax) / 2},${midY} ${ax},${ay}`);
+    };
+
+    if (prefersReducedMotion) {
+        drawRope();
+        window.addEventListener("resize", () => {
+            geo = measure();
+            drawRope();
+        });
+        return;
+    }
+
+    gsap.timeline({
+        defaults: { ease: "none" },
+        onUpdate: drawRope,
+        scrollTrigger: {
+            trigger: intro,
+            start: () => `top-=${geo.drop} 92%`,
+            end: "top 22%",
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+            onRefreshInit: () => {
+                geo = measure();
+            },
+            onRefresh: drawRope,
+        },
+    })
+        // 1. At the surface: the anchor sinks, the rope pulls taut and the
+        //    title tips toward it.
+        .fromTo(kicker, { y: () => -geo.drop, rotation: -3 }, {
+            y: () => -geo.drop,
+            rotation: 4,
+            duration: 0.35,
+            ease: "sine.inOut",
+        }, 0)
+        .fromTo(anchor, {
+            x: () => geo.startX,
+            y: () => geo.startY,
+            rotation: -30,
+        }, {
+            x: () => geo.startX * 0.5,
+            y: () => geo.startY * 0.55,
+            rotation: 12,
+            duration: 0.35,
+        }, 0)
+        .fromTo(rope, { slack: 70 }, { slack: 0, duration: 0.35 }, 0)
+        // 2. The anchor drags the title down to its resting spot.
+        .to(kicker, { y: 0, duration: 0.55, ease: "power1.in" }, 0.35)
+        .to(anchor, { x: 0, y: 0, rotation: 0, duration: 0.55, ease: "power1.in" }, 0.35)
+        // 3. It lands: the title rights itself and the rope goes slack.
+        .to(kicker, { rotation: -3, duration: 0.3, ease: "back.out(2)" }, 0.8)
+        .to(rope, { slack: 26, duration: 0.2, ease: "power2.out" }, 0.9);
+
+    drawRope();
+}
+
 // --- About: hello line, story stops on a string, word-by-word quote --------
 const aboutSection = document.querySelector<HTMLElement>(
     ".dive-section--about",
@@ -150,8 +285,10 @@ if (aboutSection) {
         );
     }
 
+    setupAnchorPull(aboutSection);
+
     if (!prefersReducedMotion) {
-        const kicker = aboutSection.querySelector(".about-kicker");
+        const hello = aboutSection.querySelector(".about-hello");
         const helloLine = aboutSection.querySelector(
             ".about-line:first-child .about-line-inner",
         );
@@ -160,33 +297,25 @@ if (aboutSection) {
         const underline = aboutSection.querySelector(".about-underline path");
 
         const helloTl = gsap.timeline({
-            scrollTrigger: { trigger: aboutSection, start: "top 70%", once: true },
+            scrollTrigger: { trigger: hello, start: "top 80%", once: true },
         });
-        if (kicker)
-            helloTl.from(kicker, {
-                y: 28,
-                opacity: 0,
-                scale: 0.9,
-                duration: 0.65,
-                ease: "power2.out",
-            }, 0);
         if (helloLine)
-            helloTl.from(helloLine, { yPercent: 110, duration: 0.9, ease: "power4.out" }, 0.35);
+            helloTl.from(helloLine, { yPercent: 110, duration: 0.9, ease: "power4.out" }, 0);
         if (face)
             helloTl.from(face, {
                 scale: 0,
                 rotation: -45,
                 duration: 0.8,
                 ease: "back.out(2.2)",
-            }, 0.7);
+            }, 0.35);
         if (helloSub)
-            helloTl.from(helloSub, { y: 30, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.75);
+            helloTl.from(helloSub, { y: 30, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.4);
         if (underline)
             helloTl.fromTo(
                 underline,
                 { drawSVG: "0%" },
                 { drawSVG: "100%", duration: 0.8, ease: "power2.inOut" },
-                1.25,
+                0.9,
             );
 
         stops.forEach((stop) => {
@@ -198,6 +327,8 @@ if (aboutSection) {
                 ".about-stop-meta, .about-stop-title, .about-stop-body",
             );
             const chips = stop.querySelectorAll(".about-chips li");
+            const photo = stop.querySelector<HTMLElement>(".about-photo");
+            const markLine = stop.querySelector(".about-mark-line path");
             const tilt = stop.dataset.side === "right" ? 5 : -5;
 
             const tl = gsap.timeline({
@@ -238,6 +369,22 @@ if (aboutSection) {
                         stagger: 0.09,
                     },
                     0.75,
+                );
+            // The photo drops onto its pin and swings to rest.
+            if (photo)
+                tl.from(photo, {
+                    y: -90,
+                    opacity: 0,
+                    rotation: Number(photo.dataset.tilt ?? 0) * 5,
+                    duration: 1.3,
+                    ease: "elastic.out(1, 0.5)",
+                }, 0.45);
+            if (markLine)
+                tl.fromTo(
+                    markLine,
+                    { drawSVG: "0%" },
+                    { drawSVG: "100%", duration: 0.6, ease: "power2.inOut" },
+                    0.95,
                 );
         });
 
@@ -547,37 +694,6 @@ depthItems.forEach((item) => {
     });
 });
 
-// --- Hero entrance + scroll cue -------------------------------------------
-if (!prefersReducedMotion) {
-    gsap.from(".dive-section--home .section-kicker", {
-        opacity: 0,
-        y: 16,
-        duration: 0.7,
-        ease: "power3.out",
-    });
-    gsap.from(".dive-section--home .dive-title", {
-        opacity: 0,
-        y: 24,
-        duration: 0.8,
-        delay: 0.1,
-        ease: "power3.out",
-    });
-    gsap.from(".dive-section--home .dive-sub", {
-        opacity: 0,
-        y: 20,
-        duration: 0.7,
-        delay: 0.25,
-        ease: "power3.out",
-    });
-    gsap.to(".dive-cue i", {
-        y: 8,
-        repeat: -1,
-        yoyo: true,
-        duration: 1.1,
-        ease: "sine.inOut",
-    });
-}
-
 // --- Waterline: looping wave under the hero -------------------------------
 if (!prefersReducedMotion) {
     // Each wave path tiles every 600 of its 2400-wide viewBox (4 repeats), so
@@ -629,6 +745,60 @@ if (projectsGrid) {
             "top 70%",
             "bottom 60%",
         );
+    }
+}
+
+// Heading: lines rise, then "surfacing" pops up letter by letter, the wave
+// line draws under it, and the letters keep bobbing as bubbles rise off it.
+const projectsHead = document.querySelector<HTMLElement>(".projects-head");
+
+if (projectsHead) {
+    const waveLine = projectsHead.querySelector(".projects-wave path");
+    const letters = projectsHead.querySelectorAll(".surf-letter");
+
+    if (prefersReducedMotion) {
+        projectsHead.classList.add("is-surfaced");
+    } else {
+        const tl = gsap.timeline({
+            scrollTrigger: { trigger: projectsHead, start: "top 78%", once: true },
+            onComplete: () => {
+                gsap.to(letters, {
+                    y: -6,
+                    duration: 1.3,
+                    ease: "sine.inOut",
+                    stagger: { each: 0.12, repeat: -1, yoyo: true },
+                });
+            },
+        });
+        tl.from(projectsHead.querySelector(".projects-kicker"), {
+            x: -30,
+            opacity: 0,
+            duration: 0.6,
+            ease: "power3.out",
+        }, 0)
+            .from(projectsHead.querySelectorAll(".projects-title-line:first-child, .projects-worth"), {
+                y: 60,
+                opacity: 0,
+                duration: 0.8,
+                ease: "power4.out",
+                stagger: 0.15,
+            }, 0.1)
+            .from(letters, {
+                yPercent: 130,
+                opacity: 0,
+                rotation: () => gsap.utils.random(-25, 25),
+                duration: 0.9,
+                ease: "back.out(2.5)",
+                stagger: 0.06,
+            }, 0.45);
+        if (waveLine)
+            tl.fromTo(
+                waveLine,
+                { drawSVG: "0%" },
+                { drawSVG: "100%", duration: 1, ease: "power2.inOut" },
+                0.8,
+            );
+        tl.call(() => projectsHead.classList.add("is-surfaced"), [], 1.2);
     }
 }
 

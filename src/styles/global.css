@@ -154,21 +154,24 @@ a:hover {
     text-decoration: underline;
 }
 
-/* Sticky Header */
+/* Header: same language as the rest of the site -- small uppercase
+   tracked labels in dark teal ink, pink index numbers like the footer, a
+   pink wavy "fishing line" underline on hover, and a teal Showreel pill. */
 .sticky-header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(0.625rem);
     backdrop-filter: blur(0.625rem);
-    padding: 1rem 2rem;
-    border-bottom: 0.0625rem solid rgba(0, 0, 0, 0.1);
+    padding: 1rem clamp(1rem, 4vw, 2.5rem);
 }
 
 .main-nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
 }
 
 .nav-brand {
@@ -180,35 +183,157 @@ a:hover {
 
 .nav-brand-mark {
     display: block;
-    width: 3.75rem;
+    width: clamp(2.75rem, 5vw, 3.75rem);
     height: auto;
 }
 
 .nav-links {
     display: flex;
-    gap: 2rem;
+    gap: clamp(1rem, 3vw, 2.5rem);
     align-items: center;
 }
 
-.nav-links a {
-    text-decoration: none;
-    font-weight: 500;
-    display: inline-block;
-}
-
+.nav-links a,
 .nav-links a:hover {
     text-decoration: none;
 }
 
+.nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.35rem 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #073b38;
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: #ff4d8d;
+    transform: translateY(-0.15rem);
+}
+
+.nav-index {
+    font-family: "DM Serif Text", serif;
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    color: #ff4d8d;
+}
+
+.nav-squiggle {
+    position: absolute;
+    left: 0;
+    bottom: -0.2rem;
+    width: 100%;
+    height: 0.45rem;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.nav-squiggle path {
+    fill: none;
+    stroke: #ff4d8d;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.45s ease;
+}
+
+.nav-link:hover .nav-squiggle path,
+.nav-link:focus-visible .nav-squiggle path {
+    stroke-dashoffset: 0;
+}
+
 .showreel-link {
-    padding: 0.5rem 1rem;
-    border: 0.125rem solid currentColor;
-    border-radius: 0.5rem;
-    font-weight: 600 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 1.15rem 0.65rem 0.75rem;
+    border-radius: 999rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+    background: #0c7d6e;
+    box-shadow: 0 0.5rem 1.25rem rgba(12, 125, 110, 0.25);
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .showreel-link:hover {
-    background: rgba(0, 0, 0, 0.05);
+    background: #ff4d8d;
+    transform: translateY(-0.15rem);
+    box-shadow: 0 0.6rem 1.4rem rgba(255, 77, 141, 0.3);
+}
+
+.showreel-play {
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.showreel-play::before {
+    content: "";
+    margin-left: 0.12rem;
+    border-style: solid;
+    border-width: 0.3rem 0 0.3rem 0.5rem;
+    border-color: transparent transparent transparent #fff;
+}
+
+@media (max-width: 40em) {
+    .nav-index {
+        display: none;
+    }
+
+    .nav-link,
+    .showreel-link {
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+    }
+
+    .showreel-link {
+        padding: 0.55rem 0.85rem 0.55rem 0.55rem;
+    }
+}
+
+/* Phones: the pill shrinks to its play button; the label stays for
+   screen readers. */
+@media (max-width: 34em) {
+    .showreel-link {
+        padding: 0.45rem;
+    }
+
+    .showreel-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-link:hover,
+    .nav-link:focus-visible,
+    .showreel-link:hover {
+        transform: none;
+    }
 }
 
 /* Main Content */

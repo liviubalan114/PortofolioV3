@@ -18,6 +18,12 @@ const {
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const siteUrl = "https://liviubalan114.github.io/PortofolioV3";
 
+const navLinks = [
+    { label: "About", href: `${import.meta.env.BASE_URL}#about` },
+    { label: "Projects", href: `${import.meta.env.BASE_URL}#projects` },
+    { label: "Let's talk", href: "#site-footer" },
+];
+
 const footerLinks = [
     {
         label: "GitHub",
@@ -123,10 +129,31 @@ const footerLinks = [
                     />
                 </a>
                 <div class="nav-links">
-                    <a href="#" class="showreel-link">Showreel</a>
-                    <a href={`${import.meta.env.BASE_URL}#about`}>About</a>
-                    <a href={`${import.meta.env.BASE_URL}#projects`}>Projects</a>
-                    <a href="#site-footer">Let's talk</a>
+                    {
+                        navLinks.map((link, index) => (
+                            <a href={link.href} class="nav-link">
+                                <span class="nav-index" aria-hidden="true">
+                                    {String(index + 1).padStart(2, "0")}
+                                </span>
+                                <span class="nav-label">{link.label}</span>
+                                <svg
+                                    class="nav-squiggle"
+                                    viewBox="0 0 60 8"
+                                    preserveAspectRatio="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M1,4 C8,0 13,8 20,4 S33,0 40,4 S53,8 59,4"
+                                        pathLength="1"
+                                    />
+                                </svg>
+                            </a>
+                        ))
+                    }
+                    <a href="#" class="showreel-link">
+                        <span class="showreel-play" aria-hidden="true"></span>
+                        <span class="showreel-label">Showreel</span>
+                    </a>
                 </div>
             </nav>
         </header>
@@ -215,6 +242,5 @@ const footerLinks = [
         <ShowreelModal />
 
         <script src="../scripts/preloader.ts"></script>
-        <script src="../scripts/nav-interactions.ts"></script>
     </body>
 </html>

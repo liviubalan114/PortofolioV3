@@ -1,0 +1,106 @@
+---
+// A pinned polaroid for the About story. Pass `photo` to show a picture;
+// without it an empty frame holds the spot.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+    photo?: { src: ImageMetadata; alt: string };
+    caption: string;
+    tilt: number;
+}
+
+const { photo, caption, tilt } = Astro.props;
+---
+
+<figure class="about-photo" data-tilt={tilt} style={`--tilt:${tilt}deg`}>
+    <span class="about-photo-pin" aria-hidden="true"></span>
+    <div class="about-photo-frame">
+        {
+            photo ? (
+                <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    widths={[320, 640]}
+                    sizes="16rem"
+                />
+            ) : (
+                <div class="about-photo-empty" aria-hidden="true">
+                    <svg viewBox="0 0 48 48">
+                        <path d="M6,16 H14 L18,10 H30 L34,16 H42 V38 H6 Z" />
+                        <circle cx="24" cy="26" r="7" />
+                    </svg>
+                </div>
+            )
+        }
+    </div>
+    <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+    .about-photo {
+        position: relative;
+        flex-shrink: 0;
+        width: min(15rem, 62vw);
+        padding: 0.75rem 0.75rem 0;
+        background: #fdfbf7;
+        border-radius: 0.35rem;
+        box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.35);
+        transform: rotate(var(--tilt));
+    }
+
+    /* Pink pushpin at the top edge. */
+    .about-photo-pin {
+        position: absolute;
+        top: -0.55rem;
+        left: 50%;
+        z-index: 1;
+        width: 1.1rem;
+        height: 1.1rem;
+        margin-left: -0.55rem;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #ff9cc0, #ff4d8d 60%);
+        box-shadow: 0 0.2rem 0.35rem rgba(0, 0, 0, 0.35);
+    }
+
+    .about-photo-frame {
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        border-radius: 0.15rem;
+        background: #0b3d3a;
+    }
+
+    .about-photo-frame :global(img) {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .about-photo-empty {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 100%;
+        background:
+            radial-gradient(circle at 30% 25%, rgba(124, 245, 223, 0.22), transparent 60%),
+            linear-gradient(160deg, #0f5550, #06302e);
+    }
+
+    .about-photo-empty svg {
+        width: 30%;
+        fill: none;
+        stroke: rgba(124, 245, 223, 0.55);
+        stroke-width: 2;
+        stroke-linejoin: round;
+    }
+
+    figcaption {
+        padding: 0.7rem 0.25rem 0.85rem;
+        font-family: "DM Serif Text", serif;
+        font-style: italic;
+        font-size: 1.05rem;
+        line-height: 1.2;
+        text-align: center;
+        color: #073b38;
+    }
+</style>

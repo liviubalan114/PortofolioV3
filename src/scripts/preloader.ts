@@ -43,9 +43,6 @@ if (preloader) {
         "(prefers-reduced-motion: reduce)",
     ).matches;
     const alreadyVisited = sessionStorage.getItem("hasSeenPreloader");
-    // TEMP: force replay on every refresh for testing. Restore
-    // `alreadyVisited` to the condition below when done testing.
-    void alreadyVisited;
 
     function revealSite() {
         preloader?.remove();
@@ -53,7 +50,7 @@ if (preloader) {
         announceReveal();
     }
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || alreadyVisited) {
         revealSite();
     } else {
         sessionStorage.setItem("hasSeenPreloader", "1");

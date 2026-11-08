@@ -43,7 +43,8 @@ const galleryItems = await Promise.all(
     })),
 );
 
-const base = import.meta.env.BASE_URL;
+// Without a trailing slash, so `${base}/path` works at the root too.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 // Short facts first (they stay compact), then the role, which gets room.
 const facts = [
@@ -91,10 +92,10 @@ const next = nextProject && nextProject.id !== project.id ? nextProject : undefi
 const nextTags = (next?.data.tags ?? []).slice(0, 3);
 ---
 
-<BaseLayout title={`${title} — Balan Liviu`} description={description}>
+<BaseLayout title={`${title} · Balan Liviu`} description={description}>
     <div class="case-page">
         <aside class="case-aside" aria-label="Project navigation">
-            <a class="case-aside-back" href={`${base}#projects`}>
+            <a class="case-aside-back" href={`${base}/#projects`}>
                 <span aria-hidden="true">←</span> Back
             </a>
             <nav class="case-depth" aria-label="On this page">
@@ -134,14 +135,14 @@ const nextTags = (next?.data.tags ?? []).slice(0, 3);
 
         <div class="bubble-layer" id="bubble-layer" aria-hidden="true"></div>
 
-        <a class="case-float-back" href={`${base}#projects`} aria-label="Back to projects">
+        <a class="case-float-back" href={`${base}/#projects`} aria-label="Back to projects">
             <span aria-hidden="true">←</span>
         </a>
 
         <!-- Surface -->
         <section class="case-surface">
             <div class="case-shell">
-                <a class="case-back" href={`${base}#projects`}>
+                <a class="case-back" href={`${base}/#projects`}>
                     <span aria-hidden="true">←</span> Back
                 </a>
 

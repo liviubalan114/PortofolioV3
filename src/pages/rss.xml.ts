@@ -2,7 +2,7 @@ import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
 
-const base = '/PortofolioV3';
+const base = '';
 
 export async function GET(context: APIContext) {
     const projects = await getCollection('projects');
@@ -14,7 +14,7 @@ export async function GET(context: APIContext) {
     return rss({
         title: 'Balan Liviu Portfolio',
         description: 'Latest projects and artworks from Balan Liviu, Devine student',
-        site: context.site ?? 'https://liviubalan114.github.io',
+        site: context.site ?? 'https://balanliviu.be',
         items: allContent.map((item) => ({
             title: item.data.title,
             description: item.data.description,

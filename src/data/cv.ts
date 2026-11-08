@@ -10,7 +10,9 @@ export const cv = {
     bigName: ["Balan", "Liviu"],
     headline: "UX & visual designer",
     location: "Based in Belgium · from Romania",
-    availability: "(availability, e.g. open for internship from Feb 2027)",
+    availability: "Open for internship",
+    // Small line under the availability tag. Empty ("") = hidden.
+    availableFrom: "Feb 2027",
     // Stickers slapped on the sheet (colour: "pink" | "mint" | "white").
     // Empty list = no stickers, e.g. { text: "Romania → Belgium", color: "mint" }
     stickers: [] as { text: string; color: "pink" | "mint" | "white" }[],
@@ -53,17 +55,17 @@ export const cv = {
     // still fits on one A4 page with room to breathe.
     experience: [
         {
-            period: "2021 — 2024",
+            period: "2021–2024",
             title: "Volunteer Intern",
             place: "The Animation Incubator · NGO",
             note: "",
             points: [
-                "Designed wireframes for the website redesign and helped run in-person animation workshops, from supporting the trainers to leading the ice-breakers.",
+                "Designed wireframes for the website redesign and helped run in‑person animation workshops, from supporting the trainers to leading the icebreakers.",
             ],
         },
         {
             // 11th–12th grade.
-            period: "2022 — 2024",
+            period: "2022–2024",
             title: "Children's Party Animator",
             place: "Dizemaneope · Berceni",
             note: "",
@@ -84,14 +86,14 @@ export const cv = {
 
     education: [
         {
-            period: "Sep 2024 — Present",
+            period: "Sep 2024–present",
             title: "Bachelor's degree in Digital Design & Development",
             place: "Howest University of Applied Sciences · Kortrijk, Belgium",
             note: "Expected graduation: June 2027",
             points: [] as string[],
         },
         {
-            period: "2016 — 2024",
+            period: "2016–2024",
             title: "'Nicolae Tonitza' Fine Arts High School",
             place: "Romania · middle school + high school",
             note: "Specialisation: Textile Design",
@@ -126,15 +128,15 @@ export const cv = {
     toolGroups: [
         {
             label: "Design",
-            items: ["Figma", "Photoshop", "Illustrator", "Lightroom", "After Effects", "Premiere Pro", "Blender"],
+            items: ["Figma", "Photoshop", "Illustrator", "After Effects", "Blender"],
         },
         {
             label: "Development",
-            items: ["HTML/CSS", "JavaScript", "TypeScript", "React", "Astro", "Vite", "PHP", "SQL", "Git & GitHub", "GSAP", "ml5.js", "Arduino", "ESP32", "MTH"],
+            items: ["HTML/CSS", "JavaScript", "TypeScript", "React", "Astro", "Vite", "PHP", "SQL", "Git & GitHub", "GSAP", "ml5.js", "Arduino", "ESP32"],
         },
         {
             label: "UX & workflow",
-            items: ["FigJam", "Miro", "Microsoft Office", "Google Workspace", "Google Forms"],
+            items: ["FigJam", "Miro", "Jotform", "Microsoft Office", "Google Workspace", "Google Forms"],
         },
     ],
 

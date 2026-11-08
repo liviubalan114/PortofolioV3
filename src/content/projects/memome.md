@@ -89,7 +89,7 @@ I made the posters for the campaign, designed simply to grab people's attention.
 
 We were also asked to make a case movie, a promo video for the final jury. Irina Moldovan and I made it together: my part runs from 0:00 to 0:48, and I tried to keep it playful.
 
-<video src="/PortofolioV3/projects/memome/case-movie.mp4" poster="/PortofolioV3/projects/memome/case-movie.jpg" controls preload="metadata" playsinline aria-label="The MemoMe case movie. My part, 0:00 to 0:48: the challenge, the target group, chat bubbles and the map of Antwerp"></video>
+<video src="/projects/memome/case-movie.mp4" poster="/projects/memome/case-movie.jpg" controls preload="metadata" playsinline aria-label="The MemoMe case movie. My part, 0:00 to 0:48: the challenge, the target group, chat bubbles and the map of Antwerp"></video>
 
 <p class="caption">The case movie. 0:00–0:48 by me, the rest by Irina Moldovan.</p>
 

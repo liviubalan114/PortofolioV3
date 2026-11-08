@@ -2,6 +2,8 @@
 import "../styles/global.css";
 import ShowreelModal from "../components/ShowreelModal.astro";
 import logoMarkup from "../svg/Logo.svg?raw";
+import { Image } from "astro:assets";
+import liviuFace from "../assets/Liviu.png";
 
 interface Props {
     title: string;
@@ -16,7 +18,10 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const siteUrl = "https://liviubalan114.github.io/PortofolioV3";
+const siteUrl = "https://balanliviu.be";
+
+// Base path without a trailing slash ("" at the root of balanliviu.be).
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const navLinks = [
     { label: "About", href: `${import.meta.env.BASE_URL}#about` },
@@ -28,7 +33,7 @@ const navLinks = [
 // then the nav button stays hidden so nobody lands on "coming soon".
 const showreelReady = false;
 
-const cvHref = `${import.meta.env.BASE_URL}/cv`;
+const cvHref = `${base}/cv`;
 const onCvPage = Astro.url.pathname.replace(/\/$/, "").endsWith("/cv");
 
 const footerLinks = [
@@ -110,7 +115,7 @@ const footerLinks = [
         <link
             rel="icon"
             type="image/svg+xml"
-            href={`${import.meta.env.BASE_URL}/favicon-tab.svg`}
+            href={`${base}/favicon-tab.svg`}
         />
         <meta name="generator" content={Astro.generator} />
     </head>
@@ -133,10 +138,10 @@ const footerLinks = [
                 <a
                     href={`${import.meta.env.BASE_URL}`}
                     class="nav-brand"
-                    aria-label="Balan Liviu — home"
+                    aria-label="Balan Liviu, home"
                 >
                     <img
-                        src={`${import.meta.env.BASE_URL}/favicon.svg`}
+                        src={`${base}/favicon.svg`}
                         alt=""
                         class="nav-brand-mark"
                     />
@@ -201,15 +206,43 @@ const footerLinks = [
         </main>
 
         <footer id="site-footer" class="site-footer">
+            <!-- Life down here: light from above, fish passing, bubbles
+                 rising off the sand. -->
+            <div class="footer-life" aria-hidden="true">
+                <div class="footer-rays"><i></i><i></i><i></i></div>
+                <!-- The shark from "What I learned", swimming past in the
+                     background. -->
+                <div class="footer-shark">
+                    <svg
+                        class="footer-shark-svg"
+                        viewBox="10 95 825 405"
+                    >
+                        <path
+                            class="footer-shark-tail"
+                            d="M645.86,296.33s23.6,0,47.19-27.91,106.73-78.65,114.39-74.34,0,0,0,0c0,0-14.42,21.57-46.9,54.8,0,0-23.53,60.93-39.8,68.65,0,0,26.13,92.17,48.32,107.75s-51.79-17.52-60.36-36.21-28.04-49.06-58.41-52.57-40,.32-40,.32v-49.07l35.57,8.58Z"
+                        ></path>
+                        <path
+                            class="footer-shark-body"
+                            d="M289.14,223.44s78.58-101.55,121.8-103.44c15.62-5.63,5.64,4.61,0,23.12s-23.75,67.72,2.23,81.9c27.85-6.53,175.53,47.11,180.18,48.18s27.53-15.38,44.7-15.02c-7.87,15.07-7.15,28.25-7.15,28.25l89.84,31.11s-100.85,19.69-103.96,20.03-93.59,8.65-127.44,21.96l4.3,6.74s-23.3,12.27-12.43,44.18c.19.55.39,1.11.59,1.67-18.73-1.94-52.31-37.24-52.31-37.24,0,0-102.82,9.32-122.06,7.18,0,0-26.72,50.94-9.26,94.76,0,0-63.05-30.28-70.89-98.32,0,0-124.19.49-187.72-48.2s249.59-106.86,249.59-106.86Z"
+                        ></path>
+                    </svg>
+                    <div class="footer-shark-face">
+                        <Image src={liviuFace} alt="" width={200} height={200} />
+                    </div>
+                </div>
+            </div>
+
             <div class="footer-inner">
                 <div class="footer-columns">
-                    <h2 class="footer-title">
-                        Take a breath. Then say
-                        <span class="footer-title-highlight">hello.</span>
-                    </h2>
+                    <div class="footer-intro">
+                        <h2 class="footer-title">You made it to the bottom.</h2>
+                        <p class="footer-text">
+                            If something up there caught your eye, let's talk.
+                        </p>
+                    </div>
                     <div class="footer-links">
                         {
-                            footerLinks.map((link, index) => (
+                            footerLinks.map((link) => (
                                 <a
                                     class="footer-link"
                                     href={link.href}
@@ -222,9 +255,6 @@ const footerLinks = [
                                             : undefined
                                     }
                                 >
-                                    <span class="footer-link-index">
-                                        {String(index + 1).padStart(2, "0")}
-                                    </span>
                                     <span
                                         class="footer-link-icon"
                                         aria-hidden="true"
@@ -283,8 +313,77 @@ const footerLinks = [
                         }
                     </div>
                 </div>
+            </div>
+
+            <!-- The seabed: where the dive ends, with the anchor from
+                 "Who am I" lying in the sand. -->
+            <div class="footer-seabed" aria-hidden="true">
+                <svg
+                    class="seabed-weed seabed-weed--1"
+                    viewBox="0 0 40 120"
+                    preserveAspectRatio="xMidYMax meet"
+                >
+                    <path d="M20,120 C8,96 32,78 18,56 C6,38 28,22 20,2"></path>
+                </svg>
+                <svg
+                    class="seabed-weed seabed-weed--2"
+                    viewBox="0 0 40 120"
+                    preserveAspectRatio="xMidYMax meet"
+                >
+                    <path d="M20,120 C30,98 10,82 22,62 C32,46 14,30 22,14"></path>
+                </svg>
+                <svg
+                    class="seabed-weed seabed-weed--3"
+                    viewBox="0 0 40 120"
+                    preserveAspectRatio="xMidYMax meet"
+                >
+                    <path d="M20,120 C10,100 30,84 18,66 C8,52 26,40 20,26"></path>
+                </svg>
+                <svg
+                    class="seabed-weed seabed-weed--4"
+                    viewBox="0 0 40 120"
+                    preserveAspectRatio="xMidYMax meet"
+                >
+                    <path d="M20,120 C30,96 8,80 20,58 C30,40 12,26 24,8"></path>
+                </svg>
+                <svg
+                    class="seabed-weed seabed-weed--5"
+                    viewBox="0 0 40 120"
+                    preserveAspectRatio="xMidYMax meet"
+                >
+                    <path d="M20,120 C12,104 28,90 18,72 C10,58 24,48 20,36"></path>
+                </svg>
+                <svg class="seabed-shell" viewBox="0 0 40 30">
+                    <path d="M4,26 C4,10 36,10 36,26 Z"></path>
+                    <path d="M20,26 L20,12 M12,26 L15,14 M28,26 L25,14"></path>
+                </svg>
+                <span class="seabed-pebble seabed-pebble--1"></span>
+                <span class="seabed-pebble seabed-pebble--2"></span>
+                <span class="seabed-pebble seabed-pebble--3"></span>
+                <svg class="seabed-anchor" viewBox="0 0 60 80">
+                    <circle cx="30" cy="8" r="6"></circle>
+                    <path d="M30,14 V72"></path>
+                    <path d="M17,25 H43"></path>
+                    <path d="M7,50 C9,66 20,73 30,73 C40,73 51,66 53,50"></path>
+                    <path d="M3,55 L7,48 L13,55"></path>
+                    <path d="M57,55 L53,48 L47,55"></path>
+                </svg>
+                <svg
+                    class="seabed-sand"
+                    viewBox="0 0 1440 120"
+                    preserveAspectRatio="none"
+                >
+                    <path
+                        class="seabed-sand-back"
+                        d="M0,58 C160,30 300,70 470,52 C640,34 760,64 930,50 C1100,36 1250,62 1440,44 L1440,120 L0,120 Z"
+                    ></path>
+                    <path
+                        class="seabed-sand-front"
+                        d="M0,84 C200,64 340,96 540,80 C740,64 880,92 1080,78 C1240,68 1340,86 1440,76 L1440,120 L0,120 Z"
+                    ></path>
+                </svg>
                 <p class="footer-copyright">
-                    &copy; 2026 Balan Liviu — Devine Portfolio
+                    &copy; 2026 Balan Liviu. Designed and built by me.
                 </p>
             </div>
         </footer>
@@ -292,5 +391,27 @@ const footerLinks = [
         <ShowreelModal />
 
         <script src="../scripts/preloader.ts"></script>
+        <script>
+            // Footer content slides in when you reach the bottom, like the
+            // sections above it. Without JS (or with reduced motion) it's
+            // simply there.
+            const siteFooter = document.getElementById("site-footer");
+            const calm = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+            ).matches;
+            if (siteFooter && !calm && "IntersectionObserver" in window) {
+                siteFooter.classList.add("will-arrive");
+                const arrival = new IntersectionObserver(
+                    (entries) => {
+                        if (entries.some((entry) => entry.isIntersecting)) {
+                            siteFooter.classList.add("has-arrived");
+                            arrival.disconnect();
+                        }
+                    },
+                    { threshold: 0.25 },
+                );
+                arrival.observe(siteFooter);
+            }
+        </script>
     </body>
 </html>

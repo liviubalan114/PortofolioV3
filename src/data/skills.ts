@@ -8,7 +8,6 @@ export const softwareRowA = [
     "JavaScript",
     "PHP",
     "Astro",
-    "MTH",
 ];
 
 export const softwareRowB = [

@@ -35,7 +35,8 @@ const decoration = decorations[decorationKeys[index % decorationKeys.length]];
 
 const side = index % 2 === 0 ? "left" : "right";
 const { cover, coverAlt, coverVideo, coverPoster } = project.data;
-const base = import.meta.env.BASE_URL;
+// Without a trailing slash, so `${base}/path` works at the root too.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const titleWords = project.data.title.split(" ");
 const tags = project.data.tags ?? [];
 ---
@@ -60,7 +61,7 @@ const tags = project.data.tags ?? [];
     </svg>
 
     <a
-        href={`${import.meta.env.BASE_URL}/projects/${project.id}`}
+        href={`${base}/projects/${project.id}`}
         class="project-card"
     >
         <div class="project-visual">

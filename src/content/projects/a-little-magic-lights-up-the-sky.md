@@ -95,20 +95,22 @@ Learning Blender while doing this wasn't easy, but it came naturally to me, and 
 
 ## Result
 
-<video src="/PortofolioV3/projects/a-little-magic-lights-up-the-sky/desktop-no-ui.mp4" poster="/PortofolioV3/projects/a-little-magic-lights-up-the-sky/desktop-no-ui.jpg" autoplay muted loop playsinline aria-label="Final desktop render of the fairytale kingdom without the website UI"></video>
+<video src="/projects/a-little-magic-lights-up-the-sky/desktop-no-ui.mp4" poster="/projects/a-little-magic-lights-up-the-sky/desktop-no-ui.jpg" autoplay muted loop playsinline aria-label="Final desktop render of the fairytale kingdom without the website UI"></video>
 
 <p class="caption">Desktop render without the website UI.</p>
 
 <div class="media-grid media-grid--phones">
 
-<video src="/PortofolioV3/projects/a-little-magic-lights-up-the-sky/mobile-ui.mp4" poster="/PortofolioV3/projects/a-little-magic-lights-up-the-sky/mobile-ui.jpg" autoplay muted loop playsinline aria-label="Mobile version of the hero with the website UI"></video>
+<video src="/projects/a-little-magic-lights-up-the-sky/mobile-ui.mp4" poster="/projects/a-little-magic-lights-up-the-sky/mobile-ui.jpg" autoplay muted loop playsinline aria-label="Mobile version of the hero with the website UI"></video>
 
-<video src="/PortofolioV3/projects/a-little-magic-lights-up-the-sky/mobile-no-ui.mp4" poster="/PortofolioV3/projects/a-little-magic-lights-up-the-sky/mobile-no-ui.jpg" autoplay muted loop playsinline aria-label="Mobile version of the hero without UI"></video>
+<video src="/projects/a-little-magic-lights-up-the-sky/mobile-no-ui.mp4" poster="/projects/a-little-magic-lights-up-the-sky/mobile-no-ui.jpg" autoplay muted loop playsinline aria-label="Mobile version of the hero without UI"></video>
 
 </div>
 
 <p class="caption">The mobile version, with and without UI, recomposed for a tall screen.</p>
 
-> "Do you have prior 3D knowledge?" — my teacher
+My teacher asked me:
+
+> "Do you have prior 3D knowledge?"
 
 I didn't. I had never heard a teacher be this proud of my work, and that made me really happy.

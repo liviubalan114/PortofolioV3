@@ -1,13 +1,14 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-const base = '/PortofolioV3';
+// The site lives at the root of balanliviu.be.
+const base = '/';
 
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://liviubalan114.github.io',
+    site: 'https://balanliviu.be',
     base,
     redirects: {
-        '/about': `${base}/#about`,
+        '/about': '/#about',
     },
 });

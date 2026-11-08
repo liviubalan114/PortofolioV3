@@ -58,7 +58,7 @@ On paper the story was 55 seconds, but I'd been playing the scenes far too fast 
 
 Next was the animatic, to work out the timing.
 
-<video src="/PortofolioV3/projects/bugstick-ad/animatic.mp4" poster="/PortofolioV3/projects/bugstick-ad/animatic.jpg" controls preload="metadata" playsinline aria-label="The animatic for the Bugstick ad: simple black-and-white drawings, timed out scene by scene"></video>
+<video src="/projects/bugstick-ad/animatic.mp4" poster="/projects/bugstick-ad/animatic.jpg" controls preload="metadata" playsinline aria-label="The animatic for the Bugstick ad: simple black-and-white drawings, timed out scene by scene"></video>
 
 <p class="caption">The animatic.</p>
 
@@ -80,7 +80,7 @@ The voice-over is an AI voice I made in ElevenLabs, and finding one that matched
 
 ## Result
 
-<video src="/PortofolioV3/projects/bugstick-ad/full.mp4" poster="/PortofolioV3/projects/bugstick-ad/full.jpg" controls preload="metadata" playsinline aria-label="The finished Bugstick promo video, 56 seconds, with sound"></video>
+<video src="/projects/bugstick-ad/full.mp4" poster="/projects/bugstick-ad/full.jpg" controls preload="metadata" playsinline aria-label="The finished Bugstick promo video, 56 seconds, with sound"></video>
 
 <p class="caption">The final ad, 56 seconds. Sound on.</p>
 

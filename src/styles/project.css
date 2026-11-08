@@ -33,8 +33,6 @@ body:has(.case-page) .sticky-header {
 body:has(.case-page) #site-footer {
     margin-top: 0;
     --footer-bg: #010708;
-    background: var(--footer-bg);
-    border-top: 0.0625rem solid rgba(255, 255, 255, 0.15);
 }
 
 body:has(.case-page) footer p {
@@ -312,6 +310,21 @@ body:has(.case-page) footer p {
     /* Fade in just under the waterline and out into the depths. */
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 45%, transparent);
     mask-image: linear-gradient(180deg, transparent, #000 12%, #000 45%, transparent);
+}
+
+/* Fade the bottom of the water (and the current canvas over it) into the
+   footer colour, so the page runs into the seabed without an edge. Sits
+   above the canvas, under the content. */
+.case-water::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    height: 18rem;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(1, 7, 8, 0), #010708);
 }
 
 /* Wedge-shaped beams: narrow where they enter, wide below. */

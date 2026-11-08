@@ -1,0 +1,51 @@
+<svg width="1440" height="334" viewBox="0 0 1440 334" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M193 147.457C94.6 145.057 -11.6667 200.79 -52.5 228.957L-66 404.457H1447.5C1479.17 285.623 1517.4 40.2563 1417 9.45697C1291.5 -29.0421 972.5 60.457 888.5 90.957C804.5 121.457 778 60.4561 599 47.9561C420 35.4561 316 150.457 193 147.457Z" fill="url(#paint0_linear_207_7371)"/>
+<path opacity="0.36" d="M1443 130.865V234.865C1163 165.365 984 221.365 836.5 237.865C707 175.365 547 192.865 393.5 221.365C350.5 251.365 200 267.865 127.5 266.865C74.3637 266.132 -5.49087 304.791 -47.4732 329.094C-50.5483 333.735 -54.7549 335.365 -58 335.365C-54.8414 333.423 -51.3159 331.318 -47.4732 329.094C-43.2833 322.77 -41.1941 310.858 -46.5 289.865C38 193.865 177 248.365 301.5 202.865C417.5 120.865 693.5 118.865 855.5 178.865C986.7 86.0652 1301.83 108.199 1443 130.865Z" fill="url(#paint1_linear_207_7371)"/>
+<circle cx="154" cy="196" r="6" fill="#FFE658"/>
+<circle cx="368" cy="297" r="6" fill="#FFE658"/>
+<circle cx="465" cy="121" r="6" fill="#FFE658"/>
+<circle cx="602" cy="208" r="6" fill="#FFE658"/>
+<circle cx="702" cy="297" r="6" fill="#FFE658"/>
+<circle cx="788" cy="140" r="6" fill="#FFE658"/>
+<circle cx="914" cy="251" r="11" fill="#FFE658"/>
+<circle cx="1037" cy="162" r="6" fill="#FFE658"/>
+<circle cx="1138" cy="76" r="6" fill="#FFE658"/>
+<circle cx="1190" cy="278" r="6" fill="#FFE658"/>
+<circle cx="1393" cy="111" r="6" fill="#FFE658"/>
+<circle cx="1410" cy="229" r="6" fill="#FFE658"/>
+<circle cx="460" cy="208" r="6" fill="white"/>
+<circle cx="543" cy="272" r="1" fill="white"/>
+<circle cx="630" cy="123" r="4" fill="white"/>
+<circle cx="660.5" cy="167.5" r="3.5" fill="white"/>
+<circle cx="671.5" cy="83.5" r="3.5" fill="white"/>
+<circle cx="337.5" cy="149.5" r="3.5" fill="white"/>
+<circle cx="439.5" cy="271.5" r="3.5" fill="white"/>
+<circle cx="270.5" cy="230.5" r="3.5" fill="white"/>
+<circle cx="135.5" cy="300.5" r="3.5" fill="white"/>
+<circle cx="258.5" cy="300.5" r="3.5" fill="white"/>
+<circle cx="635.5" cy="294.5" r="3.5" fill="white"/>
+<circle cx="908.5" cy="132.5" r="5.5" fill="white"/>
+<circle cx="744.5" cy="225.5" r="5.5" fill="white"/>
+<circle cx="807.5" cy="300.5" r="5.5" fill="white"/>
+<circle cx="558.5" cy="127.5" r="5.5" fill="white"/>
+<circle cx="541.5" cy="273.5" r="5.5" fill="white"/>
+<circle cx="1085.5" cy="273.5" r="5.5" fill="white"/>
+<circle cx="1266.5" cy="145.5" r="5.5" fill="white"/>
+<circle cx="1362.5" cy="58.5" r="5.5" fill="white"/>
+<defs>
+<linearGradient id="paint0_linear_207_7371" x1="-38.5" y1="355" x2="1454.5" y2="99" gradientUnits="userSpaceOnUse">
+<stop stop-color="#29026D"/>
+<stop offset="0.399038" stop-color="#490088"/>
+<stop offset="0.600962" stop-color="#9101D5"/>
+<stop offset="0.793269" stop-color="#5A029E"/>
+<stop offset="1" stop-color="#29036D"/>
+</linearGradient>
+<linearGradient id="paint1_linear_207_7371" x1="-58" y1="223.183" x2="1443" y2="223.183" gradientUnits="userSpaceOnUse">
+<stop offset="0.0480769" stop-color="#310375"/>
+<stop offset="0.269231" stop-color="#F9B5FF"/>
+<stop offset="0.524038" stop-color="#9403A2"/>
+<stop offset="0.793269" stop-color="#D562FF"/>
+<stop offset="1" stop-color="#330277"/>
+</linearGradient>
+</defs>
+</svg>

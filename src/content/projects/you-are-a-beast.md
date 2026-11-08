@@ -65,7 +65,7 @@ My first version was a website, but not really a story. It was mostly text with 
 
 The first interaction. Each of the six pedestals holds an object that stands for one of the Antwerp Six, with their title and a quote of theirs. The part of the story below stays greyed out until you choose the right one, Walter's.
 
-<video src="/PortofolioV3/projects/you-are-a-beast/pedestals.mp4" poster="/PortofolioV3/projects/you-are-a-beast/pedestals.jpg" autoplay muted loop playsinline aria-label="Going through the pedestals of the Antwerp Six, each with an object, a title and a quote"></video>
+<video src="/projects/you-are-a-beast/pedestals.mp4" poster="/projects/you-are-a-beast/pedestals.jpg" autoplay muted loop playsinline aria-label="Going through the pedestals of the Antwerp Six, each with an object, a title and a quote"></video>
 
 <p class="caption">Six pedestals, one for each of the Antwerp Six.</p>
 
@@ -75,7 +75,7 @@ The main interaction is a dress-up game. You get a grey silhouette and a set of 
 
 I wanted the game to show what he was inspired by and how the outfit came together, so you learn how the clothes were made while you play.
 
-<video src="/PortofolioV3/projects/you-are-a-beast/dress-up.mp4" poster="/PortofolioV3/projects/you-are-a-beast/dress-up.jpg" controls preload="metadata" playsinline aria-label="The dress-up game: dragging pieces onto the grey silhouette, combining the suit with the shield and the two masks, until the silhouette wears the full Walter look"></video>
+<video src="/projects/you-are-a-beast/dress-up.mp4" poster="/projects/you-are-a-beast/dress-up.jpg" controls preload="metadata" playsinline aria-label="The dress-up game: dragging pieces onto the grey silhouette, combining the suit with the shield and the two masks, until the silhouette wears the full Walter look"></video>
 
 <p class="caption">Building the new skin.</p>
 
@@ -105,7 +105,7 @@ Dragging pieces around a big box doesn't work on a small screen, so on a phone t
 
 ## Result
 
-<video src="/PortofolioV3/projects/you-are-a-beast/full.mp4" poster="/PortofolioV3/projects/you-are-a-beast/full.jpg" controls preload="metadata" playsinline aria-label="Walkthrough of the whole website, from the hero with Walter's portrait, through the story, the pedestals and the dress-up game, to the end"></video>
+<video src="/projects/you-are-a-beast/full.mp4" poster="/projects/you-are-a-beast/full.jpg" controls preload="metadata" playsinline aria-label="Walkthrough of the whole website, from the hero with Walter's portrait, through the story, the pedestals and the dress-up game, to the end"></video>
 
 <p class="caption">The whole website, start to finish.</p>
 

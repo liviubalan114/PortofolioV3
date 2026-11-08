@@ -468,10 +468,21 @@ function setActiveSection(index: number) {
     if (enteringWater) {
         triggerDiveSplash?.();
     }
-    if (depthFill && sections.length > 1) {
-        const progress = (index / (sections.length - 1)) * 100;
-        depthFill.style.height = `${progress}%`;
+    // The line drops to the middle of the active label, hook and all.
+    const current = depthItems[index];
+    if (depthFill && current) {
+        const center = current.offsetTop + current.offsetHeight / 2;
+        depthFill.style.height = `${center}px`;
     }
+}
+
+// Hide the meter once the footer comes up, so it never sits on top of the
+// contact links.
+const siteFooter = document.getElementById("site-footer");
+if (siteFooter && depthMeter) {
+    new IntersectionObserver(([entry]) => {
+        depthMeter.classList.toggle("is-hidden", entry.isIntersecting);
+    }).observe(siteFooter);
 }
 
 if (sections.length) {
@@ -577,13 +588,7 @@ if (projectsHead) {
                 });
             },
         });
-        tl.from(projectsHead.querySelector(".projects-kicker"), {
-            x: -30,
-            opacity: 0,
-            duration: 0.6,
-            ease: "power3.out",
-        }, 0)
-            .from(projectsHead.querySelectorAll(".projects-title-line:first-child, .projects-worth"), {
+        tl.from(projectsHead.querySelectorAll(".projects-title-line:first-child, .projects-worth"), {
                 y: 60,
                 opacity: 0,
                 duration: 0.8,

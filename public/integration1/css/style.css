@@ -1,0 +1,788 @@
+:root {
+    --background-red: #991414;
+    --navigation-color: #F9DC67;
+    --detail-color: #480000;
+    --text-color: #FFFCE7;
+    --highlighted-text: #FFE88C;
+    --tips-background-red: #8A0C0C;
+    --black-text: #1C0303;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+html {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+body {
+    background-color: var(--background-red);
+    color: var(--text-color);
+    background-image: url('../assets/Home/section/Arrow.png');
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: contain;
+}
+
+.text-section {
+    padding-top: 3rem;
+    padding-left: 5.5rem;
+}
+
+.header--info {
+    display: flex;
+    flex-direction: row;
+}
+
+.Home--Title {
+    text-decoration: underline;
+    color: #F8EAD1;
+    font-family: "Playfair Display";
+    font-size: 4.375rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    width: 45rem;
+}
+
+.header--text {
+    width: 26.5625rem;
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 134%;
+    letter-spacing: -0.0275rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.highlight {
+    width: 24.0625rem;
+    color: var(--Important-info, #FFE88C);
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 134%;
+    letter-spacing: -0.0275rem;
+    padding-bottom: 2rem;
+}
+
+.Home--subtitle {
+    width: 40.125rem;
+    color: #F8EAD1;
+    font-family: "Playfair Display";
+    font-size: 3.125rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 1rem 2rem;
+    padding-top: 2rem;
+}
+
+.nav--list {
+    position: relative;
+    z-index: 10;
+}
+
+.header--logo {
+    width: 10rem;
+    height: auto;
+    flex-shrink: 0;
+    padding-left: 1.5rem;
+}
+
+.header--hairclip{
+    position: absolute;
+    width: 3rem;
+    height: auto;
+    top: 0%;
+    left: 10%;
+}
+
+.nav--list {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav--left {
+    display: flex;
+    gap: 3.5rem;
+    padding-left: 5rem;
+}
+
+.nav--right {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 7.5rem;
+}
+
+.nav--list a {
+    text-decoration: none;
+    color: #FFE884;
+    font-family: "Gill Sans", sans-serif;
+    font-size: 1.5625rem;
+    font-weight: 400;
+    line-height: 150%;
+    transition: color 0.3s ease;
+}
+
+.nav--list a:hover {
+    color: var(--highlighted-text);
+    text-decoration: underline;
+}
+
+.header--hero--image {
+    width: 45.625rem;
+    height: 58.375rem;
+    flex-shrink: 0;
+    margin-top: -5rem;
+    margin-left: -3.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.header--stamp {
+    width: 33.33781rem;
+    height: 25.68606rem;
+    transform: rotate(-5.343deg);
+    flex-shrink: 0;
+    position: absolute;
+    top: 71%;
+    left: 33%;
+    z-index: 2;
+}
+
+.main--title {
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    font-family: "Gill Sans";
+    font-size: 1.875rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 150%;
+    letter-spacing: -0.03563rem;
+    padding-bottom: 1rem;
+}
+
+.main--text {
+    width: 36rem;
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 134%;
+    letter-spacing: -0.0275rem;
+}
+
+.first--paragraph {
+    margin-top: -2rem;
+    padding-left: 7rem;
+    padding-bottom: 1.5rem;
+}
+
+.second--paragraph {
+    padding-left: 14rem;
+    padding-bottom: 1rem;
+}
+
+.third--paragraph {
+    padding-left: 16.5rem;
+    padding-bottom: 1.5rem;
+}
+
+.fourth--paragraph {
+    padding-left: 19rem;
+    padding-bottom: 2rem;
+}
+
+.tips--text {
+    width: 43.4375rem;
+    color: #FFFCE7;
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 134%;
+    letter-spacing: -0.0275rem;
+}
+
+.highlighted--underlined--text {
+    color: var(--Important-info, #FFE88C);
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 134%;
+    letter-spacing: -0.0275rem;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-skip-ink: auto;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: from-font;
+}
+
+.bolder--white--text {
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 134%;
+    letter-spacing: -0.0275rem;
+}
+
+.highlighted--yellow-text {
+    color: var(--Important-info, #FFE88C);
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 134%;
+    letter-spacing: -0.0275rem;
+}
+
+.learn--button {
+        display: flex;
+        margin: 0 auto;
+        justify-content: center;
+        align-items: center;
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+        text-decoration: none;
+        margin-top: 1.5rem;
+        margin-bottom: 2rem;
+        position: relative;
+        z-index: 5;
+        }
+
+button {
+    color: var(--text-color);
+    background-color: transparent;
+    border: 2px solid var(--text-color);
+    border-radius: 5px;
+    padding: 0.5rem 1rem;
+    font-family: "Gill Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--text-color);
+    color: var(--background-red);
+}
+
+.share--button {
+    font-size: larger;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+    margin-bottom: 5rem;
+}
+a {
+    text-decoration: none;
+}
+.ApprovedStamp,
+.Stamp {
+    position: absolute;
+    z-index: 2;
+}
+
+.ApprovedStamp {
+    top:195%;
+    left: 33%;
+    width: 32rem;
+    height: auto;
+    flex-shrink: 0
+}
+
+.Stamp {
+    width: 40rem;
+    height: 50rem;
+    flex-shrink: 0;
+    top: 90%;
+    left: 55%;
+}
+
+.timeline-row--top-row {
+    display: flex;
+    justify-content: center;
+    gap: 16rem;
+    position: relative;
+    z-index: 4;
+}
+
+.top--tips--preview{
+    width: 8.1875rem;
+    height: 11.625rem;
+    flex-shrink: 0;
+}
+
+.timeline--bar {
+    width: 68rem;
+    height: 2rem;
+    flex-shrink: 0;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+}
+
+.timeline-row--bottom-row {
+    display: flex;
+    justify-content: center;
+    gap: 17.5rem;
+    position: relative;
+    z-index: 4;
+}
+
+.bottom--tips--preview{
+width: 8.1875rem;
+height: 11.75rem;
+flex-shrink: 0;
+}
+
+.timeline-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+}
+
+.tips--preview-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+}
+
+.footer--home {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 0;
+    margin: 0;
+    padding: 0;
+}
+
+.footer--title {
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    text-align: center;
+    font-family: "Gill Sans";
+    font-size: 2.1875rem;
+    font-weight: 600;
+    line-height: normal;
+    padding-top: 7rem;
+}
+
+.footer--text {
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    text-align: center;
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: normal;
+    width: 32.3125rem;
+    max-width: 80%;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.footer--image {
+    width: 92.375rem;
+    height: 18.03125rem;
+    flex-shrink: 0;
+    width: 100vw;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    display: block;
+    object-fit: cover;
+}
+
+/* tips page */ 
+.title--background {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75.1875rem;
+    height: 18.03125rem;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.header--tips--title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 18.03125rem;
+    position: relative;
+    text-align: center;
+}
+
+.hero-title {
+    width: 54.1875rem;
+    height: 8.75rem;
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    font-family: "Playfair Display";
+    font-size: 7.8125rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-align: center;
+    margin-top: 7rem;
+}
+
+.hero-subtitle{
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    text-align: center;
+    font-family: "Playfair Display";
+    font-size: 2.5rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.hero-title,
+.hero-subtitle {
+    position: relative;
+    z-index: 2;
+    color: var(--text-color);
+}
+
+.tip1--tip2--container{
+     width: 100vw;
+    height: 90rem;
+    flex-shrink: 0;
+    background-color: var(--tips-background-red);
+    margin-top: 10rem;
+    margin-right: -100rem;
+}
+
+.tip1--section--text{
+    padding-left: 10rem;
+}
+
+.tip1--section{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem;
+}
+
+.tip1--title{
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    font-family: "Gill Sans";
+    font-size: 2.1875rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 150%;
+    letter-spacing: -0.04156rem;
+    padding-bottom: 1.5rem;
+    padding-top: 10rem;
+}
+
+.tip1--text{
+    width: 37.5rem;
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
+    letter-spacing: -0.02375rem;
+}
+
+.tip2--section{
+    display: flex;
+    flex-direction: row-reverse;
+    padding-top: 7rem; 
+}
+
+.tip2--title{
+    width: 24.375rem;
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    text-align: center;
+    font-family: "Gill Sans";
+    font-size: 1.875rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 150%;
+    letter-spacing: -0.03563rem;
+}
+
+.tip2--section--text{
+    display: flex;
+    width: 24.875rem;
+    height: 19.6875rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.9375rem;
+    flex-shrink: 0;
+    margin-right: 6rem;
+}
+
+.tip2--text{
+    width: 24.875rem;
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
+    letter-spacing: -0.02375rem;
+}
+
+.tip3--title{
+    width: 24.375rem;
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    text-align: center;
+    font-family: "Gill Sans";
+    font-size: 1.875rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 150%;
+    letter-spacing: -0.03563rem;
+}
+
+.tip1-image{
+    width: 25.37269rem;
+    height: 34.0895rem;
+    flex-shrink: 0;
+    margin-left: 10rem;
+}
+
+.tip2--image{
+    width: 21.17906rem;
+    height: 22.45994rem;
+    flex-shrink: 0;
+    margin-right: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.tip2--stapler--image{
+    position: relative;
+    margin-top: -15rem;
+    left: 8.5%;
+    width: 48.60831rem;
+    height: 33.10338rem;
+    flex-shrink: 0;
+    z-index: 3;
+}
+
+.tip3--section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    padding-top: 5rem;
+    padding-bottom: 35rem;
+}
+
+.tip3--title{
+    width: 18.75rem;
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    text-align: center;
+    font-family: "Gill Sans";
+    font-size: 1.875rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 150%;
+    letter-spacing: -0.03563rem;
+    z-index: 3;
+}
+
+.tip3--text--container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30rem; 
+    z-index: 2;
+}
+
+.tip3--text--left,
+.tip3--text--right {
+    width: 20rem;
+    color: var(--Black-text, #1C0303);
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 134%;
+    letter-spacing: -0.0275rem;
+    position: relative;
+    z-index: 2;
+}
+
+.highlighted--red-text{
+    color: var(--Background-text, #480000);
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 134%;
+    letter-spacing: -0.0275rem;
+}
+
+.tip3--image--sticky--notes{
+    width: 82.0625rem;
+    height: 29.75rem;
+    flex-shrink: 0;
+    position: absolute;
+    top: 1%;
+    left: 51%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.tip3--image--illustration{
+    width: 30.25rem;
+    height: 29.625rem;
+    flex-shrink: 0;
+    z-index: 0;
+    position: absolute;
+    top:35%; 
+    left: 35%;
+}
+
+.tip4--tip5--container{
+    padding-left: 7rem;
+}
+
+.tip4---title{
+    width: 47.9375rem;
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    font-family: "Gill Sans";
+    font-size: 1.875rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 150%;
+    letter-spacing: -0.03563rem;
+    padding-bottom: 2rem;
+}
+
+.tip4--text{
+    width: 41rem;
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
+    letter-spacing: -0.02375rem;
+}
+
+.tip4--section{
+    padding-bottom: 5rem;
+}
+
+.tip5--section{
+    padding-bottom: 45rem;
+}
+
+.tip5--title{
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    font-family: "Gill Sans";
+    font-size: 1.875rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 150%;
+    letter-spacing: -0.03563rem;
+    padding-bottom: 2rem;
+}
+
+.tip5--text{
+    width: 35.875rem;
+    color: var(--Text, rgba(255, 252, 231, 0.95));
+    font-family: "Gill Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
+    letter-spacing: -0.02375rem;
+}
+
+.tip5--image {
+    position: absolute;
+    z-index: 1;
+    top: 330%;
+    left: 58%;
+    width: 40rem;
+    height: auto;
+}
+
+.footer--tips{
+    position: absolute;
+}
+
+.footer-signature {
+    position:absolute;
+    z-index: 1;
+    top: -150%;
+    left: 2%;
+    width: 30rem;
+    height: auto;
+}
+
+.footer-pen {
+    position: absolute;
+    z-index: 2;
+    top: -153%;
+    left: 30%;
+    width: 30rem;
+    height: auto;
+}
+
+.footer-stamp {
+    position: absolute;
+    z-index: 3;
+    top: -150%;
+    left: 60%;
+    width: 35rem;
+    height: auto;
+}

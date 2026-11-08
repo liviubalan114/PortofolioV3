@@ -437,40 +437,193 @@ time {
     color: #999;
 }
 
-/* Footer */
+/* Footer: the seabed, where the dive ends */
 .site-footer {
     --footer-accent: #ff4d8d;
     --footer-bg: #0a2f2c;
-    background: var(--footer-bg);
+    position: relative;
+    overflow: hidden;
+    /* Same colour as the water at the top (so it blends), with a soft teal
+       glow coming off the sand at the bottom. */
+    background:
+        radial-gradient(
+            ellipse 75% 55% at 50% 100%,
+            rgba(31, 174, 154, 0.2),
+            transparent 70%
+        ),
+        var(--footer-bg);
     color: #fff;
 }
 
 .footer-inner {
+    position: relative;
+    z-index: 2;
     max-width: 80rem;
     margin: 0 auto;
-    padding: 2rem 1.5rem 1.5rem;
+    padding: 5rem 1.5rem 2rem;
+}
+
+/* --- Life: rays, fish, bubbles ------------------------------------------- */
+.footer-life {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Wide, soft beams of light from the surface, like under the waterline at
+   the top of the project pages. */
+.footer-rays {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 45%, transparent 90%);
+    mask-image: linear-gradient(180deg, transparent, #000 20%, #000 45%, transparent 90%);
+}
+
+.footer-rays i {
+    position: absolute;
+    top: -6rem;
+    width: 30rem;
+    height: 170%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.13),
+        rgba(124, 245, 223, 0.05) 45%,
+        transparent 75%
+    );
+    clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+    filter: blur(1.5rem);
+    transform-origin: top center;
+    animation: footer-ray-sway 12s ease-in-out infinite alternate;
+}
+
+.footer-rays i:nth-child(1) { left: -4%; rotate: 14deg; }
+.footer-rays i:nth-child(2) { left: 32%; width: 22rem; rotate: 9deg; animation-delay: -4s; opacity: 0.8; }
+.footer-rays i:nth-child(3) { left: 62%; width: 36rem; rotate: 16deg; animation-delay: -8s; opacity: 0.9; }
+
+@keyframes footer-ray-sway {
+    to {
+        rotate: 5deg;
+        opacity: 0.55;
+    }
+}
+
+/* The shark swims across behind everything, turns, and swims back. */
+.footer-shark {
+    position: absolute;
+    top: 36%;
+    left: 0;
+    width: 11rem;
+    height: 5.4rem;
+    opacity: 0.45;
+    animation: footer-shark-swim 46s linear infinite;
+}
+
+.footer-shark-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.footer-shark-body,
+.footer-shark-tail {
+    fill: #ee2a7b;
+}
+
+.footer-shark-tail {
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
+    animation: footer-shark-tail 0.9s ease-in-out infinite alternate;
+}
+
+.footer-shark-face {
+    position: absolute;
+    top: 49%;
+    left: 11%;
+    width: 5.3rem;
+    height: 5.3rem;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.footer-shark-face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes footer-shark-tail {
+    from {
+        rotate: -9deg;
+    }
+    to {
+        rotate: 9deg;
+    }
+}
+
+@keyframes footer-shark-swim {
+    0% { transform: translate(calc(100vw + 2rem), 0); }
+    12% { transform: translate(80vw, -0.8rem); }
+    24% { transform: translate(52vw, 0.5rem); }
+    36% { transform: translate(24vw, -0.6rem); }
+    48% { transform: translate(-14rem, 0); }
+    50% { transform: translate(-14rem, 1.5rem) scaleX(-1); }
+    62% { transform: translate(18vw, 2.2rem) scaleX(-1); }
+    74% { transform: translate(46vw, 1.2rem) scaleX(-1); }
+    86% { transform: translate(74vw, 2rem) scaleX(-1); }
+    98% { transform: translate(calc(100vw + 2rem), 1.5rem) scaleX(-1); }
+    100% { transform: translate(calc(100vw + 2rem), 0); }
+}
+
+/* --- Content arriving ---------------------------------------------------- */
+.site-footer.will-arrive .footer-title,
+.site-footer.will-arrive .footer-text,
+.site-footer.will-arrive .footer-link {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+        opacity 0.7s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-footer.will-arrive .footer-text { transition-delay: 0.1s; }
+.site-footer.will-arrive .footer-link:nth-child(1) { transition-delay: 0.2s; }
+.site-footer.will-arrive .footer-link:nth-child(2) { transition-delay: 0.3s; }
+.site-footer.will-arrive .footer-link:nth-child(3) { transition-delay: 0.4s; }
+.site-footer.will-arrive .footer-link:nth-child(4) { transition-delay: 0.5s; }
+
+.site-footer.has-arrived .footer-title,
+.site-footer.has-arrived .footer-text,
+.site-footer.has-arrived .footer-link {
+    opacity: 1;
+    transform: none;
+}
+
+.footer-title {
+    margin: 0;
+    font-family: "DM Serif Text", serif;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: #fff;
+}
+
+.footer-text {
+    margin: 1rem 0 0;
+    max-width: 32rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .footer-columns {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-}
-
-.footer-title {
-    font-size: clamp(1.75rem, 4.5vw, 2.75rem);
-    line-height: 1.15;
-    margin: 0;
-    color: #fff;
-    font-weight: 600;
-}
-
-.footer-title-highlight {
-    display: block;
-    font-size: clamp(5rem, 13vw, 13rem);
-    line-height: 0.85;
-    font-weight: 700;
-    text-transform: uppercase;
+    gap: 2rem;
 }
 
 .footer-links {
@@ -483,7 +636,7 @@ time {
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding: 1.75rem 0;
+    padding: 1.5rem 0;
     color: #fff;
     text-decoration: none;
     border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.15);
@@ -495,11 +648,6 @@ time {
 
 .footer-link:hover {
     text-decoration: none;
-}
-
-.footer-link-index {
-    font-size: 1.1rem;
-    color: rgba(255, 255, 255, 0.6);
 }
 
 .footer-link-icon {
@@ -519,8 +667,16 @@ time {
     height: 1.6rem;
 }
 
+.footer-link-icon {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.footer-link:hover .footer-link-icon {
+    transform: rotate(-12deg) scale(1.1);
+}
+
 .footer-link-label {
-    font-size: 1.75rem;
+    font-size: 1.6rem;
     font-weight: 600;
 }
 
@@ -543,13 +699,7 @@ time {
 .footer-link:hover .footer-link-arrow {
     background: var(--footer-accent);
     border-color: var(--footer-accent);
-    color: #0a2f2c;
-}
-
-.footer-copyright {
-    margin: 1.5rem 0 0;
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--footer-bg);
 }
 
 @media (min-width: 48em) {
@@ -557,18 +707,177 @@ time {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        gap: 1.5rem;
+        gap: 3rem;
     }
 
-    .footer-title {
-        flex: 1 1 60%;
-        max-width: 50rem;
+    .footer-intro {
+        flex: 1 1 55%;
     }
 
     .footer-links {
         flex: 1 1 35%;
-        max-width: 32rem;
+        max-width: 30rem;
     }
+}
+
+/* Sand, seaweed and the anchor along the bottom. */
+.footer-seabed {
+    position: relative;
+    z-index: 1;
+    height: 10rem;
+    margin-top: 1rem;
+}
+
+.seabed-sand {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 6rem;
+}
+
+.seabed-sand-back {
+    fill: rgba(124, 245, 223, 0.09);
+}
+
+.seabed-sand-front {
+    fill: rgba(124, 245, 223, 0.16);
+}
+
+.seabed-weed {
+    position: absolute;
+    bottom: 2.6rem;
+    width: 2.5rem;
+    height: 7rem;
+    overflow: visible;
+    transform-origin: 50% 100%;
+    animation: seabed-sway 4.5s ease-in-out infinite alternate;
+}
+
+.seabed-weed path {
+    fill: none;
+    stroke: rgba(31, 174, 154, 0.6);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.seabed-weed--1 {
+    left: 6%;
+}
+
+.seabed-weed--2 {
+    left: 9%;
+    height: 5rem;
+    animation-duration: 3.6s;
+    animation-delay: -1.2s;
+}
+
+.seabed-weed--3 {
+    right: 12%;
+    height: 6rem;
+    animation-duration: 5.2s;
+    animation-delay: -2s;
+}
+
+.seabed-weed--4 {
+    left: 19%;
+    height: 4.5rem;
+    animation-duration: 4s;
+    animation-delay: -0.6s;
+}
+
+.seabed-weed--5 {
+    right: 5%;
+    height: 5.5rem;
+    animation-duration: 4.8s;
+    animation-delay: -3s;
+}
+
+/* A lighter strand or two, so the seaweed has some depth. */
+.seabed-weed--2 path,
+.seabed-weed--5 path {
+    stroke: rgba(124, 245, 223, 0.4);
+}
+
+.seabed-shell {
+    position: absolute;
+    right: 40%;
+    bottom: 2.3rem;
+    width: 1.7rem;
+    height: 1.3rem;
+}
+
+.seabed-shell path {
+    fill: rgba(255, 122, 168, 0.25);
+    stroke: rgba(255, 122, 168, 0.7);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.seabed-pebble {
+    position: absolute;
+    bottom: 2.2rem;
+    width: 0.9rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: rgba(124, 245, 223, 0.22);
+}
+
+.seabed-pebble--1 { left: 26%; }
+.seabed-pebble--2 { left: 27.4%; bottom: 2.1rem; width: 0.55rem; height: 0.35rem; }
+.seabed-pebble--3 { right: 30%; width: 1.2rem; height: 0.6rem; background: rgba(124, 245, 223, 0.15); }
+
+.seabed-anchor {
+    position: absolute;
+    right: 24%;
+    bottom: 2.5rem;
+    width: 2.6rem;
+    height: 3.5rem;
+    transform: rotate(68deg);
+    overflow: visible;
+}
+
+.seabed-anchor path,
+.seabed-anchor circle {
+    fill: none;
+    stroke: var(--footer-accent);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.75;
+}
+
+@keyframes seabed-sway {
+    from {
+        rotate: -5deg;
+    }
+    to {
+        rotate: 5deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seabed-weed,
+    .footer-rays i {
+        animation: none;
+    }
+
+    .footer-shark {
+        display: none;
+    }
+}
+
+.footer-copyright {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.9rem;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.6);
 }
 
 /* Tablet and up (min-width: 48em = 768px) */

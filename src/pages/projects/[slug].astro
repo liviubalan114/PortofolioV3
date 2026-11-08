@@ -1,71 +1,39 @@
-they---
-// Imports
+---
 import ProjectLayout from "../../layouts/ProjectLayout.astro";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
-import { render } from "astro:content";
+import { featuredSlugs } from "../../data/featured";
 
-// Get static paths for all projects
 export async function getStaticPaths() {
-    const projects: CollectionEntry<"projects">[] =
-        await getCollection("projects");
+    const projects = await getCollection("projects");
+    const featured = featuredSlugs
+        .map((slug) => projects.find((project) => project.id === slug))
+        .filter((project) => project !== undefined);
 
-    return projects.map((project, index) => ({
-        params: { slug: project.id },
-        props: {
-            project,
-            prevProject: index > 0 ? projects[index - 1] : null,
-            nextProject:
-                index < projects.length - 1 ? projects[index + 1] : null,
-        },
-    }));
+    return projects.map((project) => {
+        // "Next project" follows the homepage order and wraps around at the
+        // end; pages that aren't featured point to the first featured one.
+        const index = featured.findIndex((p) => p.id === project.id);
+        const nextProject =
+            index === -1
+                ? featured[0]
+                : featured[(index + 1) % featured.length];
+
+        return {
+            params: { slug: project.id },
+            props: { project, nextProject },
+        };
+    });
 }
 
-// Extract props
-const { project, prevProject, nextProject } = Astro.props as {
+const { project, nextProject } = Astro.props as {
     project: CollectionEntry<"projects">;
-    prevProject: CollectionEntry<"projects"> | null;
-    nextProject: CollectionEntry<"projects"> | null;
+    nextProject: CollectionEntry<"projects"> | undefined;
 };
 
-// Render markdown content
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
 ---
 
-<ProjectLayout
-    title={project.data.title}
-    description={project.data.description}
->
+<ProjectLayout project={project} headings={headings} nextProject={nextProject}>
     <Content />
-
-    <nav class="content-nav">
-        {
-            prevProject && (
-                <a
-                    href={`${import.meta.env.BASE_URL}/projects/${prevProject.id}`}
-                    class="nav-prev"
-                >
-                    <span class="arrow">←</span>
-                    <span class="nav-text">
-                        <span class="nav-label">Previous</span>
-                        <span class="nav-title">{prevProject.data.title}</span>
-                    </span>
-                </a>
-            )
-        }
-        {
-            nextProject && (
-                <a
-                    href={`${import.meta.env.BASE_URL}/projects/${nextProject.id}`}
-                    class="nav-next"
-                >
-                    <span class="nav-text">
-                        <span class="nav-label">Next</span>
-                        <span class="nav-title">{nextProject.data.title}</span>
-                    </span>
-                    <span class="arrow">→</span>
-                </a>
-            )
-        }
-    </nav>
 </ProjectLayout>

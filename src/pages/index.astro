@@ -6,6 +6,8 @@ import AboutPhoto from "../components/AboutPhoto.astro";
 import { getCollection } from "astro:content";
 import type { ImageMetadata } from "astro";
 import liviuFace from "../assets/Liviu.png";
+import { featuredSlugs } from "../data/featured";
+import { softwareRowA, softwareRowB, skills } from "../data/skills";
 
 // Photos for the three About story stops (art school, Howest, now). Put an
 // image in src/assets, import it, and fill a slot, e.g.
@@ -18,54 +20,20 @@ const storyPhotos: ({ src: ImageMetadata; alt: string } | undefined)[] = [
 	undefined,
 ];
 
-// Featured section on the homepage -- pinned to specific slugs (in this
-// exact order) rather than relying on collection read order, which isn't
-// guaranteed to be stable.
+// Featured section on the homepage -- pinned to specific slugs (in the
+// order set in src/data/featured.ts) rather than relying on collection read
+// order, which isn't guaranteed to be stable.
 const allProjects = await getCollection("projects");
-const featuredSlugs = [
-	"building-my-portfolio",
-	"data-to-archetype",
-	"echoes-of-marie",
-	"shards-of-misfortune",
-];
 const featuredProjects = featuredSlugs
 	.map((slug) => allProjects.find((project) => project.id === slug))
 	.filter((project) => project !== undefined);
 
 // "What I learned" skills reel -- three infinite marquee rows under the
 // About section. Software is split across two rows, skills get the third.
-const softwareRowA = [
-	"Figma",
-	"Miro",
-	"Excel",
-	"HTML/CSS",
-	"JavaScript",
-	"PHP",
-	"Astro",
-];
-const softwareRowB = [
-	"React",
-	"Vite",
-	"FigJam",
-	"After Effects",
-	"Illustrator",
-	"Photoshop",
-];
-const skillsRow = [
-	"UX/UI Design",
-	"Responsive Design",
-	"Motion Design",
-	"Typography",
-	"Front-end / Back-end Development",
-	"Prototyping",
-	"Ideation",
-	"User Research",
-	"Creative Brainstorming",
-];
 const skillReelRows = [
 	{ dir: "left", tag: "Software", items: softwareRowA },
 	{ dir: "right", tag: "Software", items: softwareRowB },
-	{ dir: "left", tag: "Skills", items: skillsRow },
+	{ dir: "left", tag: "Skills", items: skills },
 ];
 ---
 
@@ -147,7 +115,6 @@ const skillReelRows = [
 
 		<section id="about" class="dive-section dive-section--about">
 			<div class="about-layout">
-				<span class="about-bg-word" aria-hidden="true">Liviu</span>
 				<div class="about-intro">
 				<svg class="about-chain" aria-hidden="true">
 					<path class="about-chain-path"></path>
@@ -183,9 +150,9 @@ const skillReelRows = [
 					</span>
 					<span class="about-line about-line--sub">
 						<span class="about-line-inner">
-							A visual &amp; UX designer who likes to take ideas
+							A visual &amp; UX designer who usually goes
 							<span class="about-highlight"
-								>somewhere unexpected<svg
+								>the other way<svg
 									class="about-underline"
 									viewBox="0 0 300 24"
 									preserveAspectRatio="none"
@@ -222,28 +189,20 @@ const skillReelRows = [
 							</svg></span>
 							<div class="about-stop-text">
 								<p class="about-stop-meta">
-									<span class="about-stop-num">01</span> Romania
+									Romania
 								</p>
 								<h3 class="about-stop-title">
-									Eight years of art school
+									Eight years of still life
 								</h3>
 								<p class="about-stop-body">
-									I grew up in Romania and spent eight years in
-									art school. That gave me a strong visual
-									foundation, but by the end I was
-									<span class="about-mark"
-										>burned out<svg
-											class="about-mark-line"
-											viewBox="0 0 120 16"
-											preserveAspectRatio="none"
-											aria-hidden="true"
-											><path
-												d="M3,11 C25,4 45,15 66,9 S100,4 117,10"
-											></path></svg
-										></span
-									>
-									and knew I didn't want to make the same kind
-									of work forever.
+									I went to art school because I loved art.
+									After eight years of drawing the same still
+									life over and over again, I never wanted to
+									touch a pencil again. By 10th grade my grades
+									were still good,
+									but the passion was gone. I wanted work that
+									gives me options, not the same repetitive
+									thing forever.
 								</p>
 							</div>
 						</div>
@@ -268,16 +227,13 @@ const skillReelRows = [
 							</svg></span>
 							<div class="about-stop-text">
 								<p class="about-stop-meta">
-									<span class="about-stop-num">02</span> Howest
+									Belgium
 								</p>
-								<h3 class="about-stop-title">
-									Digital Arts &amp; Entertainment
-								</h3>
+								<h3 class="about-stop-title">Devine, Howest</h3>
 								<p class="about-stop-body">
-									Studying Digital Arts and Entertainment at
-									Howest gave me a new way to use what I'd
-									learned: designing things people can explore,
-									use and feel.
+									Devine threw everything at me: UX, code,
+									motion, 3D, branding. After eight years of one
+									thing, that was exactly what I needed.
 								</p>
 							</div>
 						</div>
@@ -295,24 +251,35 @@ const skillReelRows = [
 								viewBox="0 0 100 100"
 								aria-hidden="true"
 							>
-								<circle cx="36" cy="38" r="24"></circle>
-								<circle cx="64" cy="38" r="24"></circle>
-								<circle cx="50" cy="62" r="24"></circle>
+								<path
+									d="M46,14 C49,40 58,49 84,52 C58,55 49,64 46,90 C43,64 34,55 8,52 C34,49 43,40 46,14 Z"
+								></path>
+								<path
+									d="M80,8 C81,15 84,18 91,19 C84,20 81,23 80,30 C79,23 76,20 69,19 C76,18 79,15 80,8 Z"
+								></path>
 							</svg></span>
 							<div class="about-stop-text">
 								<p class="about-stop-meta">
-									<span class="about-stop-num">03</span> Now
+									Now
 								</p>
-								<h3 class="about-stop-title">Where it all meets</h3>
+								<h3 class="about-stop-title">
+									If it's creative, I'm in
+								</h3>
 								<p class="about-stop-body">
-									I'm drawn to projects where visual design,
-									interaction and motion meet.
+									The moment a brief lets me be creative, I go
+									all in, sometimes all the way into
+									perfectionism. When I love a project, I add
+									things nobody asked for, like a whole extra
+									horror cutscene, just because it makes it
+									better. Teachers usually notice: "you had a
+									lot of fun with this one."
 								</p>
-								<ul class="about-chips">
-									<li>Visual design</li>
-									<li>Interaction</li>
-									<li>Motion</li>
-								</ul>
+								<p class="about-stop-body">
+									Lately that's been UX, motion in After Effects
+									and 3D in Blender. Where I'm heading: UX
+									engineer, the person who designs it
+									<em>and</em> builds it.
+								</p>
 							</div>
 						</div>
 						<AboutPhoto
@@ -326,8 +293,8 @@ const skillReelRows = [
 				<blockquote class="about-quote">
 					<span class="about-quote-mark" aria-hidden="true">&ldquo;</span>
 					<p class="about-quote-text">
-						I love finding an unusual angle, then working through the
-						details until the idea makes sense.
+						I'm the one with the crazy ideas that might just work, and
+						also the one picking them apart until they do.
 					</p>
 				</blockquote>
 			</div>
@@ -370,18 +337,41 @@ const skillReelRows = [
 				<h3 class="skills-reel-title">What I learned</h3>
 
 				{
-					skillReelRows.map((row) => (
-						<div class="reel-row" data-dir={row.dir}>
+					skillReelRows.map((row, rowIndex) => (
+						<div
+							class={`reel-row reel-row--${rowIndex + 1}`}
+							data-dir={row.dir}
+						>
 							<div class="reel-track">
 								{[0, 1].map((copy) => (
 									<div
 										class="reel-group"
 										aria-hidden={copy === 1}
 									>
-										<span class="reel-tag">{row.tag}</span>
+										<span class="reel-fish reel-fish--lead">
+											<span class="reel-fish-body">
+												{row.tag}
+											</span>
+											<svg
+												class="reel-fish-tail"
+												viewBox="0 0 24 32"
+												aria-hidden="true"
+											>
+												<path d="M0,16 L24,2 Q17,16 24,30 Z"></path>
+											</svg>
+										</span>
 										{row.items.map((item) => (
-											<span class="reel-item">
-												{item}
+											<span class="reel-fish">
+												<span class="reel-fish-body">
+													{item}
+												</span>
+												<svg
+													class="reel-fish-tail"
+													viewBox="0 0 24 32"
+													aria-hidden="true"
+												>
+													<path d="M0,16 L24,2 Q17,16 24,30 Z"></path>
+												</svg>
 											</span>
 										))}
 									</div>
@@ -397,7 +387,7 @@ const skillReelRows = [
 			<div class="projects-head">
 				<p class="section-kicker projects-kicker">Selected work</p>
 				<h2 class="projects-title">
-					<span class="projects-title-line">Four projects</span>
+					<span class="projects-title-line">Projects</span>
 					<span class="projects-title-line">
 						<span class="projects-worth">worth</span>
 						<span class="projects-surfacing"
@@ -407,15 +397,7 @@ const skillReelRows = [
 									.map((letter) => (
 										<span class="surf-letter">{letter}</span>
 									))
-							}<svg
-								class="projects-wave"
-								viewBox="0 0 300 24"
-								preserveAspectRatio="none"
-								aria-hidden="true"
-								><path
-									d="M0,12 C25,2 50,22 75,12 S125,2 150,12 S200,22 225,12 S275,2 300,12 S350,22 375,12 S425,2 450,12"
-								></path></svg
-							><span class="projects-bubbles" aria-hidden="true"
+							}<span class="projects-bubbles" aria-hidden="true"
 								><i></i><i></i><i></i><i></i><i></i></span
 							></span
 						>
@@ -540,32 +522,6 @@ const skillReelRows = [
 		display: block;
 		opacity: 0.35;
 		pointer-events: none;
-	}
-
-	/* ------------------------------------------------------------------ */
-	/* Mouse-trail bubbles (only spawn while underwater, see the script)   */
-	/* ------------------------------------------------------------------ */
-	.bubble-layer {
-		position: fixed;
-		inset: 0;
-		z-index: 15;
-		overflow: hidden;
-		pointer-events: none;
-	}
-
-	:global(.mouse-bubble) {
-		position: fixed;
-		border-radius: 50%;
-		border: 0.0625rem solid rgba(255, 255, 255, 0.45);
-		background: radial-gradient(
-			circle at 30% 28%,
-			rgba(255, 255, 255, 0.65),
-			rgba(255, 255, 255, 0.08) 55%,
-			rgba(255, 255, 255, 0.02) 100%
-		);
-		box-shadow: 0 0 0.375rem rgba(255, 255, 255, 0.15);
-		pointer-events: none;
-		will-change: transform, opacity;
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -746,22 +702,6 @@ const skillReelRows = [
 		padding-top: 28rem;
 	}
 
-	/* A huge, faint name tucked behind everything. */
-	.about-bg-word {
-		position: absolute;
-		top: 38%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-		font-family: "DM Serif Text", serif;
-		font-size: clamp(5rem, 26vw, 16rem);
-		line-height: 1;
-		color: rgba(124, 245, 223, 0.06);
-		white-space: nowrap;
-		pointer-events: none;
-		user-select: none;
-		z-index: 0;
-	}
-
 	.dive-section--about .section-kicker.about-kicker {
 		position: relative;
 		z-index: 2;
@@ -908,32 +848,12 @@ const skillReelRows = [
 		overflow: visible;
 	}
 
-	.about-underline path,
-	.about-mark-line path {
+	.about-underline path {
 		fill: none;
 		stroke: #ff4d8d;
 		stroke-width: 4;
 		stroke-linecap: round;
 		vector-effect: non-scaling-stroke;
-	}
-
-	.about-mark {
-		position: relative;
-		white-space: nowrap;
-		color: #fff;
-	}
-
-	.about-mark-line {
-		position: absolute;
-		left: 0;
-		bottom: -0.3em;
-		width: 100%;
-		height: 0.5em;
-		overflow: visible;
-	}
-
-	.about-mark-line path {
-		stroke-width: 3;
 	}
 
 	/* --- Journey -------------------------------------------------------- */
@@ -1033,13 +953,6 @@ const skillReelRows = [
 		color: var(--dive-accent);
 	}
 
-	.about-stop-num {
-		font-family: "DM Serif Text", serif;
-		font-size: 1.5rem;
-		letter-spacing: 0;
-		color: #ff7aa8;
-	}
-
 	.about-stop-title {
 		margin: 0 0 0.75rem;
 		font-family: "DM Serif Text", serif;
@@ -1054,6 +967,10 @@ const skillReelRows = [
 		font-size: 1.05rem;
 		line-height: 1.65;
 		color: rgba(255, 255, 255, 0.78);
+	}
+
+	.about-stop-body + .about-stop-body {
+		margin-top: 0.75rem;
 	}
 
 	.about-chips {
@@ -1372,8 +1289,8 @@ const skillReelRows = [
 	}
 
 	/* ------------------------------------------------------------------ */
-	/* "What I learned" skills reel -- three infinite marquee rows of      */
-	/* software/skills tags, only start moving once scrolled into view.    */
+	/* "What I learned" skills reel -- three rows of fish, each carrying   */
+	/* a skill, that only start swimming once scrolled into view.         */
 	/* ------------------------------------------------------------------ */
 	.skills-reel {
 		position: relative;
@@ -1415,7 +1332,9 @@ const skillReelRows = [
 		margin-left: calc(50% - 50vw);
 		margin-right: calc(50% - 50vw);
 		overflow: hidden;
-		margin-bottom: 1.25rem;
+		/* Room above/below so the fins and the bob never get clipped. */
+		padding-block: 0.75rem;
+		margin-bottom: 0.5rem;
 		-webkit-mask-image: linear-gradient(
 			90deg,
 			transparent,
@@ -1445,36 +1364,164 @@ const skillReelRows = [
 	.reel-group {
 		display: flex;
 		align-items: center;
-		gap: 2.25rem;
-		padding-right: 2.25rem;
+		/* padding-right must match gap so the loop seam is invisible. */
+		gap: 1.75rem;
+		padding-right: 1.75rem;
 		flex-shrink: 0;
 	}
 
-	.reel-tag {
-		flex-shrink: 0;
-		font-size: 0.7rem;
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--dive-teal-4);
-		background: var(--dive-accent);
-		padding: 0.4em 0.9em;
-		border-radius: 999rem;
+	/* Each row is its own kind of fish: two shades of software fish, then
+	   pale skill fish deeper down. */
+	.reel-row--1 {
+		--fish-color: var(--dive-accent);
+		--fish-ink: var(--dive-teal-4);
 	}
 
-	.reel-item {
+	.reel-row--2 {
+		--fish-color: var(--dive-teal-1);
+		--fish-ink: #01231f;
+	}
+
+	.reel-row--3 {
+		--fish-color: #eafffb;
+		--fish-ink: var(--dive-ink);
+	}
+
+	/* A fish = a pill body carrying the word (it stretches to fit any
+	   length) + an SVG tail. Fish face the way their row drifts: "left"
+	   rows have the head on the left, "right" rows are mirrored. */
+	.reel-fish {
 		display: inline-flex;
-		white-space: nowrap;
-		font-size: clamp(1.1rem, 2.6vw, 1.6rem);
-		font-weight: 600;
-		color: rgba(255, 255, 255, 0.85);
+		align-items: center;
+		flex-shrink: 0;
+		font-size: clamp(0.95rem, 2vw, 1.2rem);
+		animation: reel-fish-bob 3.2s ease-in-out infinite;
 	}
 
-	.reel-item + .reel-item::before {
-		content: "•";
-		margin-right: 2.25rem;
-		color: var(--dive-accent);
-		opacity: 0.4;
+	/* Stagger the bob so a row never moves like a conveyor belt. */
+	.reel-fish:nth-child(3n + 1) {
+		animation-duration: 2.8s;
+		animation-delay: -0.9s;
+	}
+
+	.reel-fish:nth-child(3n + 2) {
+		animation-duration: 3.5s;
+		animation-delay: -2.1s;
+	}
+
+	.reel-fish-body {
+		position: relative;
+		white-space: nowrap;
+		font-weight: 700;
+		line-height: 1.2;
+		color: var(--fish-ink);
+		background: var(--fish-color);
+		padding: 0.5em 1.1em 0.5em 1.9em;
+		border-radius: 1.6em 0.7em 0.7em 1.6em / 50% 0.7em 0.7em 50%;
+	}
+
+	/* Eye */
+	.reel-fish-body::before {
+		content: "";
+		position: absolute;
+		top: 36%;
+		left: 0.75em;
+		width: 0.32em;
+		height: 0.32em;
+		border-radius: 50%;
+		background: var(--fish-ink);
+	}
+
+	/* Dorsal fin */
+	.reel-fish-body::after {
+		content: "";
+		position: absolute;
+		bottom: calc(100% - 1px);
+		left: 42%;
+		width: 0.9em;
+		height: 0.45em;
+		background: var(--fish-color);
+		clip-path: polygon(0 100%, 35% 0, 100% 100%);
+	}
+
+	.reel-fish-tail {
+		width: 1.1em;
+		height: 1.5em;
+		margin-left: -0.2em;
+		fill: var(--fish-color);
+	}
+
+	.reel-row[data-dir="right"] .reel-fish {
+		flex-direction: row-reverse;
+	}
+
+	.reel-row[data-dir="right"] .reel-fish-body {
+		padding: 0.5em 1.9em 0.5em 1.1em;
+		border-radius: 0.7em 1.6em 1.6em 0.7em / 0.7em 50% 50% 0.7em;
+	}
+
+	.reel-row[data-dir="right"] .reel-fish-body::before {
+		left: auto;
+		right: 0.75em;
+	}
+
+	.reel-row[data-dir="right"] .reel-fish-body::after {
+		left: auto;
+		right: 42%;
+		clip-path: polygon(0 100%, 65% 0, 100% 100%);
+	}
+
+	.reel-row[data-dir="right"] .reel-fish-tail {
+		margin-left: 0;
+		margin-right: -0.2em;
+		transform: scaleX(-1);
+	}
+
+	/* The row's leader: a hollow outline fish carrying the row label
+	   ("Software" / "Skills"), so it reads as a heading, not a skill. */
+	.reel-fish--lead .reel-fish-body {
+		font-size: 0.75em;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--fish-color);
+		background: transparent;
+		box-shadow: inset 0 0 0 2px var(--fish-color);
+	}
+
+	.reel-fish--lead .reel-fish-body::before {
+		background: var(--fish-color);
+	}
+
+	.reel-fish--lead .reel-fish-tail {
+		width: 0.9em;
+		height: 1.2em;
+		fill: none;
+		stroke: var(--fish-color);
+		stroke-width: 2;
+		stroke-linejoin: round;
+		overflow: visible;
+		margin-left: 0.1em;
+	}
+
+	.reel-row[data-dir="right"] .reel-fish--lead .reel-fish-tail {
+		margin-left: 0;
+		margin-right: 0.1em;
+	}
+
+	@keyframes reel-fish-bob {
+		0%,
+		100% {
+			transform: translateY(-3px) rotate(-1.5deg);
+		}
+		50% {
+			transform: translateY(3px) rotate(1.5deg);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.reel-fish {
+			animation: none;
+		}
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -1530,31 +1577,6 @@ const skillReelRows = [
 		display: inline-block;
 	}
 
-	.projects-wave {
-		position: absolute;
-		left: -0.05em;
-		right: -0.05em;
-		bottom: -0.12em;
-		width: calc(100% + 0.1em);
-		height: 0.22em;
-	}
-
-	.projects-wave path {
-		fill: none;
-		stroke: var(--dive-fun-pink);
-		stroke-width: 3;
-		stroke-linecap: round;
-		vector-effect: non-scaling-stroke;
-		animation: wave-drift 3s linear infinite;
-	}
-
-	/* The path repeats every 150 units, so sliding by exactly that loops. */
-	@keyframes wave-drift {
-		to {
-			transform: translateX(-150px);
-		}
-	}
-
 	.projects-bubbles {
 		position: absolute;
 		inset: auto 0 0;
@@ -1606,7 +1628,6 @@ const skillReelRows = [
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.projects-wave path,
 		.projects-head.is-surfaced .projects-bubbles i {
 			animation: none;
 		}

@@ -1,9 +1,9 @@
 ---
 // Featured project card: image in a fanned "stack", a string-art shape
-// peeking out behind it, tags hanging off the image on little strings, a
-// giant outlined number drifting behind the row, and fishing lines + a hook
-// that homepage-dive.ts uses to reel the card in when it scrolls into view.
+// peeking out behind it, tags hanging off the image on little strings, and
+// fishing lines + a hook that homepage-dive.ts uses to reel the card in when it scrolls into view.
 import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
 
 interface Props {
     project: CollectionEntry<"projects">;
@@ -34,13 +34,13 @@ const decorationKeys = Object.keys(decorations) as (keyof typeof decorations)[];
 const decoration = decorations[decorationKeys[index % decorationKeys.length]];
 
 const side = index % 2 === 0 ? "left" : "right";
-const number = String(index + 1).padStart(2, "0");
+const { cover, coverAlt, coverVideo, coverPoster } = project.data;
+const base = import.meta.env.BASE_URL;
 const titleWords = project.data.title.split(" ");
 const tags = project.data.tags ?? [];
 ---
 
 <article class="project-card-wrap" data-side={side}>
-    <span class="project-bignum" aria-hidden="true">{number}</span>
 
     <svg
         class="project-lines"
@@ -92,7 +92,30 @@ const tags = project.data.tags ?? [];
                     class="project-stack project-stack--outline"
                     aria-hidden="true"></span>
                 <div class="project-image">
-                    <div class="image-placeholder"></div>
+                    {
+                        coverVideo ? (
+                            <video
+                                class="project-cover project-cover-video"
+                                src={`${base}/${coverVideo}`}
+                                poster={coverPoster && `${base}/${coverPoster}`}
+                                muted
+                                loop
+                                playsinline
+                                preload="none"
+                                aria-label={coverAlt}
+                            />
+                        ) : cover ? (
+                            <Image
+                                src={cover}
+                                alt={coverAlt ?? ""}
+                                widths={[480, 800, 1200]}
+                                sizes="(min-width: 48em) 40vw, 90vw"
+                                class="project-cover"
+                            />
+                        ) : (
+                            <div class="image-placeholder" />
+                        )
+                    }
                 </div>
             </div>
 
@@ -113,7 +136,6 @@ const tags = project.data.tags ?? [];
         </div>
 
         <div class="project-content">
-            <span class="project-index" aria-hidden="true">{number}</span>
             <h3 class="project-title">
                 {
                     titleWords.map((word, i) => (
@@ -149,32 +171,39 @@ const tags = project.data.tags ?? [];
     </a>
 </article>
 
+<script>
+    // Cover preview loops: play only while the card is on screen (saves
+    // battery/CPU), and never autoplay for people who prefer reduced motion
+    // -- they just see the poster frame.
+    const videos = document.querySelectorAll<HTMLVideoElement>(
+        ".project-cover-video",
+    );
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (videos.length && !reduceMotion) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    const video = entry.target as HTMLVideoElement;
+                    if (entry.isIntersecting) {
+                        video.play().catch(() => {});
+                    } else {
+                        video.pause();
+                    }
+                });
+            },
+            { threshold: 0.25 },
+        );
+        videos.forEach((video) => observer.observe(video));
+    }
+</script>
+
 <style>
     .project-card-wrap {
         position: relative;
         z-index: 1;
-    }
-
-    /* Giant outlined number drifting behind the text side of the row. */
-    .project-bignum {
-        position: absolute;
-        top: -7rem;
-        z-index: 0;
-        font-family: "DM Serif Text", serif;
-        font-size: clamp(9rem, 22vw, 19rem);
-        line-height: 1;
-        color: transparent;
-        -webkit-text-stroke: 0.125rem rgba(124, 245, 223, 0.16);
-        pointer-events: none;
-        user-select: none;
-    }
-
-    .project-card-wrap[data-side="left"] .project-bignum {
-        right: 0;
-    }
-
-    .project-card-wrap[data-side="right"] .project-bignum {
-        left: 0;
     }
 
     /* Fishing lines cast across the card during its reveal. */
@@ -278,10 +307,18 @@ const tags = project.data.tags ?? [];
         position: relative;
         z-index: 2;
         width: 100%;
-        aspect-ratio: 4 / 3;
+        /* Widescreen, since most covers are desktop UI or video frames. */
+        aspect-ratio: 16 / 9;
         overflow: hidden;
         border-radius: 1.25rem;
         box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.45);
+    }
+
+    .project-cover {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
 
     .image-placeholder {
@@ -303,8 +340,12 @@ const tags = project.data.tags ?? [];
         border-radius: 1.25rem;
     }
 
+    /* Deep-water card in the same language as the About cards (dark teal,
+       thin mint edge), so the cover is always the brightest thing here. */
     .project-stack--back {
-        background: var(--dive-accent);
+        background: linear-gradient(160deg, #0d5552, #052625);
+        border: 0.0625rem solid rgba(124, 245, 223, 0.3);
+        box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
         transform: translate(-1.1rem, 1.1rem) rotate(-5deg);
     }
 
@@ -331,14 +372,15 @@ const tags = project.data.tags ?? [];
         pointer-events: none;
     }
 
-    /* Peeks out on the inner corner (toward the text), so nothing spills
-       past the page edge or under the depth meter. */
+    /* Peeks out on the outer corner (away from the text) so the gap
+       between image and text stays clear; the small spill fits inside the
+       section's side padding / depth-meter gutter. */
     .project-card-wrap[data-side="left"] .project-deco {
-        right: -14%;
+        left: -8%;
     }
 
     .project-card-wrap[data-side="right"] .project-deco {
-        left: -14%;
+        right: -8%;
     }
 
     .project-deco path {
@@ -423,22 +465,11 @@ const tags = project.data.tags ?? [];
         min-width: 0;
     }
 
-    .project-index {
-        display: inline-block;
-        font-family: "DM Serif Text", serif;
-        font-size: 1.6rem;
-        line-height: 1;
-        color: var(--dive-fun-pink);
-        padding-bottom: 0.55rem;
-        margin-bottom: 1.1rem;
-        border-bottom: 0.15rem solid var(--dive-fun-pink);
-    }
-
     .project-title {
         font-family: "DM Serif Text", serif;
         font-size: clamp(2rem, 3.4vw, 3.2rem);
         font-weight: 400;
-        margin: 0 0 1rem;
+        margin: 0 0 1.25rem;
         line-height: 1.1;
         color: #fff;
     }
@@ -459,7 +490,7 @@ const tags = project.data.tags ?? [];
         font-size: clamp(1.05rem, 1.15vw, 1.2rem);
         line-height: 1.6;
         color: rgba(255, 255, 255, 0.75);
-        margin: 0 0 1.5rem;
+        margin: 0 0 2rem;
         max-width: 30rem;
     }
 
@@ -500,15 +531,15 @@ const tags = project.data.tags ?? [];
         .project-card {
             flex-direction: row;
             align-items: center;
-            gap: 5rem;
+            gap: clamp(5rem, 8vw, 8rem);
         }
 
         .project-card-wrap[data-side="left"] {
-            padding-right: 8%;
+            padding-right: 6%;
         }
 
         .project-card-wrap[data-side="right"] {
-            padding-left: 8%;
+            padding-left: 6%;
         }
 
         .project-card-wrap[data-side="right"] .project-card {
@@ -521,14 +552,6 @@ const tags = project.data.tags ?? [];
 
         .project-content {
             flex: 1 1 auto;
-        }
-
-        .project-card-wrap[data-side="left"] .project-content {
-            padding-right: 2.5rem;
-        }
-
-        .project-card-wrap[data-side="right"] .project-content {
-            padding-left: 2.5rem;
         }
     }
 

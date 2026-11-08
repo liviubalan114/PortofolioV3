@@ -1,0 +1,1977 @@
+---
+// CV page: a short white surface with Back / Download, the wave, then the
+// CV as a sheet floating in the water. The sheet is its own little dive:
+// the giant name sits on a waterline (the bottom half of the letters is
+// underwater), the porthole photo floats half-submerged on it, stickers are
+// slapped on, the journey hangs on a pink fishing line and each language is
+// a water bar with a fishing float at its level. All the text lives in
+// src/data/cv.ts; `npm run cv:pdf` prints this page into the downloadable
+// PDF (using the print styles at the bottom).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { cv } from "../data/cv";
+import "../styles/project.css";
+
+const base = import.meta.env.BASE_URL;
+const siteUrl = new URL(base.endsWith("/") ? base : `${base}/`, Astro.site);
+const siteLabel = siteUrl.host + siteUrl.pathname.replace(/\/$/, "");
+
+// The porthole photo: any image dropped in src/assets/cv/.
+const photos = import.meta.glob<{ default: ImageMetadata }>(
+    "../assets/cv/*.{jpg,jpeg,png,webp,avif}",
+    { eager: true },
+);
+const photo = cv.photo
+    ? Object.entries(photos).find(([path]) => path.endsWith(`/${cv.photo}`))?.[1].default
+    : undefined;
+
+// Split text so anything in (brackets) -- a placeholder -- can be marked.
+const parts = (text: string) =>
+    text
+        .split(/(\([^)]*\))/)
+        .filter(Boolean)
+        .map((t) => ({ t, ph: t.startsWith("(") && t.endsWith(")") }));
+
+// The about text also supports **highlight** (mint marker stroke).
+const rich = (text: string) =>
+    text
+        .split(/(\*\*[^*]+\*\*|\([^)]*\))/)
+        .filter(Boolean)
+        .map((t) =>
+            t.startsWith("**") && t.endsWith("**")
+                ? { t: t.slice(2, -2), kind: "hl" }
+                : t.startsWith("(") && t.endsWith(")")
+                  ? { t, kind: "ph" }
+                  : { t, kind: "text" },
+        );
+
+// How full each language bar is.
+const levelFill = (level: string) => {
+    const l = level.toLowerCase();
+    if (l.startsWith("(")) return 0;
+    if (/native|mother/.test(l)) return 100;
+    if (/fluent/.test(l)) return 88;
+    if (/advanced/.test(l)) return 72;
+    if (/intermediate/.test(l)) return 45;
+    if (/basic|beginner|elementary/.test(l)) return 22;
+    const cefr = l.match(/\b([abc][12])\b/);
+    const map: Record<string, number> = { a1: 20, a2: 35, b1: 50, b2: 65, c1: 80, c2: 92 };
+    return cefr ? map[cefr[1]] : 50;
+};
+
+const footerLinks = [
+    { label: siteLabel, href: siteUrl.href },
+    ...cv.contact.map((c) => ({ label: c.value, href: c.href })),
+    ...(cv.showPrivate ? cv.privateDetails.map((d) => ({ label: d.value, href: "" })) : []),
+];
+
+const hookPath = "M20,2 L20,34 C20,48 36,48 36,34 L32,38";
+const pdfName = cv.pdf.split("/").pop();
+---
+
+<BaseLayout
+    title="CV — Balan Liviu"
+    description="CV of Balan Liviu, UX & visual designer studying Digital Design & Development at Howest."
+>
+    <div class="case-page cv-page">
+        <div class="bubble-layer" id="bubble-layer" aria-hidden="true"></div>
+
+        <!-- Surface -->
+        <section class="case-surface cv-surface">
+            <div class="case-shell cv-top">
+                <a class="cv-back" href={base}>
+                    <span aria-hidden="true">←</span> Back
+                </a>
+                <p class="cv-top-title">Curriculum vitae</p>
+                {
+                    cv.pdf ? (
+                        <a class="cv-btn" href={`${base}/${cv.pdf}`} download={pdfName}>
+                            Download CV (PDF) <span aria-hidden="true">↓</span>
+                        </a>
+                    ) : (
+                        <button type="button" class="cv-btn" data-print>
+                            Save as PDF <span aria-hidden="true">↓</span>
+                        </button>
+                    )
+                }
+            </div>
+
+            <div class="case-wave" aria-hidden="true">
+                <svg viewBox="0 0 2400 200" preserveAspectRatio="none">
+                    <path
+                        class="case-wave-back"
+                        d="M0,90 C200,150 400,30 600,90 C800,150 1000,30 1200,90 C1400,150 1600,30 1800,90 C2000,150 2200,30 2400,90 L2400,200 L0,200 Z"
+                    ></path>
+                    <path
+                        class="case-wave-front"
+                        d="M0,120 C200,60 400,170 600,120 C800,60 1000,170 1200,120 C1400,60 1600,170 1800,120 C2000,60 2200,170 2400,120 L2400,200 L0,200 Z"
+                    ></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Water with the sheet floating in it -->
+        <div class="case-water cv-water">
+            <canvas class="case-current" aria-hidden="true"></canvas>
+            <div class="case-rays" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+            </div>
+
+            <div class="case-shell">
+                <article class="cv-sheet">
+                    <!-- ===== Hero: the name on the waterline ===== -->
+                    <header class="cv-hero">
+                        <p class="cv-kicker">
+                            <span class="cv-kicker-dot" aria-hidden="true"></span>
+                            Curriculum vitae · {cv.name}
+                        </p>
+
+                        <div class="cv-nameplate">
+                            <h1 class="cv-bigname">
+                                <span class="cv-sr">{cv.name}</span>
+                                <span class="cv-dry" aria-hidden="true">
+                                    {cv.bigName.map((line) => <span class="cv-l">{line}</span>)}
+                                </span>
+                            </h1>
+                            <span class="cv-tide" aria-hidden="true"></span>
+                            <span class="cv-wet" aria-hidden="true">
+                                {cv.bigName.map((line) => <span class="cv-l">{line}</span>)}
+                            </span>
+                            <span class="cv-rise" aria-hidden="true">
+                                <i></i><i></i><i></i><i></i><i></i><i></i>
+                            </span>
+
+                            <!-- Porthole with the fun photo, half underwater -->
+                            <figure class="cv-porthole">
+                                <span class="cv-porthole-bob">
+                                <span class="cv-porthole-ring" aria-hidden="true">
+                                    {Array.from({ length: 8 }, (_, i) => (
+                                        <i style={`--a:${i * 45}deg`} />
+                                    ))}
+                                </span>
+                                <span class="cv-porthole-glass">
+                                    {
+                                        photo ? (
+                                            <Image
+                                                src={photo}
+                                                alt={cv.photoAlt}
+                                                widths={[320, 640]}
+                                                sizes="15rem"
+                                            />
+                                        ) : (
+                                            <span class="cv-porthole-empty">
+                                                Your fun
+                                                <br />
+                                                photo here
+                                            </span>
+                                        )
+                                    }
+                                </span>
+                                </span>
+                            </figure>
+                        </div>
+
+                        <div class="cv-band">
+                            <p class="cv-headline">{cv.headline}</p>
+                            <p class="cv-meta">{cv.location}</p>
+                            {cv.availability && (
+                                <p class="cv-availability">
+                                    <span class="cv-availability-dot" aria-hidden="true" />
+                                    {parts(cv.availability).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}
+                                </p>
+                            )}
+                            <ul class="cv-band-contact">
+                                {cv.contact.map((item) => (
+                                    <li>
+                                        <a
+                                            href={item.href}
+                                            target={item.href.startsWith("http") ? "_blank" : undefined}
+                                            rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                                        >
+                                            {item.value}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                            <section class="cv-about">
+                                <p class="cv-about-label">About me</p>
+                                <p class="cv-about-text">
+                                    {rich(cv.profile).map((p) =>
+                                        p.kind === "hl" ? (
+                                            <mark class="cv-hl">{p.t}</mark>
+                                        ) : p.kind === "ph" ? (
+                                            <span class="cv-ph">{p.t}</span>
+                                        ) : (
+                                            p.t
+                                        ),
+                                    )}
+                                </p>
+                            </section>
+                            {cv.stickers.length > 0 && (
+                                <ul class="cv-stickers">
+                                    {cv.stickers.map((sticker, i) => (
+                                        <li
+                                            class={`cv-sticker cv-sticker--${sticker.color}`}
+                                            style={`--r:${[-6, 4, -2, 7][i % 4]}deg`}
+                                        >
+                                            {parts(sticker.text).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    </header>
+
+                    <!-- ===== Body ===== -->
+                    <div class="cv-body">
+                        <div class="cv-cols">
+                            <div class="cv-col">
+                                <!-- Experience and education: a fishing line each -->
+                                <div class="cv-journey">
+                                    {
+                                        cv.experience.length > 0 && (
+                                            <section class="cv-section">
+                                                <h2 class="cv-h">
+                                                    Experience
+                                                </h2>
+                                                {cv.experience.map((item) => (
+                                                    <div class="cv-entry">
+                                                        <div class="cv-entry-head">
+                                                            <h3>{parts(item.title).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</h3>
+                                                            <span class="cv-period">{parts(item.period).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</span>
+                                                        </div>
+                                                        <p class="cv-place">{parts(item.place).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</p>
+                                                        {item.note && <p class="cv-note">{parts(item.note).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</p>}
+                                                        {item.points.length > 0 && (
+                                                            <ul class="cv-points">
+                                                                {item.points.map((point) => (
+                                                                    <li>{parts(point).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</li>
+                                                                ))}
+                                                            </ul>
+                                                        )}
+                                                    </div>
+                                                ))}
+                                            </section>
+                                        )
+                                    }
+
+                                    {
+                                        cv.education.length > 0 && (
+                                            <section class="cv-section">
+                                                <h2 class="cv-h">
+                                                    Education
+                                                </h2>
+                                                {cv.education.map((item) => (
+                                                    <div class="cv-entry">
+                                                        <div class="cv-entry-head">
+                                                            <h3>{parts(item.title).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</h3>
+                                                            <span class="cv-period">{parts(item.period).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</span>
+                                                        </div>
+                                                        <p class="cv-place">{parts(item.place).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</p>
+                                                        {item.note && <p class="cv-note">{parts(item.note).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</p>}
+                                                        {item.points.length > 0 && (
+                                                            <ul class="cv-points">
+                                                                {item.points.map((point) => (
+                                                                    <li>{parts(point).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</li>
+                                                                ))}
+                                                            </ul>
+                                                        )}
+                                                    </div>
+                                                ))}
+                                            </section>
+                                        )
+                                    }
+
+                                    <svg class="cv-journey-hook" viewBox="0 0 40 60" aria-hidden="true">
+                                        <path d={hookPath}></path>
+                                    </svg>
+                                </div>
+
+                                {
+                                    cv.highlights.length > 0 && (
+                                        <section class="cv-section cv-sec-highlights">
+                                            <h2 class="cv-h">
+                                                Highlights
+                                            </h2>
+                                            <ul class="cv-highlights">
+                                                {cv.highlights.map((item) => (
+                                                    <li>
+                                                        <span class="cv-medal" aria-hidden="true">
+                                                            <svg viewBox="0 0 24 24">
+                                                                <path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z" />
+                                                            </svg>
+                                                        </span>
+                                                        <span class="cv-highlight-tag">{parts(item.tag).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</span>
+                                                        <span class="cv-highlight-title">{parts(item.title).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</span>
+                                                        <span class="cv-highlight-meta">{parts(item.meta).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </section>
+                                    )
+                                }
+
+                                {
+                                    cv.personality && (
+                                        <section class="cv-section cv-sec-personality">
+                                            <h2 class="cv-h">
+                                                Personality
+                                            </h2>
+                                            <p class="cv-say">{parts(cv.personality).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</p>
+                                        </section>
+                                    )
+                                }
+                                {
+                                    cv.interests.length > 0 && (
+                                        <section class="cv-section cv-sec-interests">
+                                            <h2 class="cv-h">
+                                                Interests
+                                            </h2>
+                                            <ul class="cv-bubbles">
+                                                {cv.interests.map((interest) => (
+                                                    <li>{parts(interest).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}</li>
+                                                ))}
+                                            </ul>
+                                        </section>
+                                    )
+                                }
+                            </div>
+
+                            <div class="cv-col">
+                                <section class="cv-section cv-block cv-block--mint">
+                                    <h2 class="cv-h">
+                                        Skills
+                                    </h2>
+                                    {cv.skillGroups.map((group) => (
+                                        <div class="cv-group">
+                                            <span class="cv-group-label">{group.label}</span>
+                                            <ul class="cv-list">
+                                                {group.items.map((item) => <li>{item}</li>)}
+                                            </ul>
+                                        </div>
+                                    ))}
+                                </section>
+
+                                {
+                                    cv.languages.length > 0 && (
+                                        <section class="cv-section cv-block cv-block--pink">
+                                            <h2 class="cv-h">
+                                                Languages
+                                            </h2>
+                                            <ul class="cv-tubes">
+                                                {cv.languages.map((language) => {
+                                                    const fill = language.fill ?? levelFill(language.level);
+                                                    return (
+                                                        <li style={`--level:${fill}%`}>
+                                                            <span
+                                                                class:list={["cv-tube", { "cv-tube--empty": fill === 0 }]}
+                                                                aria-hidden="true"
+                                                            >
+                                                                <span class="cv-tube-water" />
+                                                            </span>
+                                                            <span class="cv-tube-name">{language.name}</span>
+                                                            <span class="cv-tube-level">
+                                                                {parts(language.level).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}
+                                                            </span>
+                                                        </li>
+                                                    );
+                                                })}
+                                            </ul>
+                                        </section>
+                                    )
+                                }
+
+                            </div>
+                        </div>
+
+                        <section class="cv-section cv-block cv-block--deep">
+                            <h2 class="cv-h">
+                                Tools
+                            </h2>
+                            {cv.toolGroups.map((group) => (
+                                <div class="cv-group">
+                                    <span class="cv-group-label">{group.label}</span>
+                                    <ul class="cv-list">
+                                        {group.items.map((item) => <li>{item}</li>)}
+                                    </ul>
+                                </div>
+                            ))}
+                        </section>
+                    </div>
+
+                    <!-- ===== The sea floor: contact ===== -->
+                    <footer class="cv-seafloor">
+                        <svg class="cv-seafloor-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M0,30 C150,0 300,60 450,30 C600,0 750,60 900,30 C1050,0 1150,40 1200,30 L1200,60 L0,60 Z"></path>
+                        </svg>
+                        <ul class="cv-seafloor-links">
+                            {
+                                footerLinks.map((link) => (
+                                    <li>
+                                        {link.href ? (
+                                            <a
+                                                href={link.href}
+                                                target={link.href.startsWith("http") ? "_blank" : undefined}
+                                                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                                            >
+                                                {link.label}
+                                            </a>
+                                        ) : (
+                                            link.label
+                                        )}
+                                    </li>
+                                ))
+                            }
+                        </ul>
+                    </footer>
+                </article>
+            </div>
+        </div>
+    </div>
+</BaseLayout>
+
+<script>
+    import { gsap } from "gsap";
+    import { createBubbles, createCurrentCanvas } from "../scripts/underwater";
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    document
+        .querySelector("[data-print]")
+        ?.addEventListener("click", () => window.print());
+
+    // Same water as the other pages.
+    const water = document.querySelector<HTMLElement>(".case-water");
+    const wave = document.querySelector<HTMLElement>(".case-wave");
+    const canvas = document.querySelector<HTMLCanvasElement>(".case-current");
+    if (canvas) createCurrentCanvas(canvas, water, reduceMotion);
+
+    const layer = document.getElementById("bubble-layer");
+    if (layer && !reduceMotion) {
+        const waterline = () => {
+            const rect = wave?.getBoundingClientRect();
+            return rect ? rect.top + rect.height * 0.4 : 0;
+        };
+        createBubbles(layer, (_x, y) => y > waterline());
+    }
+
+    // Language tubes fill up when they come into view.
+    const langs = document.querySelector<HTMLElement>(".cv-tubes");
+    if (langs) {
+        if (reduceMotion || !("IntersectionObserver" in window)) {
+            langs.classList.add("is-filled");
+        } else {
+            new IntersectionObserver(
+                (entries, observer) => {
+                    if (entries.some((e) => e.isIntersecting)) {
+                        langs.classList.add("is-filled");
+                        observer.disconnect();
+                    }
+                },
+                { threshold: 0.5 },
+            ).observe(langs);
+        }
+    }
+    window.addEventListener("beforeprint", () => langs?.classList.add("is-filled"));
+
+    // The sheet floats up, the porthole pops in, the stickers get slapped on.
+    function enter() {
+        if (reduceMotion) return;
+        gsap.timeline({ defaults: { ease: "expo.out" } })
+            .from(".cv-sheet", {
+                y: 90,
+                opacity: 0,
+                rotation: -1.2,
+                duration: 1.4,
+                clearProps: "transform,opacity",
+            })
+            // Dry name, sea and wet name rise together so they stay aligned.
+            .from(
+                ".cv-dry, .cv-tide, .cv-wet",
+                { y: 40, opacity: 0, duration: 1.1, clearProps: "transform,opacity" },
+                0.25,
+            )
+            .from(
+                ".cv-porthole",
+                {
+                    scale: 0.5,
+                    opacity: 0,
+                    rotation: -30,
+                    duration: 1.2,
+                    ease: "back.out(1.8)",
+                    clearProps: "transform,opacity",
+                },
+                0.5,
+            )
+            .from(
+                ".cv-sticker",
+                {
+                    scale: 1.8,
+                    opacity: 0,
+                    rotation: "+=14",
+                    duration: 0.55,
+                    ease: "back.out(2.2)",
+                    stagger: 0.14,
+                    clearProps: "transform,opacity",
+                },
+                0.85,
+            );
+    }
+    if (document.documentElement.dataset.revealed) enter();
+    else window.addEventListener("site:revealed", enter, { once: true });
+</script>
+
+<style>
+    /* No side column on this page. */
+    .cv-page {
+        --case-nav-w: 0rem;
+        --cv-sea: #1fae9a;
+        --cv-sea-deep: #0c7d6e;
+    }
+
+    .cv-page :global(.case-shell) {
+        max-width: 64rem;
+        margin: 0 auto;
+    }
+
+    .cv-sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* Placeholders: anything in (brackets) -- easy to spot, easy to replace. */
+    .cv-ph {
+        color: var(--case-pink-strong);
+        background: rgba(255, 77, 141, 0.08);
+        border-bottom: 0.0625rem dashed rgba(255, 77, 141, 0.6);
+        font-style: italic;
+    }
+
+    /* --- Surface: back, title, save ------------------------------- */
+    .cv-surface {
+        padding-bottom: clamp(6rem, 11vw, 9rem);
+    }
+
+    .cv-page .cv-surface .cv-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .cv-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--case-teal-ink);
+        text-decoration: none;
+        transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .cv-back:hover {
+        color: var(--case-pink-strong);
+        text-decoration: none;
+        transform: translateX(-0.25rem);
+    }
+
+    .cv-top-title {
+        margin: 0;
+        font-family: var(--case-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(7, 59, 56, 0.55);
+    }
+
+    .cv-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #fff;
+        background: var(--case-pink-strong);
+        padding: 0.95em 1.45em;
+        border: none;
+        border-radius: 999rem;
+        cursor: pointer;
+        text-decoration: none;
+        box-shadow: 0 0.6rem 1.5rem rgba(255, 77, 141, 0.3);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cv-btn:hover {
+        color: #fff;
+        text-decoration: none;
+        transform: translateY(-0.15rem);
+        box-shadow: 0 0.8rem 1.75rem rgba(255, 77, 141, 0.45);
+    }
+
+    .cv-water {
+        padding-top: clamp(4rem, 8vw, 6rem);
+        padding-bottom: clamp(5rem, 9vw, 8rem);
+    }
+
+    /* ================================================================
+       The sheet
+       ================================================================ */
+    .cv-sheet {
+        --cv-pad: clamp(1.25rem, 4vw, 3.25rem);
+        position: relative;
+        z-index: 1;
+        color: var(--case-ink);
+        background: #fff;
+        border-radius: 1.75rem;
+        box-shadow:
+            0 2.5rem 5rem rgba(0, 0, 0, 0.45),
+            0 0 0 0.0625rem rgba(124, 245, 223, 0.25);
+    }
+
+    /* --- Hero ------------------------------------------------------- */
+    .cv-hero {
+        position: relative;
+        padding: var(--cv-pad) var(--cv-pad) 0;
+    }
+
+    .cv-kicker {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin: 0 0 clamp(1rem, 2.5vw, 1.75rem);
+        font-family: var(--case-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(7, 59, 56, 0.6);
+    }
+
+    .cv-kicker-dot {
+        flex-shrink: 0;
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 50%;
+        background: var(--case-pink-strong);
+    }
+
+    /* The name plate bleeds to the sheet edges so the sea can too. The
+       dry name sits underneath, the sea (tide) covers its lower half, and
+       a white copy of the name is masked to show only below the same
+       waterline -- so the letters look half underwater. Tide and mask use
+       the same tile and the same animation, so they roll together. */
+    .cv-nameplate {
+        position: relative;
+        margin: 0 calc(-1 * var(--cv-pad));
+        font-family: "DM Serif Text", serif;
+        font-size: clamp(3.6rem, 18vw, 9.75rem);
+        font-weight: 400;
+        line-height: 0.86;
+        letter-spacing: -0.01em;
+    }
+
+    .cv-bigname {
+        margin: 0;
+        font: inherit;
+        line-height: inherit;
+        color: var(--case-ink);
+    }
+
+    .cv-dry,
+    .cv-wet {
+        display: block;
+        padding: 0 var(--cv-pad);
+    }
+
+    .cv-l {
+        display: block;
+        white-space: nowrap;
+    }
+
+    .cv-tide,
+    .cv-wet {
+        position: absolute;
+        inset: 0;
+    }
+
+    .cv-tide {
+        z-index: 1;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 75Q50 65 100 75T200 75V100H0Z' fill='%231fae9a'/%3E%3C/svg%3E");
+        background-size: 18rem 100%;
+        background-repeat: repeat-x;
+        animation: cv-tide-bg 7s linear infinite;
+    }
+
+    .cv-wet {
+        z-index: 2;
+        color: #fff;
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 75Q50 65 100 75T200 75V100H0Z' fill='%23000'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 75Q50 65 100 75T200 75V100H0Z' fill='%23000'/%3E%3C/svg%3E");
+        -webkit-mask-size: 18rem 100%;
+        mask-size: 18rem 100%;
+        -webkit-mask-repeat: repeat-x;
+        mask-repeat: repeat-x;
+        animation: cv-tide-mask 7s linear infinite;
+    }
+
+    /* Underwater the letters refract a little and sway. */
+    .cv-wet .cv-l {
+        animation: cv-refract 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes cv-tide-bg {
+        to {
+            background-position: 18rem 0;
+        }
+    }
+
+    @keyframes cv-tide-mask {
+        to {
+            -webkit-mask-position: 18rem 0;
+            mask-position: 18rem 0;
+        }
+    }
+
+    @keyframes cv-refract {
+        from {
+            transform: translateX(0.008em) skewX(-1.5deg);
+        }
+        to {
+            transform: translateX(0.04em) skewX(1.5deg);
+        }
+    }
+
+    /* Bubbles rising out of the submerged letters. */
+    .cv-rise {
+        position: absolute;
+        z-index: 3;
+        inset: auto 0 -2.5rem;
+        height: 0;
+        pointer-events: none;
+    }
+
+    .cv-rise i {
+        position: absolute;
+        bottom: 0;
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        border: 0.0625rem solid rgba(255, 255, 255, 0.7);
+        background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.1) 60%);
+        opacity: 0;
+        animation: cv-rise 4.2s ease-in infinite;
+    }
+
+    .cv-rise i:nth-child(1) { left: 9%; animation-delay: 0s; }
+    .cv-rise i:nth-child(2) { left: 17%; width: 0.45rem; height: 0.45rem; animation-delay: 1.3s; }
+    .cv-rise i:nth-child(3) { left: 26%; animation-delay: 2.4s; }
+    .cv-rise i:nth-child(4) { left: 35%; width: 0.5rem; height: 0.5rem; animation-delay: 0.7s; }
+    .cv-rise i:nth-child(5) { left: 44%; width: 0.85rem; height: 0.85rem; animation-delay: 3.1s; }
+    .cv-rise i:nth-child(6) { left: 52%; width: 0.4rem; height: 0.4rem; animation-delay: 1.9s; }
+
+    @keyframes cv-rise {
+        0% {
+            opacity: 0;
+            transform: translate(0, 0) scale(0.6);
+        }
+        20% {
+            opacity: 0.9;
+        }
+        80% {
+            opacity: 0.6;
+        }
+        100% {
+            opacity: 0;
+            transform: translate(0.6rem, -6.5rem) scale(1);
+        }
+    }
+
+    /* Porthole: centred on the waterline, half underwater, bobbing. */
+    .cv-porthole {
+        position: absolute;
+        z-index: 4;
+        top: 75%;
+        right: var(--cv-pad);
+        width: clamp(6.25rem, 22vw, 14.5rem);
+        aspect-ratio: 1;
+        margin: 0;
+        translate: 0 -50%;
+    }
+
+    .cv-porthole-bob {
+        position: absolute;
+        inset: 0;
+        animation: cv-bob 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes cv-bob {
+        from {
+            transform: translateY(-0.3rem) rotate(-3deg);
+        }
+        to {
+            transform: translateY(0.35rem) rotate(3deg);
+        }
+    }
+
+    .cv-porthole-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #ff7aa8, #ff4d8d 55%, #d9306f);
+        box-shadow:
+            0 1.25rem 2.5rem rgba(0, 0, 0, 0.3),
+            inset 0 0.25rem 0.4rem rgba(255, 255, 255, 0.35);
+    }
+
+    .cv-porthole-ring i {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 7%;
+        height: 7%;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #fff, #ffd3e3 45%, #e04580);
+        transform: translate(-50%, -50%) rotate(var(--a)) translateY(-460%);
+    }
+
+    .cv-porthole-glass {
+        position: absolute;
+        inset: 13%;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #2fd0b6, #0a4a48 75%);
+        box-shadow: inset 0 0 0 0.3rem rgba(255, 255, 255, 0.85);
+    }
+
+    .cv-porthole-glass :global(img) {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .cv-porthole-glass::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), transparent 40%);
+        pointer-events: none;
+    }
+
+    .cv-porthole-empty {
+        font-family: var(--case-mono);
+        font-size: clamp(0.5rem, 1.1vw, 0.68rem);
+        letter-spacing: 0.1em;
+        line-height: 1.5;
+        text-align: center;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* The sea under the name continues as a band across the sheet. */
+    .cv-band {
+        position: relative;
+        margin: -1px calc(-1 * var(--cv-pad)) 0;
+        padding: clamp(1.25rem, 3vw, 2rem) var(--cv-pad) 0;
+        color: #fff;
+        background: linear-gradient(180deg, var(--cv-sea), var(--cv-sea-deep));
+    }
+
+    .cv-headline {
+        margin: 0 0 0.35rem;
+        font-family: var(--case-mono);
+        font-size: clamp(0.85rem, 1.6vw, 1rem);
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+    }
+
+    .cv-meta {
+        margin: 0 0 0.9rem;
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .cv-availability {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .cv-availability-dot {
+        flex-shrink: 0;
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+        background: #7cf5df;
+        box-shadow: 0 0 0 0.25rem rgba(124, 245, 223, 0.3);
+    }
+
+    /* Without stickers hanging off it, the band needs its own bottom. */
+    .cv-band:not(:has(.cv-stickers)) {
+        padding-bottom: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    .cv-band-contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.4rem;
+        list-style: none;
+        margin: 0.95rem 0 0;
+        padding: 0;
+        font-family: var(--case-mono);
+        font-size: 0.8rem;
+        letter-spacing: 0.02em;
+    }
+
+    .cv-band-contact a {
+        color: #fff;
+        text-decoration: none;
+        border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.55);
+    }
+
+    .cv-band-contact a:hover {
+        color: var(--case-accent);
+        border-bottom-color: var(--case-accent);
+    }
+
+    .cv-band .cv-ph {
+        padding: 0 0.3em;
+        color: #fff;
+        background: var(--case-pink-strong);
+        border-bottom-color: #fff;
+    }
+
+    /* Stickers hang over the band's bottom edge into the page. */
+    .cv-stickers {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+        list-style: none;
+        margin: clamp(1.5rem, 3vw, 2rem) 0 -1.6rem;
+        padding: 0;
+        max-width: calc(100% - clamp(7rem, 22vw, 14.5rem));
+    }
+
+    .cv-sticker {
+        display: inline-block;
+        padding: 0.6em 1.05em;
+        font-size: clamp(0.82rem, 1.4vw, 0.95rem);
+        font-weight: 800;
+        line-height: 1.1;
+        border-radius: 0.85rem;
+        border: 0.22rem solid #fff;
+        box-shadow: 0 0.6rem 1.2rem rgba(0, 0, 0, 0.22);
+        transform: rotate(var(--r, -4deg));
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cv-sticker:hover {
+        transform: rotate(0deg) scale(1.08);
+    }
+
+    .cv-sticker--pink {
+        color: #fff;
+        background: var(--case-pink-strong);
+    }
+
+    .cv-sticker--mint {
+        color: var(--case-ink);
+        background: var(--case-accent);
+    }
+
+    .cv-sticker--white {
+        color: var(--case-ink);
+        background: #fff;
+        border-color: var(--case-ink);
+    }
+
+    .cv-sticker--white .cv-ph {
+        color: var(--case-pink-strong);
+        background: transparent;
+        border-bottom-color: var(--case-pink-strong);
+    }
+
+    /* --- Body --------------------------------------------------------- */
+    .cv-body {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(2.5rem, 5vw, 3.5rem);
+        padding: clamp(3.5rem, 6vw, 4.5rem) var(--cv-pad) clamp(2.5rem, 4vw, 3.5rem);
+    }
+
+    .cv-hero:not(:has(.cv-stickers)) + .cv-body {
+        padding-top: clamp(2rem, 4vw, 3rem);
+    }
+
+    /* --- About me: the main text, right under the header --------------- */
+    .cv-about {
+        max-width: 50rem;
+    }
+
+    .cv-about-label {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin: 0 0 1rem;
+        font-family: var(--case-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--case-pink-strong);
+    }
+
+    .cv-about-label::before {
+        content: "";
+        width: 1.75rem;
+        height: 0.125rem;
+        border-radius: 999rem;
+        background: var(--case-pink-strong);
+    }
+
+    /* About sits in the water band: white text, mint marker. */
+    .cv-band .cv-about {
+        margin-top: 1.6rem;
+        padding-top: 1.4rem;
+        border-top: 0.0625rem solid rgba(255, 255, 255, 0.28);
+    }
+
+    .cv-band .cv-about-label {
+        color: var(--case-accent);
+    }
+
+    .cv-band .cv-about-label::before {
+        background: var(--case-accent);
+    }
+
+    .cv-band .cv-about-text {
+        color: #fff;
+    }
+
+    .cv-band .cv-hl {
+        color: var(--case-ink);
+        background: var(--case-accent);
+        border-radius: 0.15em;
+    }
+
+    .cv-about-text {
+        margin: 0;
+        font-family: "DM Serif Text", serif;
+        font-size: clamp(1.4rem, 2.6vw, 2rem);
+        line-height: 1.35;
+        color: var(--case-ink);
+    }
+
+    /* **highlight** in the about text: a soft mint marker stroke. */
+    .cv-hl {
+        color: inherit;
+        background: linear-gradient(
+            180deg,
+            transparent 58%,
+            rgba(124, 245, 223, 0.75) 58%,
+            rgba(124, 245, 223, 0.75) 92%,
+            transparent 92%
+        );
+        /* The marker sticks out a little without moving the words. */
+        padding: 0 0.1em;
+        margin: 0 -0.1em;
+    }
+
+    .cv-cols {
+        display: grid;
+        gap: 2.75rem;
+    }
+
+    .cv-col {
+        display: flex;
+        flex-direction: column;
+        gap: 2.25rem;
+        min-width: 0;
+    }
+
+    .cv-h {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        margin: 0 0 1.1rem;
+        font-family: "DM Serif Text", serif;
+        font-size: 1.6rem;
+        font-weight: 400;
+        line-height: 1.1;
+        color: var(--case-ink);
+    }
+
+    /* --- Fishing-line journey ----------------------------------------- */
+    .cv-journey {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+        padding: 0 0 3.25rem 2.25rem;
+    }
+
+    /* Each section has its own line, so they read as separate; only the
+       last one runs on down to the hook. */
+    .cv-journey .cv-section {
+        position: relative;
+    }
+
+    .cv-journey .cv-section::before {
+        content: "";
+        position: absolute;
+        left: -1.75rem;
+        top: 0.7rem;
+        bottom: 0;
+        border-left: 0.15rem dashed var(--case-pink);
+    }
+
+    .cv-journey .cv-section:last-of-type::before {
+        bottom: -0.55rem;
+    }
+
+    /* A ring where each section starts... */
+    .cv-journey .cv-h {
+        position: relative;
+    }
+
+    .cv-journey .cv-h::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: -2.25rem;
+        width: 1.15rem;
+        height: 1.15rem;
+        margin-top: -0.575rem;
+        border-radius: 50%;
+        background: #fff;
+        border: 0.22rem solid var(--case-pink-strong);
+        box-sizing: border-box;
+    }
+
+    /* ...and a bead for every entry. */
+    .cv-entry {
+        position: relative;
+    }
+
+    .cv-journey .cv-entry::before {
+        content: "";
+        position: absolute;
+        top: 0.4rem;
+        left: -2.025rem;
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        background: var(--case-pink-strong);
+        box-shadow: 0 0 0 0.2rem #fff;
+    }
+
+    .cv-journey-hook {
+        position: absolute;
+        left: -0.225rem;
+        bottom: 0.3rem;
+        width: 1.6rem;
+        height: 2.4rem;
+        overflow: visible;
+        transform-origin: 50% 0;
+        animation: cv-hook 2.4s ease-in-out infinite alternate;
+    }
+
+    .cv-journey-hook path {
+        fill: none;
+        stroke: var(--case-pink-strong);
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    @keyframes cv-hook {
+        from {
+            transform: rotate(-9deg);
+        }
+        to {
+            transform: rotate(9deg);
+        }
+    }
+
+    .cv-entry + .cv-entry {
+        margin-top: 1.5rem;
+    }
+
+    .cv-entry-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.35rem 1rem;
+    }
+
+    .cv-entry h3 {
+        margin: 0;
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--case-ink);
+    }
+
+    .cv-period {
+        font-family: var(--case-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        color: var(--case-ink);
+        background: rgba(124, 245, 223, 0.45);
+        padding: 0.25em 0.6em;
+        border-radius: 999rem;
+    }
+
+    .cv-place {
+        margin: 0.25rem 0 0;
+        font-size: 0.9rem;
+        color: rgba(7, 59, 56, 0.6);
+    }
+
+    .cv-note {
+        margin: 0.35rem 0 0;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--case-teal-ink);
+    }
+
+    .cv-points {
+        margin: 0.75rem 0 0;
+        padding-left: 1.1rem;
+    }
+
+    .cv-points li {
+        margin-bottom: 0.3rem;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: rgba(7, 59, 56, 0.85);
+    }
+
+    /* A single line reads as a summary: no bullet. */
+    .cv-points:has(> li:only-child) {
+        padding-left: 0;
+        list-style: none;
+    }
+
+    .cv-points li::marker {
+        color: var(--case-pink-strong);
+    }
+
+    /* --- Highlights --------------------------------------------------- */
+    .cv-highlights {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .cv-highlights li {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        column-gap: 0.9rem;
+    }
+
+    .cv-medal {
+        grid-row: 1 / span 3;
+        display: grid;
+        place-items: center;
+        width: 2.6rem;
+        height: 2.6rem;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #ffb3cf, #ff4d8d 60%, #d9306f);
+        box-shadow: 0 0.4rem 0.9rem rgba(255, 77, 141, 0.35);
+        transform: rotate(-8deg);
+    }
+
+    .cv-medal svg {
+        width: 1.2rem;
+        height: 1.2rem;
+        fill: #fff;
+    }
+
+    .cv-highlight-tag {
+        font-family: var(--case-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--case-teal-ink);
+    }
+
+    .cv-highlight-title {
+        font-weight: 700;
+        color: var(--case-ink);
+    }
+
+    .cv-highlight-meta {
+        font-size: 0.85rem;
+        color: rgba(7, 59, 56, 0.6);
+    }
+
+    /* --- Personality: a speech bubble ---------------------------------- */
+    .cv-say {
+        position: relative;
+        margin: 0;
+        padding: 1rem 1.2rem;
+        font-size: 0.98rem;
+        line-height: 1.6;
+        border: 0.15rem solid var(--case-ink);
+        border-radius: 1.2rem;
+    }
+
+    .cv-say::after {
+        content: "";
+        position: absolute;
+        left: 1.75rem;
+        bottom: -0.6rem;
+        width: 1rem;
+        height: 1rem;
+        background: #fff;
+        border-right: 0.15rem solid var(--case-ink);
+        border-bottom: 0.15rem solid var(--case-ink);
+        transform: rotate(45deg);
+    }
+
+    /* --- Coloured blocks ------------------------------------------------ */
+    .cv-block {
+        padding: 1.4rem 1.4rem 1.55rem;
+        border-radius: 1.4rem;
+    }
+
+    .cv-block--mint {
+        background: #e4faf4;
+    }
+
+    .cv-block--deep {
+        color: #fff;
+        background: var(--case-ink);
+    }
+
+    .cv-block--deep .cv-h {
+        color: #fff;
+    }
+
+    .cv-block--pink {
+        background: #fff0f5;
+    }
+
+    .cv-group + .cv-group {
+        margin-top: 1rem;
+    }
+
+    .cv-group-label {
+        display: inline-block;
+        margin-bottom: 0.45rem;
+        padding: 0.32em 0.75em;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        line-height: 1;
+        border-radius: 999rem;
+        color: #fff;
+        background: var(--case-teal-ink);
+    }
+
+    .cv-block--deep .cv-group-label {
+        color: var(--case-ink);
+        background: var(--case-accent);
+    }
+
+    .cv-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2rem 0;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        color: rgba(7, 59, 56, 0.88);
+    }
+
+    .cv-block--deep .cv-list {
+        color: rgba(255, 255, 255, 0.88);
+    }
+
+    .cv-list li:not(:last-child)::after {
+        content: "•";
+        margin: 0 0.45rem;
+        color: var(--case-pink-strong);
+    }
+
+    .cv-block--deep .cv-list li:not(:last-child)::after {
+        color: var(--case-pink);
+    }
+
+    /* --- Languages: a glass tube each, filled to the level -------------- */
+    .cv-tubes {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem 0.75rem;
+        list-style: none;
+        margin: 0;
+        padding: 0.25rem 0 0;
+    }
+
+    .cv-tubes li {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+        text-align: center;
+    }
+
+    .cv-tube {
+        position: relative;
+        width: 2.15rem;
+        height: 5.25rem;
+        margin-bottom: 0.2rem;
+        overflow: hidden;
+        background: #fff;
+        border: 0.16rem solid var(--case-ink);
+        border-radius: 0.3rem 0.3rem 1.1rem 1.1rem;
+    }
+
+    .cv-tube--empty {
+        border-style: dashed;
+        border-color: var(--case-pink-strong);
+    }
+
+    .cv-tube-water {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 0;
+        background: linear-gradient(180deg, #2fd0b6, var(--cv-sea-deep));
+        transition: height 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cv-tubes li:nth-child(2) .cv-tube-water { transition-delay: 0.15s; }
+    .cv-tubes li:nth-child(3) .cv-tube-water { transition-delay: 0.3s; }
+    .cv-tubes li:nth-child(4) .cv-tube-water { transition-delay: 0.45s; }
+
+    .cv-tubes.is-filled .cv-tube-water {
+        height: var(--level, 0%);
+    }
+
+    /* Little wave on the water surface. */
+    .cv-tube-water::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: -0.3rem;
+        width: 200%;
+        height: 0.4rem;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50Q25 0 50 50T100 50V100H0Z' fill='%232fd0b6'/%3E%3C/svg%3E") repeat-x 0 0 / 2.15rem 100%;
+        animation: cv-tube-wave 1.8s linear infinite;
+    }
+
+    @keyframes cv-tube-wave {
+        to {
+            transform: translateX(-2.15rem);
+        }
+    }
+
+    .cv-tube-name {
+        font-size: 0.88rem;
+        font-weight: 800;
+        color: var(--case-ink);
+    }
+
+    .cv-tube-level {
+        font-family: var(--case-mono);
+        font-size: 0.7rem;
+        color: var(--case-teal-ink);
+    }
+
+    /* --- Interests as bubbles -------------------------------------------- */
+    .cv-bubbles {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .cv-bubbles li {
+        padding: 0.6em 1.1em;
+        font-size: 0.88rem;
+        font-weight: 700;
+        border-radius: 999rem;
+        color: var(--case-ink);
+        background: radial-gradient(circle at 26% 24%, #fff 0 14%, #e4faf4 42%, #bdeee3 100%);
+        border: 0.0625rem solid rgba(12, 125, 110, 0.3);
+        box-shadow: inset -0.15rem -0.2rem 0.4rem rgba(12, 125, 110, 0.15);
+        animation: cv-float 3.2s ease-in-out infinite alternate;
+    }
+
+    .cv-bubbles li:nth-child(2) { animation-delay: -1.1s; animation-duration: 2.7s; }
+    .cv-bubbles li:nth-child(3) { animation-delay: -2.2s; animation-duration: 3.6s; }
+
+    @keyframes cv-float {
+        from {
+            transform: translateY(-0.15rem);
+        }
+        to {
+            transform: translateY(0.25rem);
+        }
+    }
+
+    /* --- The sea floor ---------------------------------------------------- */
+    .cv-seafloor {
+        position: relative;
+        margin-top: 1.5rem;
+        padding: 1.1rem var(--cv-pad) 1.6rem;
+        color: #fff;
+        background: var(--case-ink);
+        border-radius: 0 0 1.75rem 1.75rem;
+    }
+
+    .cv-seafloor-wave {
+        position: absolute;
+        bottom: calc(100% - 1px);
+        left: 0;
+        width: 100%;
+        height: 2rem;
+        fill: var(--case-ink);
+    }
+
+    .cv-seafloor-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.6rem 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-family: var(--case-mono);
+        font-size: 0.8rem;
+        letter-spacing: 0.03em;
+    }
+
+    .cv-seafloor-links a {
+        color: #fff;
+        text-decoration: none;
+        border-bottom: 0.0625rem solid rgba(124, 245, 223, 0.45);
+    }
+
+    .cv-seafloor-links a:hover {
+        color: var(--case-accent);
+        border-bottom-color: var(--case-accent);
+    }
+
+    /* ================================================================
+       Wider screens
+       ================================================================ */
+    @media (min-width: 48em) {
+        .cv-cols {
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: clamp(2rem, 4vw, 3.5rem);
+        }
+    }
+
+    @media (max-width: 47.99em) {
+        .cv-stickers {
+            max-width: none;
+        }
+    }
+
+    @media (max-width: 29.99em) {
+        .cv-tubes {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .cv-tide,
+        .cv-wet,
+        .cv-wet .cv-l,
+        .cv-rise i,
+        .cv-porthole-bob,
+        .cv-journey-hook,
+        .cv-tube-water::before,
+        .cv-bubbles li {
+            animation: none;
+        }
+
+        .cv-rise {
+            display: none;
+        }
+
+        .cv-tube-water {
+            transition: none;
+        }
+    }
+
+    /* ================================================================
+       The A4 sheet: on a desktop screen the CV is laid out exactly like
+       the downloaded PDF (just bigger), so both look the same.
+       ================================================================ */
+    @media print, (min-width: 64em) {
+        .cv-sheet {
+            --cv-pad: 1.8rem;
+        }
+
+        .cv-kicker {
+            display: none;
+        }
+
+        /* The name on one line, still half underwater. */
+        .cv-nameplate {
+            font-size: 5rem;
+        }
+
+        .cv-l {
+            display: inline-block;
+        }
+
+        .cv-l + .cv-l {
+            margin-left: 0.22em;
+        }
+
+        .cv-porthole {
+            top: 70%;
+            width: 7.6rem;
+        }
+
+        /* One line of name: the waterline sits a little higher on it. */
+        .cv-tide {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62Q50 52 100 62T200 62V100H0Z' fill='%231fae9a'/%3E%3C/svg%3E");
+        }
+
+        .cv-wet {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62Q50 52 100 62T200 62V100H0Z' fill='%23000'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62Q50 52 100 62T200 62V100H0Z' fill='%23000'/%3E%3C/svg%3E");
+        }
+
+        /* Band: the info on the left, stickers (if any) on the right. */
+        .cv-band {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            column-gap: 2rem;
+            padding-top: 0.9rem;
+            padding-bottom: 0.2rem;
+        }
+
+        .cv-band > :not(.cv-stickers) {
+            grid-column: 1;
+        }
+
+        .cv-band .cv-about {
+            grid-column: 1 / -1;
+        }
+
+        .cv-headline {
+            font-size: 0.95rem;
+        }
+
+        .cv-meta {
+            margin-bottom: 0.55rem;
+        }
+
+        .cv-band-contact {
+            margin-top: 0.6rem;
+        }
+
+        .cv-stickers {
+            grid-column: 2;
+            grid-row: 1 / span 4;
+            align-self: end;
+            justify-content: flex-end;
+            max-width: none;
+            margin: 0 0 -1.4rem;
+            padding-top: 4.5rem;
+        }
+
+        .cv-sticker {
+            font-size: 0.8rem;
+        }
+
+        .cv-body {
+            gap: 2rem;
+            padding: 2rem var(--cv-pad) 1.2rem;
+        }
+
+        .cv-band:not(:has(.cv-stickers)) {
+            padding-bottom: 1rem;
+        }
+
+        .cv-hero:not(:has(.cv-stickers)) + .cv-body {
+            padding-top: 2rem;
+        }
+
+        .cv-about {
+            max-width: none;
+        }
+
+        .cv-about-label {
+            margin-bottom: 0.5rem;
+        }
+
+        .cv-about-text {
+            font-size: 1.3rem;
+        }
+
+        /* Left: the fishing lines. Right: skills and languages. Tools run
+           full width underneath, the three groups side by side. */
+        .cv-cols {
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            gap: 2.4rem;
+        }
+
+        .cv-col {
+            gap: 1.8rem;
+        }
+
+        .cv-journey {
+            gap: 2.4rem;
+            padding-bottom: 3.25rem;
+        }
+
+        .cv-block--deep {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0 2rem;
+        }
+
+        .cv-block--deep .cv-h {
+            grid-column: 1 / -1;
+        }
+
+        .cv-block--deep .cv-group + .cv-group {
+            margin-top: 0;
+        }
+
+        .cv-block--deep .cv-group-label {
+            display: table;
+            margin: 0 0 0.45rem;
+        }
+
+        .cv-h {
+            margin-bottom: 0.9rem;
+            font-size: 1.4rem;
+        }
+
+        .cv-entry + .cv-entry {
+            margin-top: 1.25rem;
+        }
+
+        .cv-say {
+            padding: 0.7rem 0.9rem;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .cv-bubbles {
+            gap: 0.4rem;
+        }
+
+        /* Bullets run on as one paragraph per entry, split by pink dots. */
+        .cv-points {
+            margin-top: 0.3rem;
+            padding: 0;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: rgba(7, 59, 56, 0.85);
+        }
+
+        .cv-points li {
+            display: inline;
+            margin: 0;
+            font-size: inherit;
+            line-height: inherit;
+        }
+
+        .cv-points li:not(:last-child)::after {
+            content: "•";
+            margin: 0 0.4em;
+            color: var(--case-pink-strong);
+        }
+
+        .cv-block {
+            padding: 1.35rem 1.45rem 1.45rem;
+            border-radius: 1.1rem;
+        }
+
+        /* Group labels run in with their items. */
+        .cv-group + .cv-group {
+            margin-top: 0.8rem;
+        }
+
+        .cv-group-label {
+            margin: 0 0.45rem 0 0;
+            vertical-align: 0.08em;
+        }
+
+        .cv-list {
+            display: inline;
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        /* Items never break inside; lines break after the dots. */
+        .cv-list li {
+            display: inline;
+            white-space: nowrap;
+        }
+
+        .cv-list li:not(:last-child)::after {
+            content: "• ";
+            white-space: normal;
+            margin: 0 0 0 0.3rem;
+        }
+
+        .cv-seafloor {
+            margin-top: 1.8rem;
+            padding: 0.7rem var(--cv-pad);
+        }
+
+        .cv-seafloor-wave {
+            height: 0.8rem;
+        }
+    }
+
+    /* On screen the sheet keeps the A4 width (in rem), so the text wraps
+       the same way as in the PDF. */
+    @media screen and (min-width: 64em) {
+        .cv-page :global(.case-shell) {
+            max-width: 70rem;
+        }
+
+        .cv-sheet {
+            width: 66.6rem;
+            max-width: 100%;
+            margin-inline: auto;
+        }
+    }
+
+    /* ================================================================
+       Print / save as PDF: just the sheet on A4
+       ================================================================ */
+    @media print {
+        @page {
+            size: A4;
+            margin: 8mm;
+        }
+
+        :global(html) {
+            font-size: 11px;
+        }
+
+        :global(.sticky-header),
+        :global(#site-footer),
+        :global(.bubble-layer),
+        .cv-surface,
+        .case-rays,
+        .case-current,
+        .cv-rise {
+            display: none !important;
+        }
+
+        :global(body),
+        .cv-water {
+            background: #fff !important;
+            padding: 0 !important;
+        }
+
+        .cv-sheet {
+            border-radius: 0;
+            box-shadow: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+
+        .cv-sheet,
+        .cv-sheet * {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+            animation: none !important;
+            transition: none !important;
+        }
+
+        .cv-porthole,
+        .cv-sticker,
+        .cv-dry .cv-l,
+        .cv-wet .cv-l {
+            opacity: 1 !important;
+        }
+
+        /* Soft (blurred) shadows turn into grey boxes in some PDF viewers
+           (e.g. Preview on Mac): no shadows in the PDF. */
+        .cv-porthole-ring,
+        .cv-porthole-glass,
+        .cv-sticker,
+        .cv-medal,
+        .cv-bubbles li {
+            box-shadow: none !important;
+        }
+
+        .cv-porthole-glass::after,
+        .cv-tube-water::before {
+            display: none;
+        }
+
+        .cv-tube-water {
+            height: var(--level, 0%) !important;
+        }
+
+        /* PDF engines don't do the rolling wave mask: straight waterline. */
+        .cv-wet {
+            -webkit-mask-image: none;
+            mask-image: none;
+            clip-path: inset(62% 0 0 0);
+        }
+
+        /* Hard-edged gradients with transparency get a dark seam in some
+           PDF viewers -- solid shapes instead. */
+        .cv-tide {
+            inset: 62% 0 0 0;
+            background: var(--cv-sea);
+        }
+
+        .cv-hl {
+            background: #b8f6ea !important;
+        }
+
+        .cv-seafloor {
+            border-radius: 0;
+        }
+
+        .cv-entry,
+        .cv-group,
+        .cv-block,
+        .cv-highlights li,
+        .cv-tubes li {
+            break-inside: avoid;
+        }
+
+        .cv-h {
+            break-after: avoid;
+        }
+    }
+</style>

@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# private CV details (phone, location, date of birth)
+src/data/cv-private.ts

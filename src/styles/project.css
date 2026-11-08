@@ -1,52 +1,1596 @@
-/* Project Detail Page Styles */
-.project-detail {
-    max-width: 50rem;
+/* ==========================================================================
+   Project (case study) pages -- a dive, like the homepage:
+   bright surface with the title -> a wave -> deep water that keeps getting
+   darker, with light rays, rising bubbles, a pink fishing line + hook as
+   the depth meter, sonar depth readings on every section, and the cover /
+   next project hanging on hooks.
+   ========================================================================== */
+
+/* global.css caps <main> at 60rem for plain text pages; the water needs to
+   run edge to edge (the content keeps its own max-width below). */
+main:has(.case-page) {
+    max-width: 100%;
+    margin: 0;
+}
+
+html:has(.case-page) {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:has(.case-page) {
+        scroll-behavior: auto;
+    }
+}
+
+/* The white top bar scrolls away here instead of following you into the
+   water -- the fixed side column takes over navigation. */
+body:has(.case-page) .sticky-header {
+    position: relative;
+}
+
+/* Dark footer that continues the deep water with no seam. */
+body:has(.case-page) #site-footer {
+    margin-top: 0;
+    --footer-bg: #010708;
+    background: var(--footer-bg);
+    border-top: 0.0625rem solid rgba(255, 255, 255, 0.15);
+}
+
+body:has(.case-page) footer p {
+    margin-bottom: 0;
+}
+
+.case-page {
+    --case-teal-1: #1fae9a;
+    --case-teal-2: #12786d;
+    --case-teal-3: #0a4a48;
+    --case-teal-ink: #0c7d6e;
+    --case-ink: #073b38;
+    --case-deep: #010708;
+    --case-accent: #7cf5df;
+    --case-pink: #ff7aa8;
+    --case-pink-strong: #ff4d8d;
+    --case-text: rgba(255, 255, 255, 0.78);
+    --case-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+        monospace;
+    --case-gutter: clamp(1rem, 4vw, 2.5rem);
+    --case-surface-bottom: clamp(8rem, 15vw, 12rem);
+    --case-nav-w: clamp(17rem, 20vw, 21rem);
+}
+
+.case-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 82rem;
     margin: 0 auto;
 }
 
-.project-header h1 {
-    margin-bottom: 2rem;
-    text-align: center;
+/* ==========================================================================
+   Surface: title, tags, lede, dive log
+   ========================================================================== */
+.case-surface {
+    position: relative;
+    background: #fff;
+    color: var(--case-ink);
+    padding: clamp(2.5rem, 5vw, 4rem) var(--case-gutter)
+        var(--case-surface-bottom);
 }
 
-.project-content h2 {
-    margin-top: 3rem;
-    margin-bottom: 1.5rem;
-    font-size: 1.75rem;
-    color: #0066cc;
+/* Inline back link: only on small screens (the side column has its own). */
+.case-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--case-teal-ink);
+    text-decoration: none;
+    transition:
+        transform 0.25s ease,
+        color 0.25s ease;
 }
 
-.project-content h2:first-of-type {
-    margin-top: 0;
+.case-back:hover {
+    color: var(--case-pink-strong);
+    text-decoration: none;
+    transform: translateX(-0.25rem);
 }
 
-.project-content p {
-    margin-bottom: 2rem;
-    line-height: 1.8;
-    font-size: 1.125rem;
+.case-hero {
+    margin-top: 2.5rem;
 }
 
-.project-content img {
+.case-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+}
+
+.case-tags li {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.45em 0.95em;
+    border-radius: 999rem;
+    color: var(--case-ink);
+    background: var(--case-accent);
+}
+
+.case-tags li:nth-child(2n) {
+    color: #fff;
+    background: var(--case-ink);
+}
+
+.case-title {
+    font-family: "DM Serif Text", serif;
+    font-size: clamp(2.75rem, 7vw, 5.25rem);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--case-ink);
+    margin: 0 0 1.25rem;
+}
+
+.case-word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+}
+
+.case-word {
+    display: inline-block;
+}
+
+.case-lede {
+    max-width: 40rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    line-height: 1.6;
+    color: rgba(7, 59, 56, 0.75);
+    margin: 0;
+}
+
+/* Facts: columns sized to their content -- short facts stay compact, the
+   role and toolkit get the room -- separated by thin vertical rules. */
+.case-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem 0;
+    margin: 0;
+    padding: 1.75rem 0 0;
+    border-top: 0.0625rem solid rgba(7, 59, 56, 0.12);
+}
+
+.case-fact {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 0 clamp(1.25rem, 2.5vw, 2.25rem);
+    border-left: 0.0625rem solid rgba(7, 59, 56, 0.12);
+}
+
+.case-fact:first-child {
+    padding-left: 0;
+    border-left: none;
+}
+
+.case-fact--wide {
+    flex: 1 1 15rem;
+    max-width: 22rem;
+}
+
+.case-fact--tools {
+    flex: 1 1 16rem;
+}
+
+.case-fact dt {
+    font-family: var(--case-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--case-teal-ink);
+    margin-bottom: 0.55rem;
+}
+
+.case-fact dd {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--case-ink);
+}
+
+/* When the row wraps, the fact that starts a new line gets the full width
+   and no divider in front of it. */
+@media (max-width: 71.99em) {
+    .case-fact--tools {
+        flex-basis: 100%;
+        padding-left: 0;
+        border-left: none;
+    }
+}
+
+@media (max-width: 39.99em) {
+    .case-fact--wide {
+        flex-basis: 100%;
+        max-width: none;
+        padding-left: 0;
+        border-left: none;
+    }
+}
+
+/* Toolkit as small tags. */
+.case-tool-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.case-tool-tags li {
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.5em 0.85em;
+    border-radius: 999rem;
+    color: var(--case-ink);
+    background: rgba(31, 174, 154, 0.12);
+    border: 0.0625rem solid rgba(12, 125, 110, 0.22);
+}
+
+/* Waterline, same two-layer wave as the homepage, slowly rolling. */
+.case-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.0625rem;
+    height: clamp(5.5rem, 12vw, 9rem);
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.case-wave svg {
+    display: block;
+    width: 200%;
+    height: 100%;
+    animation: case-wave-roll 16s linear infinite;
+}
+
+.case-wave-back {
+    fill: var(--case-teal-1);
+    opacity: 0.45;
+}
+
+.case-wave-front {
+    fill: var(--case-teal-1);
+}
+
+/* Each path repeats every quarter of its width, so this loops seamlessly. */
+@keyframes case-wave-roll {
+    to {
+        transform: translateX(-25%);
+    }
+}
+
+/* ==========================================================================
+   Underwater
+   ========================================================================== */
+.case-water {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    color: var(--case-text);
+    padding: 3rem var(--case-gutter) 6rem;
+    background: linear-gradient(
+        180deg,
+        var(--case-teal-1) 0,
+        var(--case-teal-2) 10rem,
+        var(--case-teal-3) 28rem,
+        #073235 60rem,
+        #041a1c 110rem,
+        var(--case-deep) 190rem
+    );
+}
+
+/* Soft light rays coming down from the surface. */
+.case-rays {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 52rem;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    /* Fade in just under the waterline and out into the depths. */
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 45%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 12%, #000 45%, transparent);
+}
+
+/* Wedge-shaped beams: narrow where they enter, wide below. */
+.case-rays i {
+    position: absolute;
+    top: -2rem;
+    width: 14rem;
+    height: 56rem;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.3),
+        rgba(255, 255, 255, 0)
+    );
+    clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+    filter: blur(0.6rem);
+    transform-origin: top center;
+    animation: case-ray-sway 11s ease-in-out infinite alternate;
+}
+
+.case-rays i:nth-child(1) { left: 6%; transform: rotate(14deg); opacity: 0.55; }
+.case-rays i:nth-child(2) { left: 30%; width: 9rem; transform: rotate(10deg); opacity: 0.4; animation-delay: -3s; }
+.case-rays i:nth-child(3) { left: 55%; width: 18rem; transform: rotate(16deg); opacity: 0.45; animation-delay: -6s; }
+.case-rays i:nth-child(4) { left: 80%; width: 10rem; transform: rotate(12deg); opacity: 0.35; animation-delay: -1.5s; }
+
+@keyframes case-ray-sway {
+    to {
+        rotate: -7deg;
+        opacity: 0.2;
+    }
+}
+
+/* The same slow "current" as the homepage: a screen-sized canvas that
+   sticks to the viewport while you're in the water (negative margin so the
+   content flows over it). */
+.case-current {
+    position: sticky;
+    top: 0;
+    z-index: 0;
+    display: block;
     width: 100%;
-    height: auto;
-    border-radius: 0.5rem;
+    height: 100vh;
+    margin-bottom: -100vh;
+    margin-left: calc(-1 * var(--case-water-pad-left, var(--case-gutter)));
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Side column (desktop): always-visible "Back" button + the depth
+   meter -- a pink fishing line with the hook at the current section.
+   Light text over the water, dark ink while over the white surface.
+   -------------------------------------------------------------------------- */
+.case-aside {
+    display: none;
+    position: fixed;
+    z-index: 50;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--case-nav-w);
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem 1.75rem 2.5rem clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+.case-aside-back,
+.case-float-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--case-pink-strong);
+    padding: 1em 1.4em;
+    border-radius: 999rem;
+    text-decoration: none;
+    box-shadow: 0 0.6rem 1.5rem rgba(255, 77, 141, 0.35);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.case-aside-back:hover,
+.case-float-back:hover {
+    color: #fff;
+    text-decoration: none;
+    transform: translateX(-0.25rem);
+    box-shadow: 0 0.8rem 1.75rem rgba(255, 77, 141, 0.5);
+}
+
+.case-aside-back {
+    align-self: flex-start;
+}
+
+/* The line fills the rest of the column's height and the sections are
+   spread along it like marks on a depth gauge. */
+.case-depth {
+    position: relative;
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    padding-left: 3rem;
+}
+
+.case-depth-list {
+    flex: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    max-height: 44rem;
+}
+
+.case-depth-item {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.case-depth-item:hover {
+    text-decoration: none;
+}
+
+.case-depth-label {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s ease;
+}
+
+.case-depth-reading {
+    font-family: var(--case-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.45);
+    transition: color 0.3s ease;
+}
+
+.case-depth-item:hover .case-depth-label {
+    color: #fff;
+}
+
+/* Tick from the line to each label. */
+.case-depth-item::before {
+    content: "";
+    position: absolute;
+    top: 0.65rem;
+    left: -2.6rem;
+    width: 1.85rem;
+    height: 0.0625rem;
+    background: rgba(255, 255, 255, 0.35);
+    transition:
+        background 0.3s ease,
+        height 0.3s ease;
+}
+
+.case-depth-item.is-active {
+    transform: translateX(0.35rem);
+}
+
+.case-depth-item.is-active .case-depth-label {
+    color: var(--case-accent);
+}
+
+.case-depth-item.is-active .case-depth-reading {
+    color: var(--case-pink);
+}
+
+.case-depth-item.is-active::before {
+    background: var(--case-pink);
+    height: 0.1875rem;
+}
+
+/* Over the white surface: dark ink instead of light text. */
+.case-depth-item.on-surface .case-depth-label {
+    color: rgba(7, 59, 56, 0.6);
+}
+
+.case-depth-item.on-surface .case-depth-reading {
+    color: rgba(7, 59, 56, 0.45);
+}
+
+.case-depth-item.on-surface:hover .case-depth-label {
+    color: var(--case-ink);
+}
+
+.case-depth-item.on-surface::before {
+    background: rgba(7, 59, 56, 0.25);
+}
+
+.case-depth-item.on-surface.is-active .case-depth-label {
+    color: var(--case-teal-ink);
+}
+
+.case-depth-item.on-surface.is-active .case-depth-reading {
+    color: var(--case-pink-strong);
+}
+
+.case-depth-item.on-surface.is-active::before {
+    background: var(--case-pink-strong);
+}
+
+.case-depth-label,
+.case-depth-reading,
+.case-depth-item::before {
+    transition:
+        color 0.4s ease,
+        background 0.4s ease,
+        height 0.3s ease;
+}
+
+/* Unreeled line (dashed) ... */
+.case-depth-rail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0.1875rem;
+    background: repeating-linear-gradient(
+        180deg,
+        rgba(255, 122, 168, 0.5) 0 0.45rem,
+        transparent 0.45rem 0.9rem
+    );
+}
+
+/* ... and the taut line down to the hook, with a little bob on arrival. */
+.case-depth-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    border-radius: 999rem;
+    background: var(--case-pink);
+    box-shadow: 0 0 0.7rem rgba(255, 122, 168, 0.65);
+    transition: height 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.case-depth-hook {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1.6rem;
+    height: 2.4rem;
+    margin-top: -0.15rem;
+    transform: translateX(-50%);
+    transform-origin: top center;
+    overflow: visible;
+    animation: case-hook-swing 2.6s ease-in-out infinite alternate;
+}
+
+.case-depth-hook path {
+    fill: none;
+    stroke: var(--case-pink);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@keyframes case-hook-swing {
+    from {
+        rotate: -7deg;
+    }
+    to {
+        rotate: 7deg;
+    }
+}
+
+/* Small screens: no side column, so the way back floats bottom-left. */
+.case-float-back {
+    position: fixed;
+    z-index: 60;
+    left: 1rem;
+    bottom: 1rem;
+    font-size: 1.1rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    border-radius: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   Cover
+   -------------------------------------------------------------------------- */
+.case-main {
+    min-width: 0;
+}
+
+/* Hero preview: right under the title, on the surface. */
+.case-cover {
+    position: relative;
+    margin: clamp(3rem, 5vw, 4rem) 1rem clamp(3rem, 5vw, 4rem);
+}
+
+/* On the white surface the back card is a soft mint instead of deep teal. */
+.case-surface .case-cover-back {
+    background: linear-gradient(160deg, #bff3e8, #7fd9c7);
+    border-color: rgba(12, 125, 110, 0.25);
+    box-shadow: 0 1.5rem 3rem rgba(7, 59, 56, 0.18);
+}
+
+.case-surface .case-cover-media {
+    box-shadow: 0 1.75rem 3.5rem rgba(7, 59, 56, 0.3);
+}
+
+.case-cover-back,
+.case-cover-outline {
+    position: absolute;
+    inset: 0;
+    border-radius: 1.5rem;
+}
+
+.case-cover-back {
+    background: linear-gradient(160deg, #0d5552, #052625);
+    border: 0.0625rem solid rgba(124, 245, 223, 0.3);
+    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
+    transform: translate(-1rem, 1rem) rotate(-2deg);
+}
+
+.case-cover-outline {
+    border: 0.1875rem solid var(--case-pink);
+    transform: translate(0.9rem, -0.9rem) rotate(1.5deg);
+}
+
+.case-cover-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.45);
+}
+
+.case-cover-media > img,
+.case-cover-media > video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   Placeholders (use inside the markdown while real media is missing):
+     <div class="media-placeholder">Process sketches</div>
+     <div class="media-grid"> ...2 to 4 placeholders/images... </div>
+   -------------------------------------------------------------------------- */
+.media-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 1rem;
+    border-radius: 1.25rem;
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            rgba(124, 245, 223, 0.16),
+            transparent 55%
+        ),
+        linear-gradient(135deg, #1c3536, #0c1617);
+    font-family: var(--case-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    color: rgba(124, 245, 223, 0.75);
+}
+
+.case-cover-media > .media-placeholder {
+    height: 100%;
+    border-radius: 0;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.25rem;
     margin: 2rem 0;
-    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
 }
 
-/* First image (hero) - extra spacing */
-.project-content h2:first-of-type+p+img {
+.media-grid .media-placeholder,
+.media-grid img,
+.media-grid video,
+.media-grid > p {
+    margin: 0;
+}
+
+/* Markdown wraps each image in a <p>; let the image fill its grid cell. */
+.media-grid > p {
+    max-width: none;
+}
+
+.case-prose .media-grid img,
+.case-prose .media-grid video {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+}
+
+.media-grid > p {
+    line-height: 0;
+}
+
+/* Phone-shaped screens side by side, kept at a sensible size. */
+.media-grid--phones {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 16rem));
+    justify-content: center;
+    gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+.media-grid--phones video,
+.media-grid--phones img {
+    height: auto;
+    aspect-ratio: auto;
+    border-radius: 1.75rem;
+}
+
+/* A row of app screens (up to 5): one line on desktop, wrapping on
+   smaller screens. Click to enlarge. */
+.media-grid--screens {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(0.6rem, 1.6vw, 1.1rem);
+}
+
+.media-grid--screens img {
+    height: auto;
+    aspect-ratio: auto;
+    border-radius: 0.9rem;
+    box-shadow: 0 0.5rem 1.4rem rgba(7, 59, 56, 0.14);
+}
+
+@media (max-width: 47.99em) {
+    .media-grid--screens {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Small row (e.g. boards that only need a glance): click to enlarge. */
+.media-grid--small {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 20rem));
+}
+
+/* Images in the text open in the viewer. */
+.case-prose img.is-zoomable {
+    cursor: zoom-in;
+    transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.4s ease;
+}
+
+.case-prose img.is-zoomable:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 1.75rem 3rem rgba(0, 0, 0, 0.5);
+}
+
+.case-prose img.is-zoomable:focus-visible {
+    outline: 0.1875rem solid var(--case-pink);
+    outline-offset: 0.3rem;
+}
+
+.media-placeholder--tall {
+    aspect-ratio: 9 / 16;
+}
+
+.media-placeholder--square {
+    aspect-ratio: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Markdown content: Brief / Process / Result ...
+   -------------------------------------------------------------------------- */
+
+/* Text stays at a comfortable reading width; images, videos and
+   placeholders use the full column. */
+.case-prose > :where(p, h2, h3, h4, ul, ol, blockquote) {
+    max-width: 46rem;
+}
+
+/* Markdown wraps images/videos in a <p> -- those use the full column. */
+.case-prose > p:has(> img, > video) {
+    max-width: none;
+}
+
+.case-prose h2,
+.case-section h2 {
+    position: relative;
+    font-family: "DM Serif Text", serif;
+    font-size: clamp(2.1rem, 4.5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: #fff;
+    margin: clamp(4.5rem, 9vw, 7rem) 0 1.5rem;
+    padding-top: 2.1rem;
+}
+
+/* Sonar: a pulsing pink dot ... */
+.case-prose h2::before,
+.case-section h2::before {
+    content: "";
+    position: absolute;
+    top: 0.3rem;
+    left: 0.1rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--case-pink);
+    animation: case-sonar 2.4s ease-out infinite;
+}
+
+/* ... and the depth reading next to it (set from the depth meter). */
+.case-prose h2::after,
+.case-section h2::after {
+    content: attr(data-depth);
+    position: absolute;
+    top: 0.05rem;
+    left: 1.35rem;
+    font-family: var(--case-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: var(--case-pink);
+}
+
+@keyframes case-sonar {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 122, 168, 0.55);
+    }
+    100% {
+        box-shadow: 0 0 0 0.9rem rgba(255, 122, 168, 0);
+    }
+}
+
+.case-prose > h2:first-child {
     margin-top: 0;
-    margin-bottom: 3rem;
 }
 
-/* Desktop - larger max width */
-@media (min-width: 64em) {
-    .project-detail {
-        max-width: 60rem;
+/* Subheadings: mint, with a short pink line leading in. */
+.case-prose h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-family: "DM Serif Text", serif;
+    font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--case-accent);
+    margin: 3.5rem 0 1rem;
+}
+
+.case-prose h3::before {
+    content: "";
+    flex: 0 0 1.5rem;
+    height: 0.125rem;
+    border-radius: 999rem;
+    background: var(--case-pink);
+}
+
+.case-prose p,
+.case-prose li {
+    font-size: 1.08rem;
+    line-height: 1.8;
+    color: var(--case-text);
+}
+
+.case-prose p {
+    margin: 0 0 1.4rem;
+}
+
+/* The first paragraph of every section reads as a lead. */
+.case-prose h2 + p {
+    font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 1.75rem;
+}
+
+.case-prose ul,
+.case-prose ol {
+    margin: 0 0 1.5rem;
+    padding-left: 1.25rem;
+}
+
+.case-prose li::marker {
+    color: var(--case-pink);
+}
+
+/* Bold phrases get a soft mint highlighter stroke. */
+.case-prose strong {
+    color: #fff;
+    font-weight: 700;
+    background: linear-gradient(
+        180deg,
+        transparent 62%,
+        rgba(124, 245, 223, 0.35) 62%,
+        rgba(124, 245, 223, 0.35) 92%,
+        transparent 92%
+    );
+    padding: 0 0.1em;
+}
+
+.case-prose a {
+    color: var(--case-accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(124, 245, 223, 0.4);
+    text-underline-offset: 0.2em;
+}
+
+.case-prose a:hover {
+    text-decoration-color: var(--case-accent);
+}
+
+.case-prose img,
+.case-prose video,
+.case-prose > .media-placeholder,
+.case-prose > .media-grid {
+    width: 100%;
+}
+
+.case-prose img,
+.case-prose video {
+    display: block;
+    height: auto;
+    border-radius: 1.25rem;
+    margin: 2rem 0;
+    box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.35);
+}
+
+.case-prose > .media-placeholder {
+    margin: 2rem 0;
+}
+
+/* Small caption under an image: <p class="caption">…</p> */
+.case-prose .caption {
+    margin-top: -1rem;
+    font-family: var(--case-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.case-prose .caption::before {
+    content: "↳ ";
+    color: var(--case-pink);
+}
+
+/* Quote, e.g. teacher feedback: > "You had a lot of fun with this one."
+   Open text with a big pink quote mark, no box. */
+.case-prose blockquote {
+    position: relative;
+    margin: 3.5rem 0;
+    padding: 0 0 0 3.25rem;
+}
+
+.case-prose blockquote::before {
+    content: "\201C";
+    position: absolute;
+    top: -0.9rem;
+    left: 0;
+    font-family: "DM Serif Text", serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--case-pink);
+}
+
+.case-prose blockquote p {
+    margin: 0;
+    font-family: "DM Serif Text", serif;
+    font-style: italic;
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    line-height: 1.35;
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Gallery: full-quality stills; click one to open it big
+   -------------------------------------------------------------------------- */
+.case-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 1.75rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.case-gallery-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    border-radius: 1rem;
+    background: #0c1617;
+    cursor: zoom-in;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.35);
+    transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.4s ease;
+}
+
+.case-gallery-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-gallery-thumb:hover,
+.case-gallery-thumb:focus-visible {
+    transform: translateY(-0.3rem);
+    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.5);
+}
+
+.case-gallery-thumb:focus-visible {
+    outline: 0.1875rem solid var(--case-pink);
+    outline-offset: 0.3rem;
+}
+
+.case-gallery-thumb:hover img {
+    transform: scale(1.05);
+}
+
+/* Phone screens: show the whole screen instead of cropping it. */
+.case-gallery-thumb.is-portrait {
+    background:
+        radial-gradient(circle at 50% 30%, rgba(124, 245, 223, 0.14), transparent 60%),
+        #0c1617;
+}
+
+.case-gallery-thumb.is-portrait img {
+    object-fit: contain;
+    padding: 0.75rem 0;
+}
+
+/* Little expand badge in the corner. */
+.case-gallery-zoom {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--case-pink-strong);
+    box-shadow: 0 0.4rem 1rem rgba(255, 77, 141, 0.4);
+    opacity: 0;
+    transform: scale(0.7);
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+.case-gallery-thumb:hover .case-gallery-zoom,
+.case-gallery-thumb:focus-visible .case-gallery-zoom {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.case-gallery-caption {
+    margin: 0.75rem 0 0;
+    font-family: var(--case-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* Touch screens have no hover: always show the expand badge. */
+@media (hover: none) {
+    .case-gallery-zoom {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Viewer */
+html.case-lightbox-open {
+    overflow: hidden;
+}
+
+.case-lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #fff;
+}
+
+.case-lightbox::backdrop {
+    background: rgba(1, 10, 11, 0.9);
+    -webkit-backdrop-filter: blur(0.5rem);
+    backdrop-filter: blur(0.5rem);
+}
+
+.case-lightbox[open] {
+    animation: case-lightbox-in 0.35s ease;
+}
+
+@keyframes case-lightbox-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.case-lightbox-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 4.5rem clamp(1rem, 6vw, 6rem) 2rem;
+}
+
+.case-lightbox-img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 9rem);
+    width: auto;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.6);
+}
+
+.case-lightbox-caption {
+    display: flex;
+    gap: 1.25rem;
+    font-family: var(--case-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.case-lightbox-count {
+    color: var(--case-pink);
+}
+
+.case-lightbox-close,
+.case-lightbox-nav {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.case-lightbox-close {
+    top: 1.25rem;
+    right: 1.25rem;
+    background: var(--case-pink-strong);
+    box-shadow: 0 0.5rem 1.25rem rgba(255, 77, 141, 0.4);
+}
+
+.case-lightbox-close:hover {
+    transform: rotate(90deg);
+}
+
+.case-lightbox-nav {
+    top: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-50%);
+}
+
+.case-lightbox-nav:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.case-lightbox-prev {
+    left: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.case-lightbox-next {
+    right: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.case-lightbox-close:focus-visible,
+.case-lightbox-nav:focus-visible {
+    outline: 0.1875rem solid var(--case-accent);
+    outline-offset: 0.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Links
+   -------------------------------------------------------------------------- */
+.case-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.case-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--case-accent);
+    padding: 0.9em 1.4em;
+    border: 0.0625rem solid rgba(124, 245, 223, 0.45);
+    border-radius: 999rem;
+    text-decoration: none;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.case-link:hover {
+    background: var(--case-accent);
+    color: var(--case-deep);
+    text-decoration: none;
+    transform: translateY(-0.15rem);
+}
+
+/* --------------------------------------------------------------------------
+   End of page: the next project, styled like a homepage project card --
+   hanging on a hook, fanned frame, tags swinging on strings.
+   -------------------------------------------------------------------------- */
+.case-end {
+    margin-top: clamp(7rem, 12vw, 10rem);
+}
+
+.case-end-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 clamp(3rem, 5vw, 4rem);
+    font-family: var(--case-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--case-pink);
+}
+
+.case-end-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--case-pink);
+    animation: case-sonar 2.4s ease-out infinite;
+}
+
+.case-next {
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+    color: #fff;
+    text-decoration: none;
+}
+
+.case-next:hover {
+    text-decoration: none;
+}
+
+.case-next-visual {
+    position: relative;
+    display: block;
+    width: calc(100% - 2rem);
+    max-width: 36rem;
+    margin: 0 1rem;
+}
+
+.case-next-frame {
+    position: relative;
+    display: block;
+    transform-style: preserve-3d;
+}
+
+.case-next-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.45);
+}
+
+.case-next-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-next:hover .case-next-thumb img {
+    transform: scale(1.04);
+}
+
+.case-next-thumb .media-placeholder {
+    height: 100%;
+    border-radius: 0;
+}
+
+/* Tags hang off the frame's bottom edge on strings and sway. */
+.case-next-tags {
+    position: absolute;
+    z-index: 3;
+    top: 100%;
+    left: 1.5rem;
+    display: flex;
+    gap: 0.75rem;
+    padding-top: 1.1rem;
+}
+
+.case-next-tag {
+    position: relative;
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--case-deep);
+    background: var(--case-accent);
+    padding: 0.4em 0.9em;
+    border-radius: 999rem;
+    transform-origin: 50% -1.1rem;
+    animation: case-tag-swing var(--swing-dur, 3s) ease-in-out
+        var(--swing-delay, 0s) infinite alternate;
+}
+
+.case-next-tag:nth-child(even) {
+    background: #fff;
+}
+
+.case-next-tag::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 0.0625rem;
+    height: 1.1rem;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes case-tag-swing {
+    from {
+        transform: rotate(-5deg);
+    }
+    to {
+        transform: rotate(5deg);
+    }
+}
+
+.case-next-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    min-width: 0;
+}
+
+.case-next-label {
+    font-family: var(--case-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.case-next-title {
+    font-family: "DM Serif Text", serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    line-height: 1.05;
+    transition: color 0.3s ease;
+}
+
+.case-next:hover .case-next-title {
+    color: var(--case-accent);
+}
+
+.case-next-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--case-accent);
+    padding: 0.8em 1.3em;
+    border: 0.0625rem solid rgba(124, 245, 223, 0.45);
+    border-radius: 999rem;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.case-next-cta svg {
+    transition: transform 0.25s ease;
+}
+
+.case-next:hover .case-next-cta {
+    background: var(--case-accent);
+    color: var(--case-deep);
+}
+
+.case-next:hover .case-next-cta svg {
+    transform: translateX(0.3rem);
+}
+
+/* --------------------------------------------------------------------------
+   Anchors land below the sticky header
+   -------------------------------------------------------------------------- */
+.case-anchor,
+.case-prose h2 {
+    scroll-margin-top: 2.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Above the fold: title and work visible together without scrolling.
+   Phones: tighter stack. Desktop: title left, cover right, facts below.
+   -------------------------------------------------------------------------- */
+@media (max-width: 59.99em) {
+    .case-surface {
+        padding-top: 1.5rem;
     }
 
-    .project-content img {
-        margin: 3rem 0;
+    .case-hero {
+        margin-top: 1.25rem;
+    }
+
+    .case-tags {
+        margin-bottom: 1rem;
+    }
+
+    .case-title {
+        font-size: clamp(2.25rem, 9vw, 3.25rem);
+        margin-bottom: 0.85rem;
+    }
+
+    .case-lede {
+        font-size: 1.02rem;
+    }
+
+    .case-surface .case-cover {
+        margin-top: 2rem;
+    }
+}
+
+@media (min-width: 60em) {
+    .case-surface {
+        padding-top: clamp(1.5rem, 3vh, 2.5rem);
+    }
+
+    .case-surface .case-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+        align-items: center;
+        column-gap: clamp(2.5rem, 4vw, 4rem);
+        max-width: 78rem;
+    }
+
+    .case-surface .case-hero {
+        grid-column: 1;
+    }
+
+    .case-surface .case-cover {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 1rem 1rem 1rem 0;
+    }
+
+    .case-surface .case-hero-facts {
+        grid-column: 1 / -1;
+        margin-top: clamp(2rem, 4vh, 3rem);
+    }
+
+    .case-title {
+        font-size: clamp(2.4rem, 3.7vw, 4rem);
+        line-height: 1.02;
+    }
+
+    .case-lede {
+        font-size: clamp(1.02rem, 1.2vw, 1.15rem);
+    }
+}
+
+/* ==========================================================================
+   Wider screens
+   ========================================================================== */
+
+@media (min-width: 72em) {
+    .case-next {
+        flex-direction: row;
+        align-items: center;
+        gap: clamp(4rem, 6vw, 6rem);
+    }
+
+    .case-next-visual {
+        flex: 0 0 55%;
+        max-width: none;
+    }
+}
+
+@media (min-width: 60em) {
+    /* Make room for the fixed side column; backgrounds stay full width. */
+    .case-surface,
+    .case-water {
+        padding-left: calc(var(--case-nav-w) + clamp(2rem, 4vw, 4rem));
+        padding-right: clamp(2rem, 4vw, 4rem);
+    }
+
+    .case-water {
+        --case-water-pad-left: calc(var(--case-nav-w) + clamp(2rem, 4vw, 4rem));
+    }
+
+    .case-shell {
+        max-width: 64rem;
+        margin: 0 auto;
+    }
+
+    .case-aside {
+        display: flex;
+    }
+
+    .case-back,
+    .case-float-back {
+        display: none;
+    }
+
+    .case-hero {
+        margin-top: 0;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .case-wave svg,
+    .case-rays i,
+    .case-depth-hook,
+    .case-next-tag,
+    .case-end-dot,
+    .case-prose h2::before,
+    .case-section h2::before {
+        animation: none;
+    }
+
+    .case-depth-fill,
+    .case-next {
+        transition: none;
     }
 }

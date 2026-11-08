@@ -1,12 +1,19 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
+import { createBubbles, createCurrentCanvas } from "./underwater";
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 
 const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
 ).matches;
+
+// Entrance reveals use toggleActions "play none none none" (play once,
+// never reverse) instead of `once: true`. A `once` trigger kills itself the
+// moment it's created past its start -- e.g. after refreshing halfway down
+// the page -- and doing that while ScrollTrigger is still setting up the
+// others crashes it, which stopped the rest of this script from running.
 
 // Runs once the preloader has revealed the page (see preloader.ts).
 function onSiteRevealed(callback: () => void) {
@@ -295,7 +302,7 @@ if (aboutSection) {
         const underline = aboutSection.querySelector(".about-underline path");
 
         const helloTl = gsap.timeline({
-            scrollTrigger: { trigger: hello, start: "top 62%", once: true },
+            scrollTrigger: { trigger: hello, start: "top 62%", toggleActions: "play none none none" },
         });
         if (helloLine)
             helloTl.from(helloLine, { yPercent: 110, duration: 0.9, ease: "power4.out" }, 0);
@@ -330,7 +337,7 @@ if (aboutSection) {
             const tilt = stop.dataset.side === "right" ? 5 : -5;
 
             const tl = gsap.timeline({
-                scrollTrigger: { trigger: stop, start: "top 80%", once: true },
+                scrollTrigger: { trigger: stop, start: "top 80%", toggleActions: "play none none none" },
             });
             if (card)
                 tl.from(card, {
@@ -393,7 +400,7 @@ if (aboutSection) {
                 rotation: -20,
                 duration: 0.7,
                 ease: "back.out(2.4)",
-                scrollTrigger: { trigger: quoteMark, start: "top 85%", once: true },
+                scrollTrigger: { trigger: quoteMark, start: "top 85%", toggleActions: "play none none none" },
             });
         if (quoteText && quoteWords.length)
             gsap.fromTo(
@@ -414,221 +421,23 @@ if (aboutSection) {
     }
 }
 
-// --- Ambient wave canvas --------------------------------------------------
-// A few translucent sine layers drifting behind every section, giving the
-// whole page a constant, gentle "underwater current" feel.
+// --- Ambient current canvas + bubbles (shared with the project pages) -----
 const canvas = document.getElementById("dive-canvas") as HTMLCanvasElement | null;
-
 if (canvas) {
-    const ctx = canvas.getContext("2d");
-    let width = 0;
-    let height = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    function resizeCanvas() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas!.width = width * dpr;
-        canvas!.height = height * dpr;
-        canvas!.style.width = `${width}px`;
-        canvas!.style.height = `${height}px`;
-        ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function drawLayer(t: number, amplitude: number, wavelength: number, offsetY: number, speed: number, alpha: number) {
-        if (!ctx) return;
-        ctx.beginPath();
-        ctx.moveTo(0, height);
-        for (let x = 0; x <= width; x += 16) {
-            const y =
-                offsetY +
-                Math.sin(x / wavelength + t * speed) * amplitude +
-                Math.sin(x / (wavelength * 0.5) + t * speed * 1.7) * (amplitude * 0.3);
-            ctx.lineTo(x, y);
-        }
-        ctx.lineTo(width, height);
-        ctx.closePath();
-        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-        ctx.fill();
-    }
-
-    function draw(time: number) {
-        if (!ctx) return;
-        const t = time / 1000;
-        ctx.clearRect(0, 0, width, height);
-        drawLayer(t, 18, 260, height * 0.2, 0.35, 0.08);
-        drawLayer(t, 24, 220, height * 0.45, 0.28, 0.06);
-        drawLayer(t, 30, 300, height * 0.7, 0.22, 0.05);
-    }
-
-    resizeCanvas();
-
-    if (prefersReducedMotion) {
-        draw(0);
-        window.addEventListener("resize", () => {
-            resizeCanvas();
-            draw(0);
-        });
-    } else {
-        window.addEventListener("resize", resizeCanvas);
-
-        // The canvas only shows through the underwater gradient (the white
-        // hero covers it), so only animate while that area is on screen.
-        let frame = 0;
-        const loop = (time: number) => {
-            draw(time);
-            frame = requestAnimationFrame(loop);
-        };
-        const water = document.querySelector(".underwater-gradient");
-        if (water) {
-            new IntersectionObserver(([entry]) => {
-                if (entry.isIntersecting && !frame) {
-                    frame = requestAnimationFrame(loop);
-                } else if (!entry.isIntersecting && frame) {
-                    cancelAnimationFrame(frame);
-                    frame = 0;
-                }
-            }).observe(water);
-        } else {
-            frame = requestAnimationFrame(loop);
-        }
-    }
+    createCurrentCanvas(
+        canvas,
+        document.querySelector(".underwater-gradient"),
+        prefersReducedMotion,
+    );
 }
 
-// --- Bubbles: mouse trail + "diving in" splash burst -----------------------
-// Moving the mouse past the home section spawns little bubbles at the
-// cursor that drift up with a slight wobble and pop (fade) before they get
-// far, like real bubbles rising through water. The same spawner also fuels
-// a one-off burst around the screen edges the instant you cross the
-// waterline, like you just fell/dove into the water.
+// Bubbles only spawn past the home section; the splash fires each time you
+// cross the waterline (see setActiveSection).
 const bubbleLayer = document.getElementById("bubble-layer");
 let triggerDiveSplash: (() => void) | null = null;
 
 if (bubbleLayer && !prefersReducedMotion) {
-    const SPAWN_INTERVAL = 55; // ms between bubbles while the mouse is moving
-    const MAX_BUBBLES = 90; // safety cap; higher so a splash burst isn't starved
-    let lastSpawn = 0;
-    let liveBubbles = 0;
-
-    function spawnBubble(x: number, y: number) {
-        if (liveBubbles >= MAX_BUBBLES) return;
-        const size = gsap.utils.random(8, 20);
-        const bubble = document.createElement("span");
-        bubble.className = "mouse-bubble";
-        bubble.style.width = `${size}px`;
-        bubble.style.height = `${size}px`;
-        bubble.style.left = `${x - size / 2}px`;
-        bubble.style.top = `${y - size / 2}px`;
-        bubbleLayer!.appendChild(bubble);
-        liveBubbles += 1;
-
-        const rise = gsap.utils.random(90, 220);
-        const wobble = gsap.utils.random(14, 36);
-        const duration = gsap.utils.random(1.4, 2.4);
-        const wobbleDir = Math.random() < 0.5 ? -1 : 1;
-
-        const tl = gsap.timeline({
-            onComplete: () => {
-                bubble.remove();
-                liveBubbles -= 1;
-            },
-        });
-        tl.fromTo(bubble, { scale: 0.4, opacity: 0 }, {
-            scale: 1,
-            opacity: 0.85,
-            duration: 0.25,
-            ease: "back.out(2)",
-        }, 0)
-            .to(bubble, {
-                y: -rise,
-                duration,
-                ease: "power1.out",
-            }, 0)
-            .to(bubble, {
-                x: wobble * wobbleDir,
-                duration: duration * 0.5,
-                ease: "sine.inOut",
-            }, 0)
-            .to(bubble, {
-                x: 0,
-                duration: duration * 0.5,
-                ease: "sine.inOut",
-            }, duration * 0.5)
-            .to(bubble, {
-                opacity: 0,
-                duration: duration * 0.35,
-                ease: "sine.in",
-            }, duration * 0.65);
-    }
-
-    window.addEventListener(
-        "mousemove",
-        (event) => {
-            if (!isUnderwater) return;
-            const now = performance.now();
-            if (now - lastSpawn < SPAWN_INTERVAL) return;
-            lastSpawn = now;
-            spawnBubble(event.clientX, event.clientY);
-        },
-        { passive: true },
-    );
-
-    // Scrolling stirs up its own little current of bubbles rising from the
-    // bottom of the screen -- fast or slow, so the water always feels alive
-    // while you move through the page, not just when the mouse wiggles.
-    // Throttled on a fixed timer (not tied to scroll speed) so a fast flick
-    // can't flood the DOM; faster scrolling just earns a couple of extra
-    // bubbles per tick instead of firing more often.
-    const SCROLL_SPAWN_INTERVAL = 120; // ms between scroll-triggered bubbles
-    let lastScrollSpawn = 0;
-    let lastScrollY = window.scrollY;
-
-    window.addEventListener(
-        "scroll",
-        () => {
-            const currentScrollY = window.scrollY;
-            const delta = Math.abs(currentScrollY - lastScrollY);
-            lastScrollY = currentScrollY;
-            if (!isUnderwater) return;
-            const now = performance.now();
-            if (now - lastScrollSpawn < SCROLL_SPAWN_INTERVAL) return;
-            lastScrollSpawn = now;
-
-            const count = delta > 40 ? 2 : 1;
-            for (let i = 0; i < count; i++) {
-                const x = gsap.utils.random(0, window.innerWidth);
-                const y = window.innerHeight + gsap.utils.random(0, 20);
-                spawnBubble(x, y);
-            }
-        },
-        { passive: true },
-    );
-
-    // A wide scatter of bubbles from every edge of the screen, staggered
-    // slightly so they don't all pop into existence in the same frame --
-    // reads like a splash the moment the page crosses the waterline.
-    triggerDiveSplash = function diveSplash() {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        const count = 46;
-        for (let i = 0; i < count; i++) {
-            const edge = Math.floor(Math.random() * 3);
-            let x: number;
-            let y: number;
-            if (edge === 0) {
-                // the waterline itself, along the top edge
-                x = gsap.utils.random(0, w);
-                y = gsap.utils.random(-20, 60);
-            } else if (edge === 1) {
-                x = gsap.utils.random(-20, 40);
-                y = gsap.utils.random(0, h);
-            } else {
-                x = gsap.utils.random(w - 40, w + 20);
-                y = gsap.utils.random(0, h);
-            }
-            gsap.delayedCall(gsap.utils.random(0, 0.5), () => spawnBubble(x, y));
-        }
-    };
+    triggerDiveSplash = createBubbles(bubbleLayer, () => isUnderwater).splash;
 }
 
 // --- Section tracking: depth-meter active labels --------------------------
@@ -758,7 +567,7 @@ if (projectsHead) {
         projectsHead.classList.add("is-surfaced");
     } else {
         const tl = gsap.timeline({
-            scrollTrigger: { trigger: projectsHead, start: "top 78%", once: true },
+            scrollTrigger: { trigger: projectsHead, start: "top 78%", toggleActions: "play none none none" },
             onComplete: () => {
                 gsap.to(letters, {
                     y: -6,
@@ -801,8 +610,9 @@ if (projectsHead) {
 }
 
 // Each card: fishing lines streak across, the hook drops and bites, reels
-// the image up with a bounce and lets go; the stack fans out, the string-art
-// shape draws itself, and only then does the text come in.
+// the image up with a bounce and lets go; the stack fans out and the
+// string-art shape draws itself. Kept short (~1.7s) and the text comes in
+// while the image is still being reeled up, so nobody has to wait to read.
 projectWraps.forEach((wrap) => {
     const card = wrap.querySelector<HTMLElement>(".project-card");
     const rig = wrap.querySelector<HTMLElement>(".hook-rig");
@@ -851,58 +661,58 @@ projectWraps.forEach((wrap) => {
     if (decoPath) gsap.set(decoPath, { drawSVG: "0%" });
 
     const tl = gsap.timeline({
-        scrollTrigger: { trigger: wrap, start: "top 72%", once: true },
+        scrollTrigger: { trigger: wrap, start: "top 80%", toggleActions: "play none none none" },
     });
 
     lines.forEach((line, i) => {
-        const at = i * 0.12;
-        tl.to(line, { drawSVG: "0% 100%", duration: 0.6, ease: "power2.inOut" }, at)
-            .to(line, { drawSVG: "100% 100%", duration: 0.6, ease: "power2.in" }, at + 0.45);
+        const at = i * 0.08;
+        tl.to(line, { drawSVG: "0% 100%", duration: 0.4, ease: "power2.inOut" }, at)
+            .to(line, { drawSVG: "100% 100%", duration: 0.4, ease: "power2.in" }, at + 0.3);
     });
 
     // Parked a screen above its card, a waiting hook would hang over the
     // previous card, so it only becomes visible for its own drop.
-    tl.set(rig, { visibility: "visible" }, 0.15)
-        .to(rig, { y: CATCH_DEPTH, duration: 0.6, ease: "power3.in" }, 0.15)
-        .to(frame, { opacity: 1, duration: 0.15 }, 0.72)
+    tl.set(rig, { visibility: "visible" }, 0.05)
+        .to(rig, { y: CATCH_DEPTH, duration: 0.4, ease: "power3.in" }, 0.05)
+        .to(frame, { opacity: 1, duration: 0.12 }, 0.4)
         .to([rig, frame], {
             y: CATCH_DEPTH + 18,
-            duration: 0.12,
+            duration: 0.08,
             ease: "power2.out",
             yoyo: true,
             repeat: 1,
-        }, 0.75)
-        .to([rig, frame], { y: 0, duration: 0.85, ease: "back.out(1.5)" }, 1)
-        .to(frame, { rotation: 0, duration: 1.1, ease: "elastic.out(1, 0.45)" }, 1)
-        .to(rig, { y: above, duration: 0.55, ease: "power3.in" }, 1.85)
+        }, 0.45)
+        .to([rig, frame], { y: 0, duration: 0.6, ease: "back.out(1.5)" }, 0.6)
+        .to(frame, { rotation: 0, duration: 0.8, ease: "elastic.out(1, 0.45)" }, 0.6)
+        .to(rig, { y: above, duration: 0.4, ease: "power3.in" }, 1.1)
         .set(rig, { visibility: "hidden" });
 
     if (stackBack)
-        tl.from(stackBack, { x: 0, y: 0, rotation: 0, duration: 0.7, ease: "back.out(2)" }, 1.9);
+        tl.from(stackBack, { x: 0, y: 0, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 1);
     if (stackOutline)
-        tl.from(stackOutline, { x: 0, y: 0, rotation: 0, duration: 0.7, ease: "back.out(2)" }, 1.98);
+        tl.from(stackOutline, { x: 0, y: 0, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 1.05);
     if (decoPath)
-        tl.to(decoPath, { drawSVG: "100%", duration: 1.2, ease: "power2.inOut" }, 1.95);
+        tl.to(decoPath, { drawSVG: "100%", duration: 0.8, ease: "power2.inOut" }, 1);
 
     if (bignum)
-        tl.from(bignum, { opacity: 0, x: isRight ? -120 : 120, duration: 1, ease: "power3.out" }, 2.05);
+        tl.from(bignum, { opacity: 0, x: isRight ? -120 : 120, duration: 0.8, ease: "power3.out" }, 0.6);
     if (index)
-        tl.from(index, { scale: 0, opacity: 0, duration: 0.5, ease: "back.out(2.5)" }, 2.1);
+        tl.from(index, { scale: 0, opacity: 0, duration: 0.4, ease: "back.out(2.5)" }, 0.5);
     if (words.length)
-        tl.from(words, { yPercent: 115, duration: 0.7, ease: "power4.out", stagger: 0.07 }, 2.2);
+        tl.from(words, { yPercent: 115, duration: 0.6, ease: "power4.out", stagger: 0.05 }, 0.55);
     if (tags.length)
         tl.from(tags, {
             y: -40,
             opacity: 0,
             rotation: (i: number) => (i % 2 ? 20 : -20),
-            duration: 1.1,
+            duration: 0.9,
             ease: "elastic.out(1, 0.4)",
-            stagger: 0.1,
-        }, 2.3);
+            stagger: 0.08,
+        }, 0.9);
     if (description)
-        tl.from(description, { y: 20, opacity: 0, duration: 0.6, ease: "power2.out" }, 2.45);
+        tl.from(description, { y: 20, opacity: 0, duration: 0.5, ease: "power2.out" }, 0.7);
     if (cta)
-        tl.from(cta, { x: -16, opacity: 0, duration: 0.5, ease: "power2.out" }, 2.6);
+        tl.from(cta, { x: -16, opacity: 0, duration: 0.4, ease: "power2.out" }, 0.85);
 
     // Hover: the frame tilts toward the pointer in 3D.
     const tiltX = gsap.quickTo(frame, "rotationX", { duration: 0.5, ease: "power3" });
@@ -992,11 +802,13 @@ if (fishZone && fish && fishTailGroup && !prefersReducedMotion) {
     // The first time the fish zone is about to be seen, make sure the fish
     // is genuinely swimming onto the screen from off-frame -- guaranteeing
     // the visitor catches it -- then hand off to the regular free-roam loop.
+    let fishStarted = false;
     ScrollTrigger.create({
         trigger: fishZone,
         start: "top 90%",
-        once: true,
         onEnter: () => {
+            if (fishStarted) return;
+            fishStarted = true;
             const zoneWidth = fishZone!.offsetWidth;
             gsap.set(fish, { x: -margin, opacity: 1, scaleX: -1 });
             facing = 1;
@@ -1063,20 +875,27 @@ if (reelRows.length && !prefersReducedMotion) {
         const entryX = isRight ? restX + entryOffset : restX - entryOffset;
 
         const beginDrift = () => {
-            if (isRight) {
-                gsap.fromTo(
-                    track,
-                    { x: -unitWidth },
-                    { x: 0, duration, ease: "none", repeat: -1 },
-                );
-            } else {
-                gsap.to(track, {
-                    x: -unitWidth,
-                    duration,
-                    ease: "none",
-                    repeat: -1,
-                });
-            }
+            const drift = isRight
+                ? gsap.fromTo(
+                      track,
+                      { x: -unitWidth },
+                      { x: 0, duration, ease: "none", repeat: -1 },
+                  )
+                : gsap.to(track, {
+                      x: -unitWidth,
+                      duration,
+                      ease: "none",
+                      repeat: -1,
+                  });
+
+            // Hovering a row eases its school to a stop so the words can
+            // be read, then lets it swim on again.
+            row.addEventListener("mouseenter", () => {
+                gsap.to(drift, { timeScale: 0, duration: 0.6, ease: "power2.out" });
+            });
+            row.addEventListener("mouseleave", () => {
+                gsap.to(drift, { timeScale: 1, duration: 0.8, ease: "power2.in" });
+            });
         };
 
         // Swoop in from fully outside the row, fast, opposite of the

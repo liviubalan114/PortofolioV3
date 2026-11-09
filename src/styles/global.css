@@ -40,31 +40,24 @@ html.is-loading {
     background: #fff;
 }
 
-/* The inlined Logo.svg is 169x148 (ring + monogram + wordmark), shown in
-   full at a larger size. */
+/* My name, set in the heading serif; the letters rise in one by one. */
 .preloader-mark-wrap {
     position: relative;
     z-index: 1;
-    width: min(60vw, 26rem);
-    aspect-ratio: 169 / 148;
     opacity: 0;
 }
 
-.preloader-mark-wrap svg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+.preloader-name {
+    margin: 0;
+    font-family: "DM Serif Text", serif;
+    font-size: clamp(2.4rem, 7vw, 4.25rem);
+    line-height: 1;
+    white-space: nowrap;
+    color: #073b38;
 }
 
-/* The hook loop + tiny eye dot are genuine strokes (no fill), so they get a
-   drawSVG "trace" flourish instead of just popping in with everything else.
-   On the white preloader background the mark's natural brand colours (ring
-   pink, dark teal monogram) already read fine, so no recolour is needed. */
-.preloader-mark-wrap svg path[stroke],
-.preloader-mark-wrap svg circle[stroke] {
-    fill: none;
+.preloader-letter {
+    display: inline-block;
 }
 
 /* Same glassy "mouse-bubble" look used for the underwater cursor trail on
@@ -108,13 +101,22 @@ html.is-loading {
 }
 
 body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        sans-serif;
+    /* Body, menu and buttons: a clean grotesk with a bit of character. */
+    font-family: "Familjen Grotesk", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
     line-height: 1.6;
     color: #333;
     background-color: #fff;
     padding: 0;
     transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Buttons and form fields use the page font too, not the browser's. */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
 }
 
 /* Main content padding (not for hero pages) */
@@ -173,17 +175,38 @@ a:hover {
     gap: 1rem;
 }
 
+/* My name instead of a logo: the heading serif, dark teal, pink on hover. */
 .nav-brand {
     display: flex;
     align-items: center;
-    line-height: 0;
     flex-shrink: 0;
+    text-decoration: none;
 }
 
-.nav-brand-mark {
-    display: block;
-    width: clamp(2.75rem, 5vw, 3.75rem);
-    height: auto;
+.nav-brand-name {
+    font-family: "DM Serif Text", serif;
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    line-height: 1;
+    white-space: nowrap;
+    color: #073b38;
+    transition: color 0.3s ease;
+}
+
+.nav-brand:hover .nav-brand-name,
+.nav-brand:focus-visible .nav-brand-name {
+    color: #ff4d8d;
+}
+
+/* Phones: the two words stack, so the name fits next to the menu. */
+@media (max-width: 29.99em) {
+    .nav-brand-name {
+        font-size: 1.05rem;
+        line-height: 0.95;
+    }
+
+    .nav-brand-name span {
+        display: block;
+    }
 }
 
 .nav-links {

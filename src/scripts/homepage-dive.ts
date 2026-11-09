@@ -263,7 +263,7 @@ function setupAnchorDrop(section: HTMLElement) {
     drawChain();
 }
 
-// --- About: hello line, story stops on a string, word-by-word quote --------
+// --- About: hello line and the story stops on a string --------------------
 const aboutSection = document.querySelector<HTMLElement>(
     ".dive-section--about",
 );
@@ -276,25 +276,8 @@ if (aboutSection) {
     const stops = Array.from(
         aboutSection.querySelectorAll<HTMLElement>(".about-stop"),
     );
-    const quoteText =
-        aboutSection.querySelector<HTMLElement>(".about-quote-text");
-
-    // Split the quote into word spans so it can light up word by word.
-    const quoteWords: HTMLElement[] = [];
-    if (quoteText) {
-        const words = (quoteText.textContent ?? "").trim().split(/\s+/);
-        quoteText.textContent = "";
-        words.forEach((word, i) => {
-            const span = document.createElement("span");
-            span.className = "quote-word";
-            span.textContent = i < words.length - 1 ? `${word} ` : word;
-            quoteText.appendChild(span);
-            quoteWords.push(span);
-        });
-    }
-
     // The string runs from the hello down through each stop's doodle and
-    // off toward the quote.
+    // off toward the bottom of the section.
     if (journey && trailSvg && trailPathEl) {
         setupTrail(
             journey,
@@ -492,32 +475,6 @@ if (aboutSection) {
                     0.95,
                 );
         });
-
-        const quoteMark = aboutSection.querySelector(".about-quote-mark");
-        if (quoteMark)
-            gsap.from(quoteMark, {
-                scale: 0,
-                rotation: -20,
-                duration: 0.7,
-                ease: "back.out(2.4)",
-                scrollTrigger: { trigger: quoteMark, start: "top 85%", toggleActions: "play none none none" },
-            });
-        if (quoteText && quoteWords.length)
-            gsap.fromTo(
-                quoteWords,
-                { opacity: 0.15 },
-                {
-                    opacity: 1,
-                    ease: "none",
-                    stagger: 0.1,
-                    scrollTrigger: {
-                        trigger: quoteText,
-                        start: "top 80%",
-                        end: "bottom 50%",
-                        scrub: true,
-                    },
-                },
-            );
     }
 }
 

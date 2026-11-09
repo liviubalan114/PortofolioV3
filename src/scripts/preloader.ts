@@ -1,12 +1,9 @@
 import { gsap } from "gsap";
-import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 
-gsap.registerPlugin(DrawSVGPlugin);
-
-// --- Loading screen: colour logo pops in, then a swarm of teal versions of
-// the underwater mouse-trail bubbles surges up from the bottom (same pop,
+// --- Loading screen: my name rises in letter by letter, then a swarm of
+// teal versions of the underwater mouse-trail bubbles surges up from the bottom (same pop,
 // rise, sway and fade as the real ones, just bigger and many more). As the
-// swarm passes over the logo, the logo and white backdrop dissolve, so the
+// swarm passes over the name, the name and white backdrop dissolve, so the
 // bubbles carry on rising over the real site before popping.
 // Plays once per browser tab session (sessionStorage) so clicking between
 // pages doesn't replay the whole thing on every single navigation.
@@ -28,13 +25,8 @@ if (preloader) {
         preloader.querySelector<HTMLElement>(".preloader-backdrop");
     const markWrap =
         preloader.querySelector<HTMLElement>(".preloader-mark-wrap");
-    const markSvg = markWrap?.querySelector("svg") ?? null;
-    const accents = markSvg
-        ? Array.from(
-            markSvg.querySelectorAll<SVGElement>(
-                "path[stroke], circle[stroke]",
-            ),
-        )
+    const letters = markWrap
+        ? Array.from(markWrap.querySelectorAll<HTMLElement>(".preloader-letter"))
         : [];
     const bubblesContainer =
         preloader.querySelector<HTMLElement>(".preloader-bubbles");
@@ -56,26 +48,18 @@ if (preloader) {
         sessionStorage.setItem("hasSeenPreloader", "1");
         document.documentElement.classList.add("is-loading");
 
-        if (accents.length) {
-            gsap.set(accents, { drawSVG: "0%" });
-        }
-
         const tl = gsap.timeline({ onComplete: revealSite });
 
         if (markWrap) {
-            tl.fromTo(
-                markWrap,
-                { scale: 0.5, opacity: 0 },
-                { scale: 1, opacity: 1, duration: 0.9, ease: "back.out(1.6)" },
-                0,
-            );
+            tl.set(markWrap, { opacity: 1 }, 0);
         }
 
-        if (accents.length) {
-            tl.to(
-                accents,
-                { drawSVG: "100%", duration: 0.6, ease: "power2.inOut" },
-                0.35,
+        if (letters.length) {
+            tl.fromTo(
+                letters,
+                { yPercent: 60, opacity: 0 },
+                { yPercent: 0, opacity: 1, duration: 0.6, ease: "back.out(1.8)", stagger: 0.045 },
+                0.05,
             );
         }
 
@@ -152,8 +136,8 @@ if (preloader) {
             }
         }
 
-        // Leading bubbles reach mid-screen ~0.6s in: the logo lifts and
-        // dissolves into them first, then (once it's gone, so the logo and
+        // Leading bubbles reach mid-screen ~0.6s in: the name lifts and
+        // dissolves into them first, then (once it's gone, so the name and
         // site never overlap) the backdrop fades while the swarm is at its
         // densest, and the bubbles carry on rising over the real site.
         if (markWrap) {

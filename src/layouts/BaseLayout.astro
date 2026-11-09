@@ -1,7 +1,6 @@
 ---
 import "../styles/global.css";
 import ShowreelModal from "../components/ShowreelModal.astro";
-import logoMarkup from "../svg/Logo.svg?raw";
 import { Image } from "astro:assets";
 import liviuFace from "../assets/Liviu.png";
 
@@ -108,7 +107,7 @@ const footerLinks = [
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Serif+Text:ital@0;1&display=swap"
+            href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Gochi+Hand&display=swap"
             rel="stylesheet"
         />
 
@@ -122,7 +121,13 @@ const footerLinks = [
     <body>
         <div id="preloader" class="preloader" aria-hidden="true">
             <div class="preloader-backdrop"></div>
-            <div class="preloader-mark-wrap" set:html={logoMarkup} />
+            <div class="preloader-mark-wrap">
+                <p class="preloader-name">
+                    {"Balan Liviu".split("").map((ch) => (
+                        <span class="preloader-letter">{ch === " " ? "\u00a0" : ch}</span>
+                    ))}
+                </p>
+            </div>
             <div class="preloader-bubbles"></div>
         </div>
         <noscript>
@@ -140,11 +145,9 @@ const footerLinks = [
                     class="nav-brand"
                     aria-label="Balan Liviu, home"
                 >
-                    <img
-                        src={`${base}/favicon.svg`}
-                        alt=""
-                        class="nav-brand-mark"
-                    />
+                    <span class="nav-brand-name">
+                        <span>Balan</span> <span>Liviu</span>
+                    </span>
                 </a>
                 <div class="nav-links">
                     {

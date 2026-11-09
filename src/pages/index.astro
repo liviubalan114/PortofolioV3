@@ -174,7 +174,6 @@ const skillReelRows = [
 							<path d="M57,55 L53,48 L47,55"></path>
 						</svg>
 					</span>
-					<p class="section-kicker about-kicker">Who am I</p>
 				</div>
 
 				<h2 class="about-hello">
@@ -227,12 +226,12 @@ const skillReelRows = [
 									Eight years of still life
 								</h3>
 								<p class="about-stop-body">
-									I went to art school because I loved art. After
-									eight years of drawing the same still life over
-									and over again, I never wanted to touch a pencil
-									again. By 10th grade the passion was gone. I
-									wanted work that gives me options, not the same
-									repetitive thing forever.
+									I went to art school because I love being
+									creative. After eight years of drawing the same
+									still life over and over again, I never wanted
+									to touch a pencil again. I wanted to build and
+									be creative, not to repeat the same thing
+									forever.
 								</p>
 							</div>
 						</div>
@@ -306,16 +305,16 @@ const skillReelRows = [
 									If it's creative, I'm in
 								</h3>
 								<p class="about-stop-body">
-									The moment a brief lets me be creative, I'm all
-									in. Not on every project, but when I have the
-									time and I think it will make the experience
-									better, I go past the brief and add things
-									that weren't asked for.
+									The moment a brief lets me explore and be
+									creative, I'm all in. Whenever it serves the
+									project, I actively look for ways to
+									over-deliver and push the boundaries of the
+									original scope, most recently through UX, 3D
+									(Blender) and motion design (After Effects).
 								</p>
 								<p class="about-stop-body">
-									Lately that's been UX, motion in After Effects
-									and 3D in Blender. I'd love a place where I
-									get to work on UX, motion or visual design.
+									I'm looking for opportunities where I can dive
+									deep into UX, visual and motion design.
 								</p>
 								<ul class="about-list" aria-label="What I do now">
 									{["UX", "visual design", "motion"].map((item) => (
@@ -345,15 +344,6 @@ const skillReelRows = [
 						</figure>
 					</div>
 				</div>
-
-				<blockquote class="about-quote">
-					<span class="about-quote-mark" aria-hidden="true">&ldquo;</span>
-					<p class="about-quote-text">
-						I come up with a lot of concepts, some good, some bad.
-						Then I filter and criticise until I end up with a good
-						one. That's just how I'm wired.
-					</p>
-				</blockquote>
 			</div>
 
 			<div class="fish-zone" aria-hidden="true">
@@ -829,22 +819,6 @@ const skillReelRows = [
 		}
 	}
 
-	.dive-section--about .section-kicker.about-kicker {
-		position: relative;
-		z-index: 2;
-		display: block;
-		width: fit-content;
-		transform: rotate(-3deg);
-		font-family: "DM Serif Text", serif;
-		font-size: clamp(2.75rem, 9vw, 5.5rem);
-		font-weight: 400;
-		letter-spacing: 0;
-		text-transform: none;
-		line-height: 1;
-		color: var(--dive-accent);
-		margin: 0;
-	}
-
 	/* --- Anchor drop: "Who am I" rides an anchor down a chain from the
 	   waterline and lands on the hello (see homepage-dive.ts). ---------- */
 	.about-intro {
@@ -958,10 +932,10 @@ const skillReelRows = [
 		display: flex;
 		align-items: flex-end;
 		margin-left: 0.15em;
-		font-family: "Caveat", cursive;
-		font-size: clamp(1.15rem, 2.1vw, 1.75rem);
-		font-weight: 700;
-		line-height: 1.05;
+		font-family: "Gochi Hand", cursive;
+		font-size: clamp(1rem, 1.8vw, 1.5rem);
+		font-weight: 400;
+		line-height: 1.1;
 		white-space: nowrap;
 		color: var(--dive-fun-pink);
 		transform: rotate(-5deg);
@@ -1124,10 +1098,10 @@ const skillReelRows = [
 		align-items: flex-start;
 		gap: 0.15em;
 		margin: 0.35rem 0 0 0.6rem;
-		font-family: "Caveat", cursive;
-		font-size: clamp(1.2rem, 2vw, 1.55rem);
-		font-weight: 700;
-		line-height: 1.05;
+		font-family: "Gochi Hand", cursive;
+		font-size: clamp(1.02rem, 1.7vw, 1.32rem);
+		font-weight: 400;
+		line-height: 1.1;
 		color: var(--dive-fun-pink);
 		transform: rotate(-3deg);
 	}
@@ -1163,10 +1137,10 @@ const skillReelRows = [
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		font-family: "Caveat", cursive;
-		font-size: clamp(1.9rem, 3.2vw, 2.6rem);
-		font-weight: 700;
-		line-height: 1.1;
+		font-family: "Gochi Hand", cursive;
+		font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+		font-weight: 400;
+		line-height: 1.15;
 		color: var(--dive-fun-pink);
 		transform: rotate(-3deg);
 	}
@@ -1206,7 +1180,7 @@ const skillReelRows = [
 			top: 12%;
 			width: 14rem;
 			margin: 0;
-			font-size: 1.35rem;
+			font-size: 1.15rem;
 			white-space: normal;
 		}
 
@@ -1237,7 +1211,7 @@ const skillReelRows = [
 			position: static;
 			width: auto;
 			margin: 0.35rem 0 0 0.6rem;
-			font-size: 1.55rem;
+			font-size: 1.32rem;
 		}
 
 		.about-stop .about-snap--note-below .about-note-arrow {
@@ -1252,7 +1226,7 @@ const skillReelRows = [
 		flex-wrap: wrap;
 		gap: 0.15rem 1.1rem;
 		margin: 1.1rem 0 0;
-		font-size: clamp(1.6rem, 2.2vw, 2rem);
+		font-size: clamp(1.35rem, 1.9vw, 1.7rem);
 		transform: rotate(-2deg);
 	}
 
@@ -1548,39 +1522,6 @@ const skillReelRows = [
 		background: #ff7aa8;
 	}
 
-	/* --- Quote ---------------------------------------------------------- */
-	.about-quote {
-		position: relative;
-		z-index: 2;
-		max-width: 56rem;
-		margin: 0 auto 4rem;
-		padding: 0;
-		text-align: center;
-	}
-
-	.about-quote-mark {
-		display: block;
-		font-family: "DM Serif Text", serif;
-		font-size: clamp(6rem, 14vw, 10rem);
-		line-height: 0.6;
-		color: #ff4d8d;
-		margin-bottom: 0.5rem;
-	}
-
-	.about-quote-text {
-		margin: 0;
-		font-family: "DM Serif Text", serif;
-		font-style: italic;
-		font-size: clamp(1.8rem, 4.2vw, 3.2rem);
-		line-height: 1.25;
-		color: #fff;
-	}
-
-	.about-quote-text :global(.quote-word) {
-		display: inline-block;
-		white-space: pre;
-	}
-
 	@media (min-width: 48em) {
 		.about-stop-card {
 			flex-direction: row;
@@ -1817,10 +1758,10 @@ const skillReelRows = [
 		align-items: flex-start;
 		gap: 0.2em;
 		margin: 0;
-		font-family: "Caveat", cursive;
-		font-size: clamp(1.15rem, 1.9vw, 1.9rem);
-		font-weight: 700;
-		line-height: 1;
+		font-family: "Gochi Hand", cursive;
+		font-size: clamp(1rem, 1.6vw, 1.6rem);
+		font-weight: 400;
+		line-height: 1.05;
 		white-space: nowrap;
 		color: #1d8fb0;
 		transform: rotate(-6deg);

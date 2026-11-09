@@ -19,7 +19,7 @@ export const cv = {
     // The main "about me" text, shown big right under the header.
     // Wrap words in **double stars** to give them the mint highlight.
     profile:
-        "Hello! I'm a third-year Digital Design & Development student at Howest University of Applied Sciences in Kortrijk, Belgium, focusing on **experience design and visual design**. Next to that, I love bringing things to life with motion in After Effects, and lately I've been getting into 3D in Blender.",
+        "Hi! I'm a final-year Digital Design & Development student at Howest University in Kortrijk, Belgium, focusing on **experience design and visual design**. I love bringing things to life with motion in After Effects, and integrating 3D work using Blender.",
 
     // My photo: a cut-out PNG with the white edge baked in. Put the image
     // in src/assets/cv/ and write its file name here. Leave empty ("") for
@@ -101,6 +101,18 @@ export const cv = {
         },
     ],
 
+    // A few projects to look at, so the portfolio is one click away even
+    // from the PDF. `path` is the page on the site (balanliviu.be/...).
+    portfolio: {
+        site: "balanliviu.be",
+        href: "https://balanliviu.be",
+        projects: [
+            { title: "You Are a Beast", what: "UX, visual & web", path: "projects/you-are-a-beast" },
+            { title: "MemoMe", what: "UX & visual design", path: "projects/memome" },
+            { title: "A Little Magic Lights Up the Sky", what: "3D & motion", path: "projects/a-little-magic-lights-up-the-sky" },
+        ],
+    },
+
     // Awards, competitions, exhibitions... Empty list = section hidden.
     // e.g. { tag: "2nd place", title: "Competition name", meta: "Category · 2025" }
     highlights: [] as { tag: string; title: string; meta: string }[],
@@ -109,7 +121,7 @@ export const cv = {
     skillGroups: [
         {
             label: "Visual design",
-            items: ["Visual identity", "Typography", "Visual hierarchy", "Illustration", "Colour theory", "Photo editing", "Motion design", "3D modelling", "Textile design"],
+            items: ["Visual identity", "Typography", "Visual hierarchy", "Illustration", "Photo editing", "Motion design", "3D modelling", "Textile design"],
         },
         {
             label: "UX",
@@ -136,7 +148,7 @@ export const cv = {
         },
         {
             label: "UX & workflow",
-            items: ["FigJam", "Miro", "Jotform", "Microsoft Office", "Google Workspace", "Google Forms"],
+            items: ["FigJam", "Miro", "Jotform", "Microsoft Office", "Google Workspace"],
         },
     ],
 

@@ -27,12 +27,18 @@ function onSiteRevealed(callback: () => void) {
 if (!prefersReducedMotion) {
     const heroTl = gsap.timeline({ paused: true });
     heroTl
-        .from(".dive-section--home .dive-title", {
+        .from(".hero-name-title", {
             opacity: 0,
-            y: 24,
-            duration: 0.8,
+            y: 28,
+            duration: 0.85,
             ease: "power3.out",
         }, 0.1)
+        .from(".hero-tagline", {
+            opacity: 0,
+            y: 16,
+            duration: 0.7,
+            ease: "power3.out",
+        }, 0.35)
         // The ship (with me on it) rises out of the water...
         .from(".hero-collage-svg", {
             yPercent: 14,
@@ -40,12 +46,6 @@ if (!prefersReducedMotion) {
             duration: 1.3,
             ease: "power3.out",
         }, 0.15)
-        // ...then the name appears, behind me and on the hull at once.
-        .from(".hero-name-layer", {
-            opacity: 0,
-            duration: 0.8,
-            ease: "power2.out",
-        }, 0.75)
         // The blue note scribbles itself in, and the pink star.
         .fromTo(
             ".hero-note-arrow path",

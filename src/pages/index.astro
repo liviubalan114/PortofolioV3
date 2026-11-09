@@ -95,37 +95,17 @@ const skillReelRows = [
 				</svg>
 			</div>
 			<div class="dive-copy">
-				<h1 class="dive-title">
-					<span class="hero-sr">Balan Liviu, UX &amp; visual designer. </span>Prepare for a deep dive.
-				</h1>
+				<h1 class="hero-name-title">Balan Liviu</h1>
+				<p class="hero-tagline">Prepare for a deep dive.</p>
 			</div>
 
-			<!-- Back to front: hook line, name, me, ship, the name painted
-			     on the hull (masked to the ship), then the wave. -->
+			<!-- Back to front: hook line, me, the ship, then the wave in front
+			     of the hull. -->
 			<div class="hero-collage">
 				<svg class="hero-collage-svg" viewBox="0 0 1000 760" aria-hidden="true">
-					<defs>
-						<mask
-							id="hero-hull"
-							maskUnits="userSpaceOnUse"
-							x="-100"
-							y="0"
-							width="1200"
-							height="800"
-							style="mask-type: alpha"
-						>
-							<image href={heroShip.src} x="0" y="302.7" width="1000" height="457.3"></image>
-						</mask>
-					</defs>
-					<g class="hero-name-layer">
-						<text class="hero-name" x="-10" y="655" transform="rotate(-7 500 380)">Liviu</text>
-					</g>
-					<image class="hero-me" href={heroCaptain.src} x="250" y="20" width="640" height="573.4"></image>
+					<image class="hero-me" href={heroCaptain.src} x="170" y="20" width="640" height="573.4"></image>
 					<image class="hero-ship" href={heroShip.src} x="0" y="302.7" width="1000" height="457.3"></image>
-					<g class="hero-name-layer hero-name-paint" mask="url(#hero-hull)">
-						<text class="hero-name" x="-10" y="655" transform="rotate(-7 500 380)">Liviu</text>
-					</g>
-					<g class="hero-star" transform="translate(840 90)">
+					<g class="hero-star" transform="translate(880 175)">
 						<path d="M0,-34 L0,34 M-30,-17 L30,17 M-30,17 L30,-17"></path>
 					</g>
 				</svg>
@@ -1474,10 +1454,10 @@ const skillReelRows = [
 	/* The hook line sits behind every layer of the hero. */
 	.hero-hook {
 		position: absolute;
-		top: 38%;
+		top: 42%;
 		left: 50%;
 		transform: translate(-50%, -50%);
-		width: 22rem;
+		width: 19rem;
 		margin: 0;
 		z-index: 0;
 		pointer-events: none;
@@ -1501,7 +1481,8 @@ const skillReelRows = [
 	@media (min-width: 48em) {
 		.hero-hook {
 			top: calc(50% - 3rem);
-			width: 45rem;
+			left: calc(50% + 7rem);
+			width: 42rem;
 		}
 	}
 
@@ -1529,7 +1510,7 @@ const skillReelRows = [
 		position: absolute;
 		z-index: 1;
 		left: 50%;
-		bottom: 15vh;
+		bottom: 7vh;
 		width: min(96vw, 36rem);
 		transform: translateX(-50%);
 	}
@@ -1555,15 +1536,23 @@ const skillReelRows = [
 		}
 	}
 
-	.hero-name {
+	/* Name first, the tagline under it. */
+	.hero-name-title {
+		margin: 0;
 		font-family: "DM Serif Text", serif;
-		font-size: 300px;
-		fill: #ff4d8d;
+		font-size: clamp(3rem, 13vw, 4.4rem);
+		font-weight: 400;
+		line-height: 0.95;
+		color: var(--dive-ink);
 	}
 
-	/* The copy on the hull looks painted on: the ship shows through it. */
-	.hero-name-paint {
-		mix-blend-mode: multiply;
+	.hero-tagline {
+		margin: 0.6rem 0 0;
+		font-family: "DM Serif Text", serif;
+		font-size: clamp(1.25rem, 5vw, 1.6rem);
+		font-style: italic;
+		line-height: 1.2;
+		color: #ff4d8d;
 	}
 
 	.hero-star path {
@@ -1620,15 +1609,19 @@ const skillReelRows = [
 			text-align: left;
 		}
 
-		.dive-section--home .dive-title {
-			font-size: clamp(2.6rem, 5vw, 4.6rem);
-			line-height: 1.02;
+		.hero-name-title {
+			font-size: clamp(4rem, 7.4vw, 7rem);
+		}
+
+		.hero-tagline {
+			margin-top: 0.9rem;
+			font-size: clamp(1.5rem, 2.3vw, 2.1rem);
 		}
 
 		.hero-collage {
 			left: auto;
 			right: clamp(4rem, 13vw, 13rem);
-			bottom: 13vh;
+			bottom: 5vh;
 			width: min(56vw, 58rem);
 			transform: none;
 		}
@@ -1753,7 +1746,7 @@ const skillReelRows = [
 	   inside .fish. */
 	.fish-face {
 		position: absolute;
-		top: 49%;
+		top: 42%;
 		left: 11%;
 		width: 7rem;
 		height: 7rem;

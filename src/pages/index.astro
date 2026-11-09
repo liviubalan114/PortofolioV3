@@ -96,24 +96,25 @@ const skillReelRows = [
 					></path>
 				</svg>
 			</div>
+			<!-- Caught on the hook: a tag that keeps swapping words. Same box
+			     as the hook, but in front of the ship so it's never hidden. -->
+			<div class="hero-hook hero-hook--front" aria-hidden="true">
+				<span class="hero-hook-tag" data-words="creative,funny,social,team player"
+					><span class="hero-hook-word">creative</span></span
+				>
+			</div>
 			<div class="dive-copy">
 				<h1 class="hero-name-title">
 					<span class="hero-name-line">Balan</span>
 					<span class="hero-name-line hero-name-line--2">Liviu</span>
 				</h1>
-				<!-- The words float on the water; "dive." goes under. -->
+				<!-- The words float on the water; "dive." dives down. -->
 				<p class="hero-tagline">
 					<span class="hero-tag-w">Prepare</span>
 					<span class="hero-tag-w">for</span>
 					<span class="hero-tag-w">a</span>
 					<span class="hero-tag-w">deep</span>
-					<span class="hero-tag-w hero-tag-dive">dive.</span><svg
-						class="hero-tagline-wave"
-						viewBox="0 0 120 14"
-						preserveAspectRatio="none"
-						aria-hidden="true"
-						><path d="M2,7 Q9.5,1 17,7 T32,7 T47,7 T62,7 T77,7 T92,7 T107,7 T118,7"></path></svg
-					>
+					<span class="hero-tag-w hero-tag-dive">dive.</span>
 				</p>
 			</div>
 
@@ -122,7 +123,7 @@ const skillReelRows = [
 			<div class="hero-collage">
 				<svg class="hero-collage-svg" viewBox="0 0 1000 760" aria-hidden="true">
 					<circle class="hero-blob hero-blob--mint" cx="490" cy="275" r="240"></circle>
-					<circle class="hero-blob hero-blob--teal" cx="768" cy="205" r="88"></circle>
+					<circle class="hero-blob hero-blob--teal" cx="778" cy="318" r="72"></circle>
 					<circle class="hero-blob hero-blob--cyan" cx="215" cy="395" r="58"></circle>
 					<image class="hero-me" href={heroCaptain.src} x="170" y="20" width="640" height="573.4"></image>
 					<image class="hero-ship" href={heroShip.src} x="0" y="302.7" width="1000" height="457.3"></image>
@@ -1561,6 +1562,51 @@ const skillReelRows = [
 		overflow: visible;
 	}
 
+	.hero-hook--front {
+		z-index: 3;
+		aspect-ratio: 520 / 450;
+	}
+
+	/* The tag hangs off the bottom of the hook (95.8% / 32.5% of the box)
+	   and swings a little. */
+	.hero-hook-tag {
+		position: absolute;
+		left: 95.8%;
+		top: 32.5%;
+		translate: -86% 0.15rem;
+		transform-origin: 86% 0;
+		animation: hero-tag-swing 2.8s ease-in-out infinite alternate;
+	}
+
+	@keyframes hero-tag-swing {
+		from {
+			rotate: -7deg;
+		}
+		to {
+			rotate: 5deg;
+		}
+	}
+
+	.hero-hook-word {
+		display: inline-block;
+		padding: 0.1em 0.65em 0.2em;
+		font-family: "Caveat", cursive;
+		font-size: clamp(1.15rem, 1.6vw, 1.55rem);
+		font-weight: 700;
+		line-height: 1;
+		white-space: nowrap;
+		color: #fff;
+		background: #ff4d8d;
+		border-radius: 999px;
+		box-shadow: 0 0.3rem 0.8rem rgba(238, 42, 123, 0.3);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-hook-tag {
+			animation: none;
+		}
+	}
+
 	.hero-hook-path {
 		fill: none;
 		stroke: #ee2a7b;
@@ -1571,7 +1617,7 @@ const skillReelRows = [
 
 	@media (min-width: 48em) {
 		.hero-hook {
-			top: calc(50% - 3rem);
+			top: calc(50% - 4.5rem);
 			left: calc(50% + 9rem);
 			width: 42rem;
 		}
@@ -1677,7 +1723,7 @@ const skillReelRows = [
 		}
 	}
 
-	/* "dive." tips over and goes under the waterline. */
+	/* "dive." tips over and dives down. */
 	.hero-tag-dive {
 		position: relative;
 		z-index: 1;
@@ -1694,24 +1740,6 @@ const skillReelRows = [
 			translate: 0.12em 0.72em;
 			rotate: 15deg;
 		}
-	}
-
-	.hero-tagline-wave {
-		position: absolute;
-		right: -0.8em;
-		top: 0.86em;
-		z-index: 2;
-		width: 3em;
-		height: 0.36em;
-		overflow: visible;
-	}
-
-	.hero-tagline-wave path {
-		fill: none;
-		stroke: #1fae9a;
-		stroke-width: 2.6;
-		stroke-linecap: round;
-		vector-effect: non-scaling-stroke;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -1815,7 +1843,7 @@ const skillReelRows = [
 		.hero-collage {
 			left: auto;
 			right: clamp(1.5rem, 4.5vw, 5rem);
-			bottom: 5vh;
+			bottom: calc(5vh + 1.5rem);
 			width: min(56vw, 58rem);
 			transform: none;
 		}
@@ -1867,8 +1895,9 @@ const skillReelRows = [
 		left: 0;
 		right: 0;
 		bottom: -0.0625rem;
-		height: 24vh;
-		min-height: 8.75rem;
+		/* A bit taller than it used to be, so the waterline sits higher. */
+		height: calc(24vh + 2.75rem);
+		min-height: 11.5rem;
 		overflow: hidden;
 		/* In front of the ship, so the hull dips into the water. */
 		z-index: 2;

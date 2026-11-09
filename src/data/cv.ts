@@ -19,7 +19,7 @@ export const cv = {
     // The main "about me" text, shown big right under the header.
     // Wrap words in **double stars** to give them the mint highlight.
     profile:
-        "A visual & UX designer who usually goes **the other way**. After eight years of art school in Romania I'm now studying Digital Design & Development at Howest, working on projects where UX, motion and 3D come together.",
+        "Hello! I'm a third-year Digital Design & Development student at Howest University of Applied Sciences in Kortrijk, Belgium, focusing on **experience design and visual design**. Next to that, I love bringing things to life with motion in After Effects, and lately I've been getting into 3D in Blender.",
 
     // The fun picture in the round porthole. Put the image in
     // src/assets/cv/ and write its file name here, e.g. "fun.jpg".

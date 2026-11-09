@@ -27,18 +27,25 @@ function onSiteRevealed(callback: () => void) {
 if (!prefersReducedMotion) {
     const heroTl = gsap.timeline({ paused: true });
     heroTl
-        .from(".hero-name-title", {
+        .from(".hero-name-line", {
             opacity: 0,
-            y: 28,
+            x: -36,
             duration: 0.85,
             ease: "power3.out",
+            stagger: 0.14,
         }, 0.1)
         .from(".hero-tagline", {
             opacity: 0,
             y: 16,
             duration: 0.7,
             ease: "power3.out",
-        }, 0.35)
+        }, 0.4)
+        .fromTo(
+            ".hero-tagline-wave path",
+            { drawSVG: "0%" },
+            { drawSVG: "100%", duration: 0.8, ease: "power2.inOut" },
+            0.7,
+        )
         // The ship (with me on it) rises out of the water...
         .from(".hero-collage-svg", {
             yPercent: 14,

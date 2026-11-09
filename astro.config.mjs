@@ -11,4 +11,8 @@ export default defineConfig({
     redirects: {
         '/about': '/#about',
     },
+    // No Astro dev toolbar floating over the page while working on it.
+    devToolbar: {
+        enabled: false,
+    },
 });

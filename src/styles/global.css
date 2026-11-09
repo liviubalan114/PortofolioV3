@@ -50,8 +50,10 @@ html.is-loading {
 .preloader-name {
     margin: 0;
     font-family: "DM Serif Text", serif;
-    font-size: clamp(2.4rem, 7vw, 4.25rem);
+    font-size: clamp(2.1rem, 6vw, 3.75rem);
     line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     white-space: nowrap;
     color: #073b38;
 }
@@ -185,8 +187,10 @@ a:hover {
 
 .nav-brand-name {
     font-family: "DM Serif Text", serif;
-    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    font-size: clamp(1.1rem, 1.7vw, 1.35rem);
     line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     white-space: nowrap;
     color: #073b38;
     transition: color 0.3s ease;
@@ -200,8 +204,8 @@ a:hover {
 /* Phones: the two words stack, so the name fits next to the menu. */
 @media (max-width: 29.99em) {
     .nav-brand-name {
-        font-size: 1.05rem;
-        line-height: 0.95;
+        font-size: 0.95rem;
+        line-height: 1;
     }
 
     .nav-brand-name span {

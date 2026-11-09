@@ -802,16 +802,16 @@ const skillReelRows = [
 		text-align: left;
 	}
 
-	/* The tall top padding is the stretch of water "Who am I" gets dragged
-	   down through (see the anchor pull in homepage-dive.ts). */
+	/* The top padding is the stretch of water the anchor gets dragged down
+	   through (see the anchor pull in homepage-dive.ts). */
 	.dive-section--about {
 		overflow: hidden;
-		padding-top: 28rem;
+		padding-top: 16rem;
 	}
 
 	@media (max-width: 47.99em) {
 		.dive-section--about {
-			padding-top: 13rem;
+			padding-top: 9rem;
 		}
 
 		.about-intro {
@@ -1207,14 +1207,14 @@ const skillReelRows = [
 
 		/* The last photo sits far right: its note stays under it, clear of
 		   the depth meter. */
-		.about-stop .about-snap--note-below .about-note {
+		.about-stop[data-side] .about-snap.about-snap--note-below .about-note {
 			position: static;
 			width: auto;
 			margin: 0.35rem 0 0 0.6rem;
 			font-size: 1.32rem;
 		}
 
-		.about-stop .about-snap--note-below .about-note-arrow {
+		.about-stop[data-side] .about-snap.about-snap--note-below .about-note-arrow {
 			margin-top: -0.7em;
 			transform: scaleY(-1);
 		}

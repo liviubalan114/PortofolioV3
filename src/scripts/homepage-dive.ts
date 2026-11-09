@@ -437,33 +437,41 @@ if (aboutSection) {
                         scrollTrigger: { trigger: stop, start: "top bottom", end: "bottom top", scrub: true },
                     },
                 );
-            // The pink notes are "written" as you scroll, like the string:
-            // the arrow draws itself and the words appear left to right.
+            // The pink notes are "written" when they come into view: the
+            // arrow draws itself, then the words appear left to right. It
+            // always plays to the end, so a note is never left half-written
+            // when you stop scrolling. The list items go one after another.
             stop.querySelectorAll<HTMLElement>(".about-note, .about-list li").forEach(
                 (note) => {
-                    const st = {
-                        trigger: note,
-                        start: "top 88%",
-                        end: "top 58%",
-                        scrub: 0.6,
-                    };
+                    const listIndex = note.matches(".about-list li")
+                        ? Array.from(note.parentElement?.children ?? []).indexOf(note)
+                        : 0;
+                    const write = gsap.timeline({
+                        delay: listIndex * 0.35,
+                        scrollTrigger: {
+                            trigger: note,
+                            start: "top 95%",
+                            toggleActions: "play none none none",
+                        },
+                    });
                     const arrowPaths = note.querySelectorAll(
                         ".about-note-arrow path, .about-list-arrow path",
                     );
                     if (arrowPaths.length)
-                        gsap.fromTo(
+                        write.fromTo(
                             arrowPaths,
                             { drawSVG: "0%" },
-                            { drawSVG: "100%", ease: "none", stagger: 0.2, scrollTrigger: st },
+                            { drawSVG: "100%", duration: 0.35, ease: "power1.inOut", stagger: 0.15 },
                         );
-                    gsap.fromTo(
+                    write.fromTo(
                         note.querySelector(".about-note-text") ?? note,
                         { clipPath: "inset(-0.4em 100% -0.4em -0.4em)" },
                         {
                             clipPath: "inset(-0.4em -0.4em -0.4em -0.4em)",
-                            ease: "none",
-                            scrollTrigger: st,
+                            duration: 0.7,
+                            ease: "power1.inOut",
                         },
+                        arrowPaths.length ? "-=0.1" : 0,
                     );
                 },
             );

@@ -556,6 +556,24 @@ const tags = project.data.tags ?? [];
         }
     }
 
+    /* Phones: the tags wrap and stay inside the screen instead of running
+       off one side. */
+    @media (max-width: 47.99em) {
+        .project-card-wrap[data-side] .project-tags {
+            position: relative;
+            top: auto;
+            left: 0;
+            right: 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.9rem 0.5rem;
+        }
+
+        .project-tag-inner {
+            font-size: 0.62rem;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .project-tag-inner {
             animation: none;

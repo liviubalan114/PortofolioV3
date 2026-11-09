@@ -13,6 +13,7 @@ import textileProject from "../assets/about/textile-project.jpg";
 import graduation from "../assets/about/graduation.jpg";
 import pencil from "../assets/about/pencil.png";
 import laptop from "../assets/about/laptop.png";
+import plane from "../assets/about/plane.png";
 
 // Hero collage: me as a (greyscale) captain on a greyscale ship. They're
 // layered in an SVG so the name can sit behind me and be painted on the
@@ -235,12 +236,12 @@ const skillReelRows = [
 							</div>
 						</div>
 						<figure class="about-photo about-snap" data-tilt="4" style="--tilt:4deg">
-							<span class="about-snap-pic"><Image
+							<span class="about-snap-frame"><span class="about-snap-back" aria-hidden="true"></span><span class="about-snap-pic"><Image
 								src={textileProject}
 								alt="Me sitting on a sofa covered in my own teal and mint printed textiles"
 								widths={[420, 840]}
 								sizes="20rem"
-							/></span>
+							/></span></span>
 							<figcaption class="about-note">
 								<svg class="about-note-arrow" viewBox="0 0 80 60" aria-hidden="true"
 								><path d={noteArrow}></path><path d={noteArrowHead}></path></svg
@@ -253,16 +254,13 @@ const skillReelRows = [
 
 					<div class="about-stop" data-side="right">
 						<div class="about-stop-card">
-							<span class="about-doodle-wrap"><svg
-								class="about-doodle"
-								viewBox="0 0 100 100"
-								aria-hidden="true"
-							>
-								<path d="M16,22 H84 V66 H16 Z"></path>
-								<path d="M6,76 H94 L88,86 H12 Z"></path>
-								<path d="M44,36 L44,54 L49,49 L54,58 L58,56 L53,47 L60,46 Z"
-								></path>
-							</svg></span>
+							<span class="about-doodle-wrap about-corner about-corner--tl"><Image
+								class="about-corner-pic about-corner-pic--plane"
+								src={plane}
+								alt=""
+								widths={[350, 700]}
+								sizes="11rem"
+							/></span>
 							<div class="about-stop-text">
 								<p class="about-stop-meta">
 									Belgium
@@ -276,12 +274,12 @@ const skillReelRows = [
 							</div>
 						</div>
 						<figure class="about-photo about-snap about-snap--tall" data-tilt="-3" style="--tilt:-3deg">
-							<span class="about-snap-pic"><Image
+							<span class="about-snap-frame"><span class="about-snap-back" aria-hidden="true"></span><span class="about-snap-pic"><Image
 								src={graduation}
 								alt="Me on my graduation day, holding my graduation cap"
 								widths={[320, 640]}
 								sizes="15rem"
-							/></span>
+							/></span></span>
 							<figcaption class="about-note">
 								<svg class="about-note-arrow" viewBox="0 0 80 60" aria-hidden="true"
 								><path d={noteArrow}></path><path d={noteArrowHead}></path></svg
@@ -807,6 +805,16 @@ const skillReelRows = [
 		padding-top: 28rem;
 	}
 
+	@media (max-width: 47.99em) {
+		.dive-section--about {
+			padding-top: 13rem;
+		}
+
+		.about-intro {
+			margin-bottom: 5rem !important;
+		}
+	}
+
 	.dive-section--about .section-kicker.about-kicker {
 		position: relative;
 		z-index: 2;
@@ -994,6 +1002,28 @@ const skillReelRows = [
 			translate: 0 -0.45rem;
 			rotate: 1.2deg;
 		}
+	}
+
+	/* Like the project covers: a darker card tilted behind each photo. */
+	.about-snap-frame {
+		position: relative;
+		display: block;
+		isolation: isolate;
+	}
+
+	.about-snap-back {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: 1rem;
+		background: linear-gradient(160deg, #0d5552, #052625);
+		border: 0.0625rem solid rgba(124, 245, 223, 0.3);
+		box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
+		transform: translate(-1rem, 1rem) rotate(-5deg);
+	}
+
+	.about-stop[data-side="right"] .about-snap-back {
+		transform: translate(1rem, 1rem) rotate(5deg);
 	}
 
 	.about-snap-pic {
@@ -1348,6 +1378,10 @@ const skillReelRows = [
 		.about-doodle-wrap :global(.about-corner-pic--laptop) {
 			width: 7.5rem !important;
 		}
+
+		.about-doodle-wrap :global(.about-corner-pic--plane) {
+			width: 8.5rem !important;
+		}
 	}
 
 	@media (min-width: 48em) {
@@ -1365,6 +1399,22 @@ const skillReelRows = [
 	.about-doodle-wrap :global(.about-corner-pic--pencil) {
 		width: 11rem;
 		animation: about-pencil-turn 5s ease-in-out infinite alternate;
+	}
+
+	.about-doodle-wrap :global(.about-corner-pic--plane) {
+		width: 11rem;
+		animation: about-plane-fly 5s ease-in-out infinite alternate;
+	}
+
+	@keyframes about-plane-fly {
+		from {
+			rotate: -4deg;
+			translate: -54% -46%;
+		}
+		to {
+			rotate: 2deg;
+			translate: -46% -56%;
+		}
 	}
 
 	.about-doodle-wrap :global(.about-corner-pic--laptop) {
@@ -1539,10 +1589,10 @@ const skillReelRows = [
 	/* The hook line sits behind every layer of the hero. */
 	.hero-hook {
 		position: absolute;
-		top: 45%;
+		top: 43%;
 		left: 50%;
 		transform: translate(-50%, -50%);
-		width: 19rem;
+		width: 16rem;
 		margin: 0;
 		z-index: 0;
 		pointer-events: none;

@@ -414,17 +414,36 @@ if (aboutSection) {
                         scrollTrigger: { trigger: stop, start: "top bottom", end: "bottom top", scrub: true },
                     },
                 );
-            // The pink notes' arrows scribble themselves in after the photo.
-            const scribbles = stop.querySelectorAll(
-                ".about-note-arrow path, .about-list-arrow path",
+            // The pink notes are "written" as you scroll, like the string:
+            // the arrow draws itself and the words appear left to right.
+            stop.querySelectorAll<HTMLElement>(".about-note, .about-list li").forEach(
+                (note) => {
+                    const st = {
+                        trigger: note,
+                        start: "top 88%",
+                        end: "top 58%",
+                        scrub: 0.6,
+                    };
+                    const arrowPaths = note.querySelectorAll(
+                        ".about-note-arrow path, .about-list-arrow path",
+                    );
+                    if (arrowPaths.length)
+                        gsap.fromTo(
+                            arrowPaths,
+                            { drawSVG: "0%" },
+                            { drawSVG: "100%", ease: "none", stagger: 0.2, scrollTrigger: st },
+                        );
+                    gsap.fromTo(
+                        note.querySelector(".about-note-text") ?? note,
+                        { clipPath: "inset(-0.4em 100% -0.4em -0.4em)" },
+                        {
+                            clipPath: "inset(-0.4em -0.4em -0.4em -0.4em)",
+                            ease: "none",
+                            scrollTrigger: st,
+                        },
+                    );
+                },
             );
-            if (scribbles.length)
-                tl.fromTo(
-                    scribbles,
-                    { drawSVG: "0%" },
-                    { drawSVG: "100%", duration: 0.4, ease: "power2.inOut", stagger: 0.12 },
-                    1.1,
-                );
             if (markLine)
                 tl.fromTo(
                     markLine,

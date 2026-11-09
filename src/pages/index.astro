@@ -1121,6 +1121,46 @@ const skillReelRows = [
 		overflow: visible;
 	}
 
+	/* Wide screens: the note sits beside the photo, in the empty side of
+	   the page -- right of a photo on the right, left of a photo on the
+	   left. Narrower screens keep it under the photo, clear of the depth
+	   meter. */
+	@media (min-width: 90em) {
+		.about-snap:not(.about-snap--tall) {
+			width: 17rem;
+		}
+
+		.about-snap .about-note {
+			position: absolute;
+			top: 12%;
+			width: 14rem;
+			margin: 0;
+			font-size: 1.35rem;
+			white-space: normal;
+		}
+
+		.about-stop[data-side="left"] .about-snap .about-note {
+			left: calc(100% + 0.5rem);
+		}
+
+		.about-stop[data-side="right"] .about-snap .about-note {
+			right: calc(100% + 0.5rem);
+			flex-direction: row-reverse;
+			text-align: right;
+		}
+
+		/* The arrow points down and in, at the photo. */
+		.about-stop[data-side="left"] .about-snap .about-note-arrow {
+			margin-top: 0.4em;
+			transform: none;
+		}
+
+		.about-stop[data-side="right"] .about-snap .about-note-arrow {
+			margin-top: 0.4em;
+			transform: scaleX(-1);
+		}
+	}
+
 	/* Phones: the list sits below the text, not tucked under it. */
 	.about-stop .about-list {
 		margin: 1.75rem 0 0 1.5rem;

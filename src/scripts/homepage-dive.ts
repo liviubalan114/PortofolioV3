@@ -27,24 +27,45 @@ function onSiteRevealed(callback: () => void) {
 if (!prefersReducedMotion) {
     const heroTl = gsap.timeline({ paused: true });
     heroTl
-        .from(".dive-section--home .section-kicker", {
-            opacity: 0,
-            y: 16,
-            duration: 0.7,
-            ease: "power3.out",
-        }, 0)
         .from(".dive-section--home .dive-title", {
             opacity: 0,
             y: 24,
             duration: 0.8,
             ease: "power3.out",
         }, 0.1)
-        .from(".dive-section--home .dive-sub", {
+        // The ship (with me on it) rises out of the water...
+        .from(".hero-collage-svg", {
+            yPercent: 14,
             opacity: 0,
-            y: 20,
-            duration: 0.7,
+            duration: 1.3,
             ease: "power3.out",
-        }, 0.25)
+        }, 0.15)
+        // ...then the name appears, behind me and on the hull at once.
+        .from(".hero-name-layer", {
+            opacity: 0,
+            duration: 0.8,
+            ease: "power2.out",
+        }, 0.75)
+        // The blue note scribbles itself in, and the pink star.
+        .fromTo(
+            ".hero-note-arrow path",
+            { drawSVG: "0%" },
+            { drawSVG: "100%", duration: 0.45, ease: "power2.inOut", stagger: 0.2 },
+            1.1,
+        )
+        .from(".hero-note-text", {
+            opacity: 0,
+            y: 8,
+            rotation: -4,
+            duration: 0.5,
+            ease: "back.out(2)",
+        }, 1.2)
+        .fromTo(
+            ".hero-star path",
+            { drawSVG: "0%" },
+            { drawSVG: "100%", duration: 0.6, ease: "power2.out" },
+            1.35,
+        )
         .fromTo(
             ".hero-hook-path",
             { drawSVG: "0%" },

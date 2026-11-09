@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { getCollection } from "astro:content";
@@ -11,6 +11,14 @@ import { softwareRowA, softwareRowB, skills } from "../data/skills";
 // Photos for the About stops, each with a pink handwritten note.
 import textileProject from "../assets/about/textile-project.jpg";
 import graduation from "../assets/about/graduation.jpg";
+
+// Hero collage: me as a (greyscale) captain on a greyscale ship. They're
+// layered in an SVG so the name can sit behind me and be painted on the
+// hull, so they get one optimized size each instead of a srcset.
+import heroCaptainSrc from "../assets/hero/captain.png";
+import heroShipSrc from "../assets/hero/ship.png";
+const heroCaptain = await getImage({ src: heroCaptainSrc, width: 1300, format: "webp", quality: 78 });
+const heroShip = await getImage({ src: heroShipSrc, width: 1900, format: "webp", quality: 82 });
 
 // A small hand-drawn arrow, used by the notes next to the name and photos.
 const noteArrow = "M74,10 C52,6 26,14 12,46";
@@ -74,26 +82,60 @@ const skillReelRows = [
 		</nav>
 
 		<section id="home" class="dive-section dive-section--home">
+			<div class="hero-hook" aria-hidden="true">
+				<svg
+					class="hero-hook-svg"
+					viewBox="20 45 520 450"
+					fill="none"
+				>
+					<path
+						class="hero-hook-path"
+						d="M493.79,487.79s-30.56-25.19-60.48-26.83c-29.91-1.64-42.07-1.4-50.48,5.38s-39.96,25.71-82.96,9.35c-43-16.36-70.81-48.03-114.98-55.68-44.17-7.65-153.73-32.86-154.19-67.26s72.06-68.34,74.39-68.81c2.32-.46,120.63-80.38,126.89-106.23,6.27-25.85,143.37-104.98,196.65-119.09,53.28-14.1,104.71,22.94,99.79,76.43,0,0-3.47.29-3.7,3.5-.23,3.21,1.91,4.89,3.66,4.73s3.82-1.53,3.89-3.89c.05-1.59-.85-3.26-2.44-3.91-.11-.05-1.85-.72-3.41.25-1.81,1.13-2.4,3.86-1.2,5.59.96,1.37,2.65,1.55,2.95,1.57,0,0,2.82,41.08-5.21,46.98-6.89,3.86-12.21-1.25-12.73-4.17-.52-2.92-1.62-5.63,1.36-11.25l2.16-4.32.12,10.62c-1.12-.99-2.25-1.99-3.37-2.98"
+					></path>
+				</svg>
+			</div>
 			<div class="dive-copy">
-				<div class="hero-hook" aria-hidden="true">
-					<svg
-						class="hero-hook-svg"
-						viewBox="20 45 520 450"
-						fill="none"
+				<h1 class="dive-title">
+					<span class="hero-sr">Balan Liviu, UX &amp; visual designer. </span>Prepare for a deep dive.
+				</h1>
+			</div>
+
+			<!-- Back to front: hook line, name, me, ship, the name painted
+			     on the hull (masked to the ship), then the wave. -->
+			<div class="hero-collage">
+				<svg class="hero-collage-svg" viewBox="0 0 1000 760" aria-hidden="true">
+					<defs>
+						<mask
+							id="hero-hull"
+							maskUnits="userSpaceOnUse"
+							x="-100"
+							y="0"
+							width="1200"
+							height="800"
+							style="mask-type: alpha"
+						>
+							<image href={heroShip.src} x="0" y="302.7" width="1000" height="457.3"></image>
+						</mask>
+					</defs>
+					<g class="hero-name-layer">
+						<text class="hero-name" x="-10" y="655" transform="rotate(-7 500 380)">Liviu</text>
+					</g>
+					<image class="hero-me" href={heroCaptain.src} x="250" y="20" width="640" height="573.4"></image>
+					<image class="hero-ship" href={heroShip.src} x="0" y="302.7" width="1000" height="457.3"></image>
+					<g class="hero-name-layer hero-name-paint" mask="url(#hero-hull)">
+						<text class="hero-name" x="-10" y="655" transform="rotate(-7 500 380)">Liviu</text>
+					</g>
+					<g class="hero-star" transform="translate(840 90)">
+						<path d="M0,-34 L0,34 M-30,-17 L30,17 M-30,17 L30,-17"></path>
+					</g>
+				</svg>
+				<p class="hero-note">
+					<span class="hero-note-text">UX &amp; visual designer</span><svg
+						class="hero-note-arrow"
+						viewBox="0 0 80 60"
+						aria-hidden="true"
+						><path d="M4,40 C24,18 48,14 72,22"></path><path d="M62,12 L73,22 L61,30"></path></svg
 					>
-						<path
-							class="hero-hook-path"
-							d="M493.79,487.79s-30.56-25.19-60.48-26.83c-29.91-1.64-42.07-1.4-50.48,5.38s-39.96,25.71-82.96,9.35c-43-16.36-70.81-48.03-114.98-55.68-44.17-7.65-153.73-32.86-154.19-67.26s72.06-68.34,74.39-68.81c2.32-.46,120.63-80.38,126.89-106.23,6.27-25.85,143.37-104.98,196.65-119.09,53.28-14.1,104.71,22.94,99.79,76.43,0,0-3.47.29-3.7,3.5-.23,3.21,1.91,4.89,3.66,4.73s3.82-1.53,3.89-3.89c.05-1.59-.85-3.26-2.44-3.91-.11-.05-1.85-.72-3.41.25-1.81,1.13-2.4,3.86-1.2,5.59.96,1.37,2.65,1.55,2.95,1.57,0,0,2.82,41.08-5.21,46.98-6.89,3.86-12.21-1.25-12.73-4.17-.52-2.92-1.62-5.63,1.36-11.25l2.16-4.32.12,10.62c-1.12-.99-2.25-1.99-3.37-2.98"
-						></path>
-					</svg>
-				</div>
-				<p class="section-kicker">
-					Balan Liviu · UX/UI &amp; creative dev
-				</p>
-				<h1 class="dive-title">Prepare for a deep dive.</h1>
-				<p class="dive-sub">
-					Scroll down to see who I am, what I've built, and how to
-					reach me.
 				</p>
 			</div>
 			<div class="dive-cue" aria-hidden="true">
@@ -1429,14 +1471,15 @@ const skillReelRows = [
 		}
 	}
 
+	/* The hook line sits behind every layer of the hero. */
 	.hero-hook {
 		position: absolute;
-		top: calc(50% - 3rem);
+		top: 38%;
 		left: 50%;
 		transform: translate(-50%, -50%);
-		width: 32rem;
+		width: 22rem;
 		margin: 0;
-		z-index: -1;
+		z-index: 0;
 		pointer-events: none;
 	}
 
@@ -1457,7 +1500,148 @@ const skillReelRows = [
 
 	@media (min-width: 48em) {
 		.hero-hook {
+			top: calc(50% - 3rem);
 			width: 45rem;
+		}
+	}
+
+	/* --- Hero collage: me as a captain on a ship ------------------------ */
+	.hero-sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	/* Phones: headline up top, the ship at the waterline below it. */
+	.dive-section--home {
+		justify-content: flex-start;
+		padding-top: 7.5rem;
+	}
+
+	.dive-section--home .dive-copy {
+		z-index: 3;
+	}
+
+	.hero-collage {
+		position: absolute;
+		z-index: 1;
+		left: 50%;
+		bottom: 15vh;
+		width: min(96vw, 36rem);
+		transform: translateX(-50%);
+	}
+
+	.hero-collage-svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+		transform-origin: 50% 90%;
+		/* Riding the waves, slowly. */
+		animation: hero-bob 6.5s ease-in-out infinite alternate;
+	}
+
+	@keyframes hero-bob {
+		from {
+			translate: 0 0.3rem;
+			rotate: -0.6deg;
+		}
+		to {
+			translate: 0 -0.35rem;
+			rotate: 0.7deg;
+		}
+	}
+
+	.hero-name {
+		font-family: "DM Serif Text", serif;
+		font-size: 300px;
+		fill: #ff4d8d;
+	}
+
+	/* The copy on the hull looks painted on: the ship shows through it. */
+	.hero-name-paint {
+		mix-blend-mode: multiply;
+	}
+
+	.hero-star path {
+		fill: none;
+		stroke: #ff4d8d;
+		stroke-width: 7;
+		stroke-linecap: round;
+	}
+
+	.hero-note {
+		position: absolute;
+		left: 6%;
+		top: -6%;
+		display: flex;
+		align-items: flex-end;
+		gap: 0.2em;
+		margin: 0;
+		font-family: "Caveat", cursive;
+		font-size: clamp(1.15rem, 1.9vw, 1.9rem);
+		font-weight: 700;
+		line-height: 1;
+		white-space: nowrap;
+		color: #1d8fb0;
+		transform: rotate(-6deg);
+	}
+
+	.hero-note-arrow {
+		width: 2.4em;
+		height: 1.6em;
+		overflow: visible;
+	}
+
+	.hero-note-arrow path {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	/* Desktop: headline on the left, the ship on the right. */
+	@media (min-width: 64em) {
+		/* Headline a little above centre, so the hook line passes beside
+		   it instead of through it. */
+		.dive-section--home {
+			justify-content: flex-start;
+			padding-top: clamp(9rem, 30vh, 17rem);
+		}
+
+		.dive-section--home .dive-copy {
+			align-self: flex-start;
+			max-width: 26rem;
+			margin-left: clamp(1.5rem, 8vw, 8rem);
+			text-align: left;
+		}
+
+		.dive-section--home .dive-title {
+			font-size: clamp(2.6rem, 5vw, 4.6rem);
+			line-height: 1.02;
+		}
+
+		.hero-collage {
+			left: auto;
+			right: clamp(4rem, 13vw, 13rem);
+			bottom: 13vh;
+			width: min(56vw, 58rem);
+			transform: none;
+		}
+
+		.hero-note {
+			left: 8%;
+			top: -3%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-collage-svg {
+			animation: none;
 		}
 	}
 
@@ -1499,7 +1683,8 @@ const skillReelRows = [
 		height: 24vh;
 		min-height: 8.75rem;
 		overflow: hidden;
-		z-index: 1;
+		/* In front of the ship, so the hull dips into the water. */
+		z-index: 2;
 		pointer-events: none;
 	}
 

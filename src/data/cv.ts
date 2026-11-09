@@ -24,7 +24,7 @@ export const cv = {
     // The fun picture in the round porthole. Put the image in
     // src/assets/cv/ and write its file name here, e.g. "fun.jpg".
     // Leave empty ("") to show the placeholder.
-    photo: "",
+    photo: "cv-photo.jpg",
     photoAlt: "Liviu",
 
     // The downloadable PDF, made from this page by `npm run cv:pdf`

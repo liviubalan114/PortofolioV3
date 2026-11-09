@@ -11,6 +11,7 @@ import { softwareRowA, softwareRowB, skills } from "../data/skills";
 // Photos for the About stops, each with a pink handwritten note.
 import textileProject from "../assets/about/textile-project.jpg";
 import graduation from "../assets/about/graduation.jpg";
+import halloween from "../assets/about/halloween.jpg";
 import pencil from "../assets/about/pencil.png";
 import laptop from "../assets/about/laptop.png";
 import plane from "../assets/about/plane.png";
@@ -316,19 +317,32 @@ const skillReelRows = [
 									and 3D in Blender. I'd love a place where I
 									get to work on UX, motion or visual design.
 								</p>
+								<ul class="about-list" aria-label="What I do now">
+									{["UX", "visual design", "motion"].map((item) => (
+										<li>
+											<svg class="about-list-arrow" viewBox="0 0 60 30" aria-hidden="true">
+												<path d="M4,16 C18,12 32,18 50,14"></path>
+												<path d="M42,6 L52,14 L41,22"></path>
+											</svg>
+											{item}
+										</li>
+									))}
+								</ul>
 							</div>
 						</div>
-						<ul class="about-photo about-list" data-tilt="0" aria-label="What I do now">
-							{["UX", "visual design", "motion"].map((item) => (
-								<li>
-									<svg class="about-list-arrow" viewBox="0 0 60 30" aria-hidden="true">
-										<path d="M4,16 C18,12 32,18 50,14"></path>
-										<path d="M42,6 L52,14 L41,22"></path>
-									</svg>
-									{item}
-								</li>
-							))}
-						</ul>
+						<figure class="about-photo about-snap about-snap--tall about-snap--note-below" data-tilt="3" style="--tilt:3deg">
+							<span class="about-snap-frame"><span class="about-snap-back" aria-hidden="true"></span><span class="about-snap-pic"><Image
+								src={halloween}
+								alt="Me dressed up as a vampire, with a red and black cape and fake blood"
+								widths={[320, 640]}
+								sizes="15rem"
+							/></span></span>
+							<figcaption class="about-note">
+								<svg class="about-note-arrow" viewBox="0 0 80 60" aria-hidden="true"
+								><path d={noteArrow}></path><path d={noteArrowHead}></path></svg
+							><span class="about-note-text">my costume for<br />Halloween this year</span>
+							</figcaption>
+						</figure>
 					</div>
 				</div>
 
@@ -1216,11 +1230,34 @@ const skillReelRows = [
 			margin-top: 0.4em;
 			transform: scaleX(-1);
 		}
+
+		/* The last photo sits far right: its note stays under it, clear of
+		   the depth meter. */
+		.about-stop .about-snap--note-below .about-note {
+			position: static;
+			width: auto;
+			margin: 0.35rem 0 0 0.6rem;
+			font-size: 1.55rem;
+		}
+
+		.about-stop .about-snap--note-below .about-note-arrow {
+			margin-top: -0.7em;
+			transform: scaleY(-1);
+		}
 	}
 
-	/* Phones: the list sits below the text, not tucked under it. */
-	.about-stop .about-list {
-		margin: 1.75rem 0 0 1.5rem;
+	/* In the "Now" card, under the text: one scribbled row. */
+	.about-stop-card .about-list {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 0.15rem 1.1rem;
+		margin: 1.1rem 0 0;
+		font-size: clamp(1.6rem, 2.2vw, 2rem);
+		transform: rotate(-2deg);
+	}
+
+	.about-stop-card .about-list li:nth-child(n) {
+		margin-left: 0;
 	}
 
 	/* Phones: no room on the right, so the note sits above the name. */

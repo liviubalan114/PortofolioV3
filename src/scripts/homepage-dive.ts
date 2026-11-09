@@ -402,6 +402,18 @@ if (aboutSection) {
                     duration: 1.3,
                     ease: "elastic.out(1, 0.5)",
                 }, 0.45);
+            // Depth: the photo moves a little slower than the page.
+            const pic = stop.querySelector<HTMLElement>(".about-snap-pic");
+            if (pic)
+                gsap.fromTo(
+                    pic,
+                    { yPercent: 6 },
+                    {
+                        yPercent: -6,
+                        ease: "none",
+                        scrollTrigger: { trigger: stop, start: "top bottom", end: "bottom top", scrub: true },
+                    },
+                );
             // The pink notes' arrows scribble themselves in after the photo.
             const scribbles = stop.querySelectorAll(
                 ".about-note-arrow path, .about-list-arrow path",

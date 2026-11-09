@@ -5,9 +5,9 @@
 // or delete the line.
 
 export const cv = {
-    name: "Balan Liviu Marius",
+    name: "Liviu Balan",
     // The two giant lines at the top; the second one sits on the waterline.
-    bigName: ["Balan", "Liviu"],
+    bigName: ["Liviu", "Balan"],
     headline: "UX & visual designer",
     location: "Based in Belgium · from Romania",
     availability: "Looking for an internship",
@@ -30,7 +30,7 @@ export const cv = {
     // The downloadable PDF, made from this page by `npm run cv:pdf`
     // (run it again after changing anything here). Leave empty ("") to
     // show a "Save as PDF" button instead.
-    pdf: "cv/Balan-Liviu-CV.pdf",
+    pdf: "cv/Liviu-Balan-CV.pdf",
 
     // Public contact details (shown on the website).
     contact: [

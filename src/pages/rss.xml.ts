@@ -12,8 +12,8 @@ export async function GET(context: APIContext) {
     });
 
     return rss({
-        title: 'Balan Liviu Portfolio',
-        description: 'Latest projects and artworks from Balan Liviu, Devine student',
+        title: 'Liviu Balan Portfolio',
+        description: 'Latest projects and artworks from Liviu Balan, Devine student',
         site: context.site ?? 'https://balanliviu.be',
         items: allContent.map((item) => ({
             title: item.data.title,

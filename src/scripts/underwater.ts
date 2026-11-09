@@ -102,6 +102,11 @@ export function createBubbles(
     layer: HTMLElement,
     canSpawnAt: (x: number, y: number) => boolean,
 ) {
+    // The page content sits in its own stacking context (.dive-page is
+    // isolated), which trapped the bubbles under the footer. Living straight
+    // on <body> lets them float over the footer too, still under the nav.
+    if (layer.parentElement !== document.body) document.body.appendChild(layer);
+
     const SPAWN_INTERVAL = 55; // ms between bubbles while the mouse is moving
     const MAX_BUBBLES = 90; // safety cap; higher so a splash burst isn't starved
     let lastSpawn = 0;

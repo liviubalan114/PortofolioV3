@@ -96,13 +96,6 @@ const skillReelRows = [
 					></path>
 				</svg>
 			</div>
-			<!-- Caught on the hook: a tag that keeps swapping words. Same box
-			     as the hook, but in front of the ship so it's never hidden. -->
-			<div class="hero-hook hero-hook--front" aria-hidden="true">
-				<span class="hero-hook-tag" data-words="creative,funny,social,team player"
-					><span class="hero-hook-word">creative</span></span
-				>
-			</div>
 			<div class="dive-copy">
 				<h1 class="hero-name-title">
 					<span class="hero-name-line">Balan</span>
@@ -1560,51 +1553,6 @@ const skillReelRows = [
 		width: 100%;
 		height: auto;
 		overflow: visible;
-	}
-
-	.hero-hook--front {
-		z-index: 3;
-		aspect-ratio: 520 / 450;
-	}
-
-	/* The tag hangs off the bottom of the hook (95.8% / 32.5% of the box)
-	   and swings a little. */
-	.hero-hook-tag {
-		position: absolute;
-		left: 95.8%;
-		top: 32.5%;
-		translate: -86% 0.15rem;
-		transform-origin: 86% 0;
-		animation: hero-tag-swing 2.8s ease-in-out infinite alternate;
-	}
-
-	@keyframes hero-tag-swing {
-		from {
-			rotate: -7deg;
-		}
-		to {
-			rotate: 5deg;
-		}
-	}
-
-	.hero-hook-word {
-		display: inline-block;
-		padding: 0.1em 0.65em 0.2em;
-		font-family: "Caveat", cursive;
-		font-size: clamp(1.15rem, 1.6vw, 1.55rem);
-		font-weight: 700;
-		line-height: 1;
-		white-space: nowrap;
-		color: #fff;
-		background: #ff4d8d;
-		border-radius: 999px;
-		box-shadow: 0 0.3rem 0.8rem rgba(238, 42, 123, 0.3);
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.hero-hook-tag {
-			animation: none;
-		}
 	}
 
 	.hero-hook-path {

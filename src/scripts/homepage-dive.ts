@@ -80,15 +80,7 @@ if (!prefersReducedMotion) {
             { drawSVG: "0%" },
             { drawSVG: "100%", duration: 1.8, ease: "power2.inOut" },
             0.2,
-        )
-        // ...and once the hook is down, a word gets caught on it.
-        .from(".hero-hook-word", {
-            scale: 0,
-            transformOrigin: "85% 0%",
-            duration: 0.5,
-            ease: "back.out(2.5)",
-        }, 1.9)
-        .call(startHookWords, [], 3.4);
+        );
     onSiteRevealed(() => heroTl.play());
 
     gsap.to(".dive-cue i", {
@@ -98,27 +90,6 @@ if (!prefersReducedMotion) {
         duration: 1.1,
         ease: "sine.inOut",
     });
-}
-
-// The words on the hook take turns: the tag pops off and comes back with
-// the next one.
-function startHookWords() {
-    const word = document.querySelector<HTMLElement>(".hero-hook-word");
-    const words = word?.parentElement?.dataset.words?.split(",") ?? [];
-    if (!word || words.length < 2) return;
-    let i = 0;
-    window.setInterval(() => {
-        gsap.to(word, {
-            scale: 0,
-            duration: 0.22,
-            ease: "back.in(2)",
-            onComplete: () => {
-                i = (i + 1) % words.length;
-                word.textContent = words[i];
-                gsap.to(word, { scale: 1, duration: 0.45, ease: "back.out(2.5)" });
-            },
-        });
-    }, 2200);
 }
 
 // --- Trails: one long line through a set of anchor points, drawn on scroll -

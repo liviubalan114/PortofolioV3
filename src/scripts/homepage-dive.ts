@@ -162,11 +162,11 @@ function setupTrail(
     });
 }
 
-// --- "Who am I" anchor drop (scroll-scrubbed) ------------------------------
-// The title rides an anchor that hangs on a chain from the waterline. Once
-// it reaches ~35% down the screen it holds there while you scroll (sinking
-// through the water at your pace, swaying a little), then lands on the
-// hello with a small thud as the chain goes slack.
+// --- Anchor drop with the hello (scroll-scrubbed) --------------------------
+// The anchor hangs on a chain from the waterline. Once it reaches ~35% down
+// the screen it holds there while you scroll (sinking through the water at
+// your pace, swaying a little), then lands with a small thud as the chain
+// goes slack -- and that's the moment "Hi, I'm Liviu." pops in beside it.
 function setupAnchorDrop(section: HTMLElement) {
     const intro = section.querySelector<HTMLElement>(".about-intro");
     const unit = intro?.querySelector<HTMLElement>(".about-drop");
@@ -255,7 +255,7 @@ function setupAnchorDrop(section: HTMLElement) {
     })
         .fromTo(unit, { y: () => -geo.sink }, { y: 0, ease: "none", duration: 1 }, 0)
         .to(unit, {
-            keyframes: { rotation: [0, 3, -3, 2, -1, 0], easeEach: "sine.inOut" },
+            keyframes: { rotation: [0, 1.5, -1.5, 1, -0.5, 0], easeEach: "sine.inOut" },
             ease: "none",
             duration: 1,
         }, 0);
@@ -320,10 +320,25 @@ if (aboutSection) {
         const underline = aboutSection.querySelector(".about-underline path");
 
         const helloTl = gsap.timeline({
-            scrollTrigger: { trigger: hello, start: "top 62%", toggleActions: "play none none none" },
+            // Plays when the anchor lands: same spot the drop ends
+            // (the intro's top at 35% of the screen).
+            scrollTrigger: {
+                trigger: aboutSection.querySelector(".about-intro") ?? hello,
+                start: "top 35%",
+                toggleActions: "play none none none",
+            },
         });
+        // A small pop as it appears, then the line slides up out of its mask.
+        if (hello)
+            helloTl.from(hello, {
+                scale: 0.9,
+                opacity: 0,
+                transformOrigin: "0% 60%",
+                duration: 0.55,
+                ease: "back.out(2.2)",
+            }, 0);
         if (helloLine)
-            helloTl.from(helloLine, { yPercent: 110, duration: 0.9, ease: "power4.out" }, 0);
+            helloTl.from(helloLine, { yPercent: 110, duration: 0.8, ease: "power4.out" }, 0);
         if (face)
             helloTl.from(face, {
                 scale: 0,

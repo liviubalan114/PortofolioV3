@@ -174,34 +174,33 @@ const skillReelRows = [
 							<path d="M57,55 L53,48 L47,55"></path>
 						</svg>
 					</span>
-				</div>
-
-				<h2 class="about-hello">
-					<span class="about-line">
-						<span class="about-line-inner">
-							Hi, I'm
-							<span class="about-name"
-								>Liviu.<span class="about-name-note"
-									><svg
-										class="about-name-arrow"
-										viewBox="0 0 80 60"
-										aria-hidden="true"
-										><path d="M74,10 C52,6 26,14 12,46"></path><path
-											d="M5,34 L12,46 L24,40"
-										></path></svg
-									><span class="about-name-text"
-										>pronounced "leave-you"<br />(which I'd never do)</span
+					<h2 class="about-hello">
+						<span class="about-line">
+							<span class="about-line-inner">
+								Hi, I'm
+								<span class="about-name"
+									>Liviu.<span class="about-name-note"
+										><svg
+											class="about-name-arrow"
+											viewBox="0 0 80 60"
+											aria-hidden="true"
+											><path d="M74,10 C52,6 26,14 12,46"></path><path
+												d="M5,34 L12,46 L24,40"
+											></path></svg
+										><span class="about-name-text"
+											>pronounced "leave-you"<br />(which I'd never do)</span
+										></span
 									></span
-								></span
-							>
+								>
+							</span>
 						</span>
-					</span>
-					<span class="about-line about-line--sub">
-						<span class="about-line-inner">
-							How I got here, in three stops.
+						<span class="about-line about-line--sub">
+							<span class="about-line-inner">
+								How I got here, in three stops.
+							</span>
 						</span>
-					</span>
-				</h2>
+					</h2>
+				</div>
 				</div>
 
 				<div class="about-journey">
@@ -802,16 +801,16 @@ const skillReelRows = [
 		text-align: left;
 	}
 
-	/* The top padding is the stretch of water the anchor gets dragged down
-	   through (see the anchor pull in homepage-dive.ts). */
+	/* The top padding is the stretch of water the anchor falls through
+	   before the hello pops in (see the anchor pull in homepage-dive.ts). */
 	.dive-section--about {
 		overflow: hidden;
-		padding-top: 8rem;
+		padding-top: 16rem;
 	}
 
 	@media (max-width: 47.99em) {
 		.dive-section--about {
-			padding-top: 6rem;
+			padding-top: 9rem;
 		}
 
 		.about-intro {
@@ -819,8 +818,8 @@ const skillReelRows = [
 		}
 	}
 
-	/* --- Anchor drop: "Who am I" rides an anchor down a chain from the
-	   waterline and lands on the hello (see homepage-dive.ts). ---------- */
+	/* --- Anchor drop: the hello rides an anchor down a chain from the
+	   waterline and lands in place (see homepage-dive.ts). -------------- */
 	.about-intro {
 		position: relative;
 		margin-bottom: 8rem;
@@ -844,20 +843,23 @@ const skillReelRows = [
 		stroke-dasharray: 0.1 7;
 	}
 
+	/* The anchor falls (the hello hidden beside it) and, the moment it
+	   lands, "Hi, I'm Liviu." pops in next to it. */
 	.about-drop {
 		position: relative;
 		z-index: 2;
 		display: flex;
-		align-items: flex-end;
+		align-items: flex-start;
 		gap: clamp(0.75rem, 2vw, 1.25rem);
 		width: fit-content;
-		margin-bottom: 3rem;
+		margin-bottom: 0;
 	}
 
 	.about-anchor {
 		display: block;
 		flex-shrink: 0;
 		width: clamp(2.5rem, 5vw, 4rem);
+		margin-top: 0.4em;
 	}
 
 	.about-anchor svg {

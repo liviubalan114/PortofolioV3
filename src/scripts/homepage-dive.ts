@@ -315,6 +315,24 @@ if (aboutSection) {
             }, 0.35);
         if (helloSub)
             helloTl.from(helloSub, { y: 30, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.4);
+        // The pink note: the arrow scribbles itself, then the words pop in.
+        const noteArrow = aboutSection.querySelectorAll(".about-name-arrow path");
+        const noteText = aboutSection.querySelector(".about-name-text");
+        if (noteArrow.length)
+            helloTl.fromTo(
+                noteArrow,
+                { drawSVG: "0%" },
+                { drawSVG: "100%", duration: 0.45, ease: "power2.inOut", stagger: 0.25 },
+                0.9,
+            );
+        if (noteText)
+            helloTl.from(noteText, {
+                opacity: 0,
+                y: 8,
+                rotation: -4,
+                duration: 0.5,
+                ease: "back.out(2)",
+            }, 1.3);
         if (underline)
             helloTl.fromTo(
                 underline,

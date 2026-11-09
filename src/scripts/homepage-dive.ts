@@ -276,8 +276,10 @@ if (aboutSection) {
     const stops = Array.from(
         aboutSection.querySelectorAll<HTMLElement>(".about-stop"),
     );
-    // The string runs from the hello down through each stop's doodle and
-    // off toward the bottom of the section.
+    // The string runs from the hello down through each stop's corner
+    // picture, then (on wider screens) trails off below the last card. On
+    // phones the last photo and its note sit under the card, so it stops
+    // at the laptop there.
     if (journey && trailSvg && trailPathEl) {
         setupTrail(
             journey,
@@ -296,7 +298,10 @@ if (aboutSection) {
                         y: o.y + doodle.offsetHeight / 2,
                     };
                 });
-                return [{ x: w * 0.08, y: -90 }, ...anchors, { x: w * 0.5, y: h + 110 }];
+                const tail = window.matchMedia("(min-width: 48em)").matches
+                    ? [{ x: w * 0.42, y: h + 70 }]
+                    : [];
+                return [{ x: w * 0.08, y: -90 }, ...anchors, ...tail];
             },
             "top 75%",
             "bottom 55%",

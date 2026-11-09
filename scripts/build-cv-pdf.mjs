@@ -44,6 +44,17 @@ try {
             waitUntil: "networkidle",
         });
         await page.evaluate(() => document.fonts.ready);
+        // Lazy images (my photo) have to be loaded before printing, or the
+        // page lays out differently while they come in.
+        await page.evaluate(() =>
+            Promise.all(
+                [...document.images].map((img) => {
+                    img.loading = "eager";
+                    return img.complete ? null : img.decode().catch(() => null);
+                }),
+            ),
+        );
+        await page.waitForTimeout(300);
         const print = (scale) =>
             page.pdf({
                 format: "A4",

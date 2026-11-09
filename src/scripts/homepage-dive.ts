@@ -46,6 +46,14 @@ if (!prefersReducedMotion) {
             duration: 1.3,
             ease: "power3.out",
         }, 0.15)
+        // The circles behind me pop in...
+        .from(".hero-blob", {
+            scale: 0,
+            transformOrigin: "50% 50%",
+            duration: 0.9,
+            ease: "back.out(1.6)",
+            stagger: 0.12,
+        }, 0.45)
         // The blue note scribbles itself in, and the pink star.
         .fromTo(
             ".hero-note-arrow path",
@@ -370,6 +378,8 @@ if (aboutSection) {
             const textBits = stop.querySelectorAll(
                 ".about-stop-meta, .about-stop-title, .about-stop-body",
             );
+            // (the wrapper, so GSAP doesn't fight the image's CSS rotation)
+            const cornerPic = stop.querySelector(".about-corner-pic")?.parentElement;
             const chips = stop.querySelectorAll(".about-chips li");
             const photo = stop.querySelector<HTMLElement>(".about-photo");
             const markLine = stop.querySelector(".about-mark-line path");
@@ -393,6 +403,14 @@ if (aboutSection) {
                     { drawSVG: "100%", duration: 0.7, ease: "power2.inOut", stagger: 0.12 },
                     0.3,
                 );
+            // The pencil / laptop pops into its corner.
+            if (cornerPic)
+                tl.from(cornerPic, {
+                    scale: 0.3,
+                    opacity: 0,
+                    duration: 0.7,
+                    ease: "back.out(2)",
+                }, 0.3);
             if (textBits.length)
                 tl.from(textBits, {
                     y: 18,

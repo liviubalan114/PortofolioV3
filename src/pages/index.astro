@@ -11,6 +11,8 @@ import { softwareRowA, softwareRowB, skills } from "../data/skills";
 // Photos for the About stops, each with a pink handwritten note.
 import textileProject from "../assets/about/textile-project.jpg";
 import graduation from "../assets/about/graduation.jpg";
+import pencil from "../assets/about/pencil.png";
+import laptop from "../assets/about/laptop.png";
 
 // Hero collage: me as a (greyscale) captain on a greyscale ship. They're
 // layered in an SVG so the name can sit behind me and be painted on the
@@ -99,13 +101,16 @@ const skillReelRows = [
 				<p class="hero-tagline">Prepare for a deep dive.</p>
 			</div>
 
-			<!-- Back to front: hook line, me, the ship, then the wave in front
-			     of the hull. -->
+			<!-- Back to front: hook line, circles, me, the ship, then the wave
+			     in front of the hull. -->
 			<div class="hero-collage">
 				<svg class="hero-collage-svg" viewBox="0 0 1000 760" aria-hidden="true">
+					<circle class="hero-blob hero-blob--mint" cx="490" cy="275" r="240"></circle>
+					<circle class="hero-blob hero-blob--teal" cx="752" cy="140" r="92"></circle>
+					<circle class="hero-blob hero-blob--cyan" cx="215" cy="395" r="58"></circle>
 					<image class="hero-me" href={heroCaptain.src} x="170" y="20" width="640" height="573.4"></image>
 					<image class="hero-ship" href={heroShip.src} x="0" y="302.7" width="1000" height="457.3"></image>
-					<g class="hero-star" transform="translate(880 175)">
+					<g class="hero-star" transform="translate(60 105)">
 						<path d="M0,-34 L0,34 M-30,-17 L30,17 M-30,17 L30,-17"></path>
 					</g>
 				</svg>
@@ -114,7 +119,7 @@ const skillReelRows = [
 						class="hero-note-arrow"
 						viewBox="0 0 80 60"
 						aria-hidden="true"
-						><path d="M4,40 C24,18 48,14 72,22"></path><path d="M62,12 L73,22 L61,30"></path></svg
+						><path d="M4,10 C34,4 58,20 66,50"></path><path d="M54,43 L66,52 L71,37"></path></svg
 					>
 				</p>
 			</div>
@@ -195,19 +200,13 @@ const skillReelRows = [
 
 					<div class="about-stop" data-side="left">
 						<div class="about-stop-card">
-							<span class="about-doodle-wrap"><svg
-								class="about-doodle"
-								viewBox="0 0 100 100"
-								aria-hidden="true"
-							>
-								<path
-									d="M58,12 C28,12 8,33 8,57 C8,80 27,91 43,89 C53,88 54,79 50,73 C45,66 51,59 60,61 C73,64 92,64 92,44 C92,25 78,12 58,12 Z"
-								></path>
-								<circle cx="30" cy="42" r="6"></circle>
-								<circle cx="48" cy="28" r="6"></circle>
-								<circle cx="70" cy="32" r="6"></circle>
-								<path d="M62,86 L90,58"></path>
-							</svg></span>
+							<span class="about-doodle-wrap about-corner about-corner--tl"><Image
+								class="about-corner-pic about-corner-pic--pencil"
+								src={pencil}
+								alt=""
+								widths={[350, 700]}
+								sizes="9rem"
+							/></span>
 							<div class="about-stop-text">
 								<p class="about-stop-meta">
 									Romania
@@ -283,18 +282,13 @@ const skillReelRows = [
 
 					<div class="about-stop" data-side="left">
 						<div class="about-stop-card">
-							<span class="about-doodle-wrap"><svg
-								class="about-doodle"
-								viewBox="0 0 100 100"
-								aria-hidden="true"
-							>
-								<path
-									d="M46,14 C49,40 58,49 84,52 C58,55 49,64 46,90 C43,64 34,55 8,52 C34,49 43,40 46,14 Z"
-								></path>
-								<path
-									d="M80,8 C81,15 84,18 91,19 C84,20 81,23 80,30 C79,23 76,20 69,19 C76,18 79,15 80,8 Z"
-								></path>
-							</svg></span>
+							<span class="about-doodle-wrap about-corner about-corner--tr"><Image
+								class="about-corner-pic about-corner-pic--laptop"
+								src={laptop}
+								alt=""
+								widths={[300, 600]}
+								sizes="8rem"
+							/></span>
 							<div class="about-stop-text">
 								<p class="about-stop-meta">
 									Now
@@ -1065,7 +1059,8 @@ const skillReelRows = [
 	@media (prefers-reduced-motion: reduce) {
 		.about-snap,
 		.about-snap-pic::after,
-		.about-list li {
+		.about-list li,
+		.about-doodle-wrap :global(.about-corner-pic) {
 			animation: none;
 		}
 	}
@@ -1305,6 +1300,86 @@ const skillReelRows = [
 		width: 100%;
 		height: 100%;
 		overflow: visible;
+	}
+
+	/* Real objects in two of the corners: a pencil turning slowly (school,
+	   where I drew for eight years) and a laptop (now). */
+	.about-doodle-wrap :global(.about-corner-pic) {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		max-width: none;
+		height: auto;
+		translate: -50% -50%;
+		filter: drop-shadow(0 0.7rem 0.9rem rgba(0, 0, 0, 0.35));
+		pointer-events: none;
+	}
+
+	/* They hang off a corner of the card instead of sitting in it. */
+	.about-doodle-wrap.about-corner {
+		position: absolute;
+		z-index: 2;
+		top: -2.6rem;
+		right: -0.5rem;
+		width: 5.5rem;
+		height: 5.5rem;
+	}
+
+	@media (max-width: 47.99em) {
+		.about-doodle-wrap.about-corner {
+			top: -3.4rem;
+			right: 0;
+		}
+
+		.about-doodle-wrap :global(.about-corner-pic--pencil) {
+			width: 8rem !important;
+		}
+
+		.about-doodle-wrap :global(.about-corner-pic--laptop) {
+			width: 7.5rem !important;
+		}
+	}
+
+	@media (min-width: 48em) {
+		.about-corner--tl {
+			left: -2.6rem;
+			right: auto !important;
+		}
+
+		.about-doodle-wrap.about-corner--tr {
+			top: -2.8rem;
+			right: -2.6rem;
+		}
+	}
+
+	.about-doodle-wrap :global(.about-corner-pic--pencil) {
+		width: 11rem;
+		animation: about-pencil-turn 5s ease-in-out infinite alternate;
+	}
+
+	.about-doodle-wrap :global(.about-corner-pic--laptop) {
+		width: 9.5rem;
+		animation: about-laptop-bob 6s ease-in-out infinite alternate;
+	}
+
+	@keyframes about-pencil-turn {
+		from {
+			rotate: -52deg;
+		}
+		to {
+			rotate: -30deg;
+		}
+	}
+
+	@keyframes about-laptop-bob {
+		from {
+			rotate: -5deg;
+			translate: -50% -44%;
+		}
+		to {
+			rotate: 3deg;
+			translate: -50% -56%;
+		}
 	}
 
 	.about-doodle path,
@@ -1555,6 +1630,20 @@ const skillReelRows = [
 		color: #ff4d8d;
 	}
 
+	/* Colour behind the grey cut-out: a mint circle, a teal one and a
+	   small cyan one, like the CV. */
+	.hero-blob--mint {
+		fill: #8ff0dc;
+	}
+
+	.hero-blob--teal {
+		fill: #1fae9a;
+	}
+
+	.hero-blob--cyan {
+		fill: #7cf5df;
+	}
+
 	.hero-star path {
 		fill: none;
 		stroke: #ff4d8d;
@@ -1567,7 +1656,7 @@ const skillReelRows = [
 		left: 6%;
 		top: -6%;
 		display: flex;
-		align-items: flex-end;
+		align-items: flex-start;
 		gap: 0.2em;
 		margin: 0;
 		font-family: "Caveat", cursive;
@@ -1579,9 +1668,11 @@ const skillReelRows = [
 		transform: rotate(-6deg);
 	}
 
+	/* The arrow curls down onto me. */
 	.hero-note-arrow {
-		width: 2.4em;
-		height: 1.6em;
+		width: 2.6em;
+		height: 2em;
+		margin-top: 0.35em;
 		overflow: visible;
 	}
 

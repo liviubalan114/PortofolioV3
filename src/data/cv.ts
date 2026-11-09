@@ -10,7 +10,7 @@ export const cv = {
     bigName: ["Balan", "Liviu"],
     headline: "UX & visual designer",
     location: "Based in Belgium · from Romania",
-    availability: "Open for internship",
+    availability: "Looking for an internship",
     // Small line under the availability tag. Empty ("") = hidden.
     availableFrom: "Feb 2027",
     // Stickers slapped on the sheet (colour: "pink" | "mint" | "white").
@@ -21,10 +21,10 @@ export const cv = {
     profile:
         "Hello! I'm a third-year Digital Design & Development student at Howest University of Applied Sciences in Kortrijk, Belgium, focusing on **experience design and visual design**. Next to that, I love bringing things to life with motion in After Effects, and lately I've been getting into 3D in Blender.",
 
-    // The fun picture in the round porthole. Put the image in
-    // src/assets/cv/ and write its file name here, e.g. "fun.jpg".
-    // Leave empty ("") to show the placeholder.
-    photo: "cv-photo.jpg",
+    // My photo: a cut-out PNG with the white edge baked in. Put the image
+    // in src/assets/cv/ and write its file name here. Leave empty ("") for
+    // no photo.
+    photo: "cv-photo.png",
     photoAlt: "Liviu",
 
     // The downloadable PDF, made from this page by `npm run cv:pdf`

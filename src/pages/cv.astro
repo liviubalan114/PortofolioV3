@@ -2,7 +2,7 @@
 // CV page: a short white surface with Back / Download, the wave, then the
 // CV as a sheet floating in the water. The sheet is its own little dive:
 // the giant name sits on a waterline (the bottom half of the letters is
-// underwater), the porthole photo floats half-submerged on it, stickers are
+// underwater), my photo is a cut-out sticker in the water, stickers are
 // slapped on, the journey hangs on a pink fishing line and each language is
 // a water bar with a fishing float at its level. All the text lives in
 // src/data/cv.ts; `npm run cv:pdf` prints this page into the downloadable
@@ -18,7 +18,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const siteUrl = new URL(base.endsWith("/") ? base : `${base}/`, Astro.site);
 const siteLabel = siteUrl.host + siteUrl.pathname.replace(/\/$/, "");
 
-// The porthole photo: any image dropped in src/assets/cv/.
+// My photo (a cut-out with a white edge): any image dropped in src/assets/cv/.
 const photos = import.meta.glob<{ default: ImageMetadata }>(
     "../assets/cv/*.{jpg,jpeg,png,webp,avif}",
     { eager: true },
@@ -135,8 +135,15 @@ const pdfName = cv.pdf.split("/").pop();
                     <header class="cv-hero">
                         {cv.availability && (
                             <p class="cv-availability">
-                                {parts(cv.availability).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}
-                                {cv.availableFrom && <span class="cv-availability-when">{cv.availableFrom}</span>}
+                                <span class="cv-availability-body">
+                                    <span class="cv-availability-what">
+                                        {parts(cv.availability).map((p) => (p.ph ? <span class="cv-ph">{p.t}</span> : p.t))}
+                                    </span>
+                                    {cv.availableFrom && <span class="cv-availability-when">{cv.availableFrom}</span>}
+                                </span>
+                                <svg class="cv-availability-doodle" viewBox="0 0 220 60" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M-12 14 L-26 4 M-14 32 L-30 33 M-12 50 L-25 60 M226 -4 L236 -16" />
+                                </svg>
                             </p>
                         )}
 
@@ -177,33 +184,24 @@ const pdfName = cv.pdf.split("/").pop();
                                     </p>
                                 </section>
                             </div>
-                            <!-- Porthole with a photo of me, in the water next to the text -->
-                            <figure class="cv-porthole">
-                                <span class="cv-porthole-bob">
-                                <span class="cv-porthole-ring" aria-hidden="true">
-                                    {Array.from({ length: 8 }, (_, i) => (
-                                        <i style={`--a:${i * 45}deg`} />
-                                    ))}
-                                </span>
-                                <span class="cv-porthole-glass">
-                                    {
-                                        photo ? (
-                                            <Image
-                                                src={photo}
-                                                alt={cv.photoAlt}
-                                                widths={[320, 640]}
-                                                sizes="15rem"
-                                            />
-                                        ) : (
-                                            <span class="cv-porthole-empty">
-                                                Photo
-                                                <br />
-                                                here
-                                            </span>
-                                        )
-                                    }
-                                </span>
-                                </span>
+                            <!-- Me as a cut-out sticker, on light circles at the bottom of the band -->
+                            <figure class="cv-portrait">
+                                <span class="cv-portrait-blob cv-portrait-blob--a" aria-hidden="true"></span>
+                                <span class="cv-portrait-blob cv-portrait-blob--b" aria-hidden="true"></span>
+                                <svg class="cv-portrait-lines" viewBox="0 0 40 60" aria-hidden="true">
+                                    <path d="M10 6 L24 15 M3 30 L23 28 M9 53 L24 42" />
+                                </svg>
+                                {
+                                    photo && (
+                                        <Image
+                                            class="cv-portrait-img"
+                                            src={photo}
+                                            alt={cv.photoAlt}
+                                            widths={[480, 960]}
+                                            sizes="17rem"
+                                        />
+                                    )
+                                }
                             </figure>
                             {cv.stickers.length > 0 && (
                                 <ul class="cv-stickers">
@@ -734,92 +732,66 @@ const pdfName = cv.pdf.split("/").pop();
         }
     }
 
-    /* Porthole with my photo, in the water next to the text. */
-    .cv-porthole {
+    /* Me as a cut-out sticker (the white edge is in the image), standing
+       on the bottom of the band with two light circles behind. */
+    .cv-portrait {
         position: relative;
         z-index: 4;
         justify-self: center;
-        width: clamp(8.5rem, 34vw, 11rem);
-        aspect-ratio: 1;
-        margin: 1.5rem 0 0;
+        align-self: end;
+        width: min(15rem, 72vw);
+        margin: 2rem 0 0;
     }
 
-    .cv-porthole-bob {
-        position: absolute;
-        inset: 0;
-        animation: cv-bob 5s ease-in-out infinite alternate;
-    }
-
-    @keyframes cv-bob {
-        from {
-            transform: translateY(-0.3rem) rotate(-3deg);
-        }
-        to {
-            transform: translateY(0.35rem) rotate(3deg);
-        }
-    }
-
-    .cv-porthole-ring {
-        position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        background: linear-gradient(145deg, #ff7aa8, #ff4d8d 55%, #d9306f);
-        box-shadow:
-            0 1.25rem 2.5rem rgba(0, 0, 0, 0.3),
-            inset 0 0.25rem 0.4rem rgba(255, 255, 255, 0.35);
-    }
-
-    .cv-porthole-ring i {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 7%;
-        height: 7%;
-        border-radius: 50%;
-        background: radial-gradient(circle at 35% 30%, #fff, #ffd3e3 45%, #e04580);
-        transform: translate(-50%, -50%) rotate(var(--a)) translateY(-460%);
-    }
-
-    .cv-porthole-glass {
-        position: absolute;
-        inset: 13%;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        border-radius: 50%;
-        background: radial-gradient(circle at 35% 30%, #2fd0b6, #0a4a48 75%);
-        box-shadow: inset 0 0 0 0.3rem rgba(255, 255, 255, 0.85);
-    }
-
-    .cv-porthole-glass :global(img) {
+    .cv-portrait-img {
+        position: relative;
+        display: block;
         width: 100%;
-        height: 100%;
-        object-fit: cover;
+        height: auto;
     }
 
-    .cv-porthole-glass::after {
-        content: "";
+    .cv-portrait-blob {
         position: absolute;
-        inset: 0;
         border-radius: 50%;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), transparent 40%);
-        pointer-events: none;
+        background: #8ff0dc;
     }
 
-    .cv-porthole-empty {
-        font-family: var(--case-mono);
-        font-size: clamp(0.5rem, 1.1vw, 0.68rem);
-        letter-spacing: 0.1em;
-        line-height: 1.5;
-        text-align: center;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.9);
+    .cv-portrait-blob--a {
+        left: -26%;
+        bottom: -36%;
+        width: 62%;
+        aspect-ratio: 1;
+    }
+
+    .cv-portrait-blob--b {
+        left: 34%;
+        bottom: -50%;
+        width: 102%;
+        aspect-ratio: 1;
+    }
+
+    /* Three little "look here" strokes next to my head. */
+    .cv-portrait-lines {
+        position: absolute;
+        top: 13%;
+        left: 15%;
+        width: 9%;
+        overflow: visible;
+    }
+
+    .cv-portrait-lines path,
+    .cv-availability-doodle path {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 3.2;
+        stroke-linecap: round;
     }
 
     /* The sea under the name continues as a band across the sheet. */
     .cv-band {
         position: relative;
         display: grid;
+        overflow: clip;
         margin: -1px calc(-1 * var(--cv-pad)) 0;
         padding: clamp(2rem, 4.5vw, 2.75rem) var(--cv-pad) 0;
         color: #fff;
@@ -841,33 +813,55 @@ const pdfName = cv.pdf.split("/").pop();
         color: rgba(255, 255, 255, 0.85);
     }
 
-    /* Availability: a little tag up in the white, next to the name. */
+    /* Availability: a white pill, a little tilted, with doodle strokes. */
     .cv-availability {
-        display: inline-block;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
         margin: 0 0 1.5rem;
-        padding: 0.55rem 0.9rem;
-        font-size: 0.9rem;
+        padding: 0.6rem 1.4rem;
+        font-size: 0.95rem;
         font-weight: 700;
-        line-height: 1.3;
+        line-height: 1.2;
         color: var(--case-ink);
-        background: var(--case-accent);
-        border-radius: 0.4rem;
+        background: #fff;
+        border: 0.13rem solid var(--cv-sea);
+        border-radius: 999px !important;
+        box-shadow: 0 0.5rem 1.2rem rgba(7, 59, 56, 0.14);
+        rotate: -3deg;
+    }
+
+    .cv-availability-body {
+        display: grid;
+        gap: 0.3rem;
     }
 
     .cv-availability-when {
-        display: block;
-        margin-top: 0.2rem;
-        font-family: var(--case-mono);
-        font-size: 0.72em;
-        font-weight: 400;
-        letter-spacing: 0.04em;
-        text-align: right;
+        justify-self: end;
+        font-size: 0.85em;
+        letter-spacing: 0.02em;
     }
 
     .cv-availability .cv-ph {
         color: var(--case-ink);
         background: transparent;
         border-bottom-color: var(--case-ink);
+    }
+
+    .cv-availability-doodle {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+    }
+
+    .cv-availability-doodle path {
+        stroke: var(--cv-sea);
+        stroke-width: 2.6;
+        vector-effect: non-scaling-stroke;
     }
 
     .cv-availability-dot {
@@ -881,6 +875,17 @@ const pdfName = cv.pdf.split("/").pop();
 
     /* Without stickers hanging off it, the band needs its own bottom. */
     .cv-band:not(:has(.cv-stickers)) {
+        padding-bottom: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    /* With my photo, the text keeps that space instead, so the photo
+       stands right on the bottom edge (no negative margins: the PDF
+       printer ignores those here). */
+    .cv-band:has(.cv-portrait):not(:has(.cv-stickers)) {
+        padding-bottom: 0;
+    }
+
+    .cv-band:has(.cv-portrait):not(:has(.cv-stickers)) .cv-band-text {
         padding-bottom: clamp(1.25rem, 3vw, 2rem);
     }
 
@@ -1560,13 +1565,12 @@ const pdfName = cv.pdf.split("/").pop();
         }
     }
 
-    /* The CV itself is still: no rolling waterline, bobbing porthole,
+    /* The CV itself is still: no rolling waterline,
        swinging hook, rising bubbles or filling tubes. */
     .cv-tide,
     .cv-wet,
     .cv-wet .cv-l,
     .cv-rise i,
-    .cv-porthole-bob,
     .cv-journey-hook,
     .cv-tube-water::before,
     .cv-bubbles li {
@@ -1625,9 +1629,9 @@ const pdfName = cv.pdf.split("/").pop();
             font-size: 0.85rem;
         }
 
-        .cv-porthole {
-            width: 9.6rem;
-            margin: 0;
+        .cv-portrait {
+            width: 19rem;
+            margin: -2.2rem 0 0;
         }
 
         /* One line of name: the waterline sits a little higher on it. */
@@ -1649,10 +1653,11 @@ const pdfName = cv.pdf.split("/").pop();
             padding-bottom: 0.2rem;
         }
 
-        .cv-band .cv-porthole {
+        .cv-band .cv-portrait {
             grid-column: 2;
             grid-row: 1;
-            justify-self: center;
+            justify-self: end;
+            margin-right: 1rem;
         }
 
         .cv-headline {
@@ -1693,8 +1698,12 @@ const pdfName = cv.pdf.split("/").pop();
             padding-bottom: 1.4rem;
         }
 
+        .cv-band:has(.cv-portrait):not(:has(.cv-stickers)) .cv-band-text {
+            padding-bottom: 1.4rem;
+        }
+
         .cv-hero:not(:has(.cv-stickers)) + .cv-body {
-            padding-top: 2rem;
+            padding-top: 1.4rem;
         }
 
         /* Any spare height on the page is shared out around the sections
@@ -1920,7 +1929,7 @@ const pdfName = cv.pdf.split("/").pop();
             transition: none !important;
         }
 
-        .cv-porthole,
+        .cv-portrait,
         .cv-sticker,
         .cv-dry .cv-l,
         .cv-wet .cv-l {
@@ -1929,15 +1938,13 @@ const pdfName = cv.pdf.split("/").pop();
 
         /* Soft (blurred) shadows turn into grey boxes in some PDF viewers
            (e.g. Preview on Mac): no shadows in the PDF. */
-        .cv-porthole-ring,
-        .cv-porthole-glass,
+        .cv-availability,
         .cv-sticker,
         .cv-medal,
         .cv-bubbles li {
             box-shadow: none !important;
         }
 
-        .cv-porthole-glass::after,
         .cv-tube-water::before {
             display: none;
         }
@@ -1987,7 +1994,7 @@ const pdfName = cv.pdf.split("/").pop();
        Depth and categories
        The page goes deeper as you read down: surface (name), light
        water (Skills), deeper water (Languages), deep water (Tools), the
-       seabed (links). Pink only marks things: hook, dots, porthole.
+       seabed (links). Pink only marks things: hook, dots, chips.
        Skills and Tools share their category colours.
        ================================================================ */
     .cv-sheet {

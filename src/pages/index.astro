@@ -2,23 +2,19 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import AboutPhoto from "../components/AboutPhoto.astro";
 import { getCollection } from "astro:content";
 import type { ImageMetadata } from "astro";
 import liviuFace from "../assets/Liviu.png";
 import { featuredSlugs } from "../data/featured";
 import { softwareRowA, softwareRowB, skills } from "../data/skills";
 
-// Photos for the three About story stops (art school, Howest, now). Put an
-// image in src/assets, import it, and fill a slot, e.g.
-//   import artSchool from "../assets/art-school.jpg";
-//   { src: artSchool, alt: "Me at art school in Romania" }
-// An empty slot shows a blank frame.
-const storyPhotos: ({ src: ImageMetadata; alt: string } | undefined)[] = [
-	undefined,
-	undefined,
-	undefined,
-];
+// Photos for the About stops, each with a pink handwritten note.
+import textileProject from "../assets/about/textile-project.jpg";
+import graduation from "../assets/about/graduation.jpg";
+
+// A small hand-drawn arrow, used by the notes next to the name and photos.
+const noteArrow = "M74,10 C52,6 26,14 12,46";
+const noteArrowHead = "M5,34 L12,46 L24,40";
 
 // Featured section on the homepage -- pinned to specific slugs (in the
 // order set in src/data/featured.ts) rather than relying on collection read
@@ -207,11 +203,21 @@ const skillReelRows = [
 								</p>
 							</div>
 						</div>
-						<AboutPhoto
-							photo={storyPhotos[0]}
-							caption="Art school, Romania"
-							tilt={5}
-						/>
+						<figure class="about-photo about-snap" data-tilt="4" style="--tilt:4deg">
+							<Image
+								src={textileProject}
+								alt="Me sitting on a sofa covered in my own teal and mint printed textiles"
+								widths={[420, 840]}
+								sizes="20rem"
+							/>
+							<figcaption class="about-note">
+								<svg class="about-note-arrow" viewBox="0 0 80 60" aria-hidden="true"
+								><path d={noteArrow}></path><path d={noteArrowHead}></path></svg
+							><span class="about-note-text"
+									>sitting on my own work<br />(my final-year textile project)</span
+								>
+							</figcaption>
+						</figure>
 					</div>
 
 					<div class="about-stop" data-side="right">
@@ -238,11 +244,19 @@ const skillReelRows = [
 								</p>
 							</div>
 						</div>
-						<AboutPhoto
-							photo={storyPhotos[1]}
-							caption="Howest, Kortrijk"
-							tilt={-4}
-						/>
+						<figure class="about-photo about-snap about-snap--tall" data-tilt="-3" style="--tilt:-3deg">
+							<Image
+								src={graduation}
+								alt="Me on my graduation day, holding my graduation cap"
+								widths={[320, 640]}
+								sizes="15rem"
+							/>
+							<figcaption class="about-note">
+								<svg class="about-note-arrow" viewBox="0 0 80 60" aria-hidden="true"
+								><path d={noteArrow}></path><path d={noteArrowHead}></path></svg
+							><span class="about-note-text">me on my graduation day</span>
+							</figcaption>
+						</figure>
 					</div>
 
 					<div class="about-stop" data-side="left">
@@ -280,11 +294,17 @@ const skillReelRows = [
 								</p>
 							</div>
 						</div>
-						<AboutPhoto
-							photo={storyPhotos[2]}
-							caption="Me, now"
-							tilt={3}
-						/>
+						<ul class="about-photo about-list" data-tilt="0" aria-label="What I do now">
+							{["UX", "visual design", "motion"].map((item) => (
+								<li>
+									<svg class="about-list-arrow" viewBox="0 0 60 30" aria-hidden="true">
+										<path d="M4,16 C18,12 32,18 50,14"></path>
+										<path d="M42,6 L52,14 L41,22"></path>
+									</svg>
+									{item}
+								</li>
+							))}
+						</ul>
 					</div>
 				</div>
 
@@ -914,6 +934,104 @@ const skillReelRows = [
 		stroke-width: 3.5;
 		stroke-linecap: round;
 		stroke-linejoin: round;
+	}
+
+	/* --- About photos: no frames, just the photo and a pink note ------- */
+	.about-snap {
+		position: relative;
+		width: min(20rem, 74vw);
+		margin: 0;
+		transform: rotate(var(--tilt));
+	}
+
+	.about-snap--tall {
+		width: min(15rem, 60vw);
+	}
+
+	.about-snap :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 1rem;
+		box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.3);
+	}
+
+	.about-note {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.15em;
+		margin: 0.35rem 0 0 0.6rem;
+		font-family: "Caveat", cursive;
+		font-size: clamp(1.2rem, 2vw, 1.55rem);
+		font-weight: 700;
+		line-height: 1.05;
+		color: var(--dive-fun-pink);
+		transform: rotate(-3deg);
+	}
+
+	/* Points up into the photo. */
+	.about-note-arrow {
+		flex-shrink: 0;
+		width: 2.1em;
+		height: 1.6em;
+		margin-top: -0.7em;
+		overflow: visible;
+		transform: scaleY(-1);
+	}
+
+	.about-note-arrow path,
+	.about-list-arrow path {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.about-note-text {
+		padding-top: 0.35em;
+	}
+
+	/* "Now": what I'm into, as a scribbled list. */
+	.about-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-family: "Caveat", cursive;
+		font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+		font-weight: 700;
+		line-height: 1.1;
+		color: var(--dive-fun-pink);
+		transform: rotate(-3deg);
+	}
+
+	.about-list li {
+		display: flex;
+		align-items: center;
+		gap: 0.35em;
+	}
+
+	.about-list li:nth-child(2) {
+		margin-left: 0.6em;
+	}
+
+	.about-list li:nth-child(3) {
+		margin-left: 0.25em;
+	}
+
+	.about-list-arrow {
+		flex-shrink: 0;
+		width: 1.4em;
+		height: 0.7em;
+		overflow: visible;
+	}
+
+	/* Phones: the list sits below the text, not tucked under it. */
+	.about-stop .about-list {
+		margin: 1.75rem 0 0 1.5rem;
 	}
 
 	/* Phones: no room on the right, so the note sits above the name. */

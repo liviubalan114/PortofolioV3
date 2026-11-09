@@ -402,6 +402,17 @@ if (aboutSection) {
                     duration: 1.3,
                     ease: "elastic.out(1, 0.5)",
                 }, 0.45);
+            // The pink notes' arrows scribble themselves in after the photo.
+            const scribbles = stop.querySelectorAll(
+                ".about-note-arrow path, .about-list-arrow path",
+            );
+            if (scribbles.length)
+                tl.fromTo(
+                    scribbles,
+                    { drawSVG: "0%" },
+                    { drawSVG: "100%", duration: 0.4, ease: "power2.inOut", stagger: 0.12 },
+                    1.1,
+                );
             if (markLine)
                 tl.fromTo(
                     markLine,

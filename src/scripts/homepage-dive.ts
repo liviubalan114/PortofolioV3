@@ -21,6 +21,86 @@ function onSiteRevealed(callback: () => void) {
     else window.addEventListener("site:revealed", callback, { once: true });
 }
 
+// --- Phones: fit the hook line between the tagline and my hat -------------
+// On a phone the name, the tagline and the ship all move with the screen
+// height, so a hook line at a fixed spot either cut through "deep dive." or
+// left a big empty loop. Instead it's measured: the top of the line hangs
+// just under the tagline and its tail ends behind my hat. It's mirrored, so
+// the loop swings out to the right and leaves the "UX & visual designer"
+// note on the left alone.
+const HOOK_VIEWBOX = { x: 20, y: 45, w: 520 }; // matches .hero-hook-svg
+const COLLAGE_VIEWBOX_W = 1000; // matches .hero-collage-svg
+const HAT = { x: 500, y: 70 }; // the top of my hat, in collage units
+
+function layoutHeroHook() {
+    const section = document.getElementById("home");
+    const hook = section?.querySelector<HTMLElement>(".hero-hook");
+    const path = hook?.querySelector<SVGPathElement>(".hero-hook-path");
+    const tagline = section?.querySelector<HTMLElement>(".hero-tagline");
+    const collage = section?.querySelector<HTMLElement>(".hero-collage");
+    if (!section || !hook || !path || !tagline || !collage) return;
+
+    if (!window.matchMedia("(max-width: 47.99em)").matches) {
+        hook.removeAttribute("style");
+        return;
+    }
+
+    const sectionRect = section.getBoundingClientRect();
+    const collageRect = collage.getBoundingClientRect();
+    const collageScale = collageRect.width / COLLAGE_VIEWBOX_W;
+    const hat = {
+        x: collageRect.left - sectionRect.left + HAT.x * collageScale,
+        y: collageRect.top - sectionRect.top + HAT.y * collageScale,
+    };
+
+    // offsetTop, not the rect: the tagline is still mid-entrance when this
+    // first runs. "dive." hangs about 0.9em below the line.
+    const fontSize = parseFloat(getComputedStyle(tagline).fontSize);
+    const tagBottom =
+        offsetWithin(tagline, section).y + tagline.offsetHeight + fontSize * 0.9;
+
+    const box = path.getBBox();
+    const tail = path.getPointAtLength(0);
+    const tailFromTop = tail.y - box.y;
+    // Mirrored: what's left of the tail in the drawing ends up on the right.
+    const tailToRight = tail.x - box.x;
+    const tailFromLeft = box.x + box.width - tail.x;
+
+    const gutter = 12;
+    // As big as the gap allows, but the loop must stay on screen...
+    const maxScale = Math.min(
+        (hat.x - gutter) / tailFromLeft,
+        (sectionRect.width - gutter - hat.x) / tailToRight,
+        256 / HOOK_VIEWBOX.w,
+    );
+    // ...and never so small it turns into a scribble. On short screens the
+    // tail then just runs further down, behind me.
+    const minScale = Math.min(maxScale, 130 / tailFromTop);
+    const fitScale = (hat.y - (tagBottom + gutter)) / tailFromTop;
+    const scale = Math.max(minScale, Math.min(maxScale, fitScale));
+
+    // Tail at the hat, unless the gap was too small to fit: then the top
+    // stays under the tagline and the tail tucks in behind me.
+    const top = Math.max(hat.y - tailFromTop * scale, tagBottom + gutter);
+    const svgTop = top - (box.y - HOOK_VIEWBOX.y) * scale;
+    const width = HOOK_VIEWBOX.w * scale;
+    const svgLeft = hat.x - width + (tail.x - HOOK_VIEWBOX.x) * scale;
+
+    hook.style.top = `${svgTop}px`;
+    hook.style.left = `${svgLeft}px`;
+    hook.style.width = `${width}px`;
+    hook.style.transform = "scaleX(-1)";
+}
+
+layoutHeroHook();
+document.fonts?.ready.then(layoutHeroHook);
+window.addEventListener("load", layoutHeroHook);
+let hookResize = 0;
+window.addEventListener("resize", () => {
+    cancelAnimationFrame(hookResize);
+    hookResize = requestAnimationFrame(layoutHeroHook);
+});
+
 // --- Hero entrance: text rises in and the hook line draws itself ----------
 // Built paused (so the hidden start state applies straight away, under the
 // preloader) and played the moment the page is revealed.

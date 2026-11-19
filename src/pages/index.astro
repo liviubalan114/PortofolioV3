@@ -1784,6 +1784,15 @@ const skillReelRows = [
 		transform: rotate(-6deg);
 	}
 
+	/* A white edge, so the pink line reads as running behind the note. */
+	.hero-note-text {
+		text-shadow:
+			0 0 0.12em #fff,
+			0 0 0.12em #fff,
+			0 0 0.25em #fff,
+			0 0 0.25em #fff;
+	}
+
 	/* The arrow curls down onto me. */
 	.hero-note-arrow {
 		width: 2.6em;
@@ -1872,12 +1881,25 @@ const skillReelRows = [
 		color: rgba(7, 59, 56, 0.75);
 	}
 
+	/* In front of the waves, which used to half cover it. */
 	.dive-section--home .dive-cue {
+		z-index: 3;
 		color: rgba(7, 59, 56, 0.65);
 	}
 
 	.dive-section--home .dive-cue i {
 		background: linear-gradient(180deg, rgba(7, 59, 56, 0.7), transparent);
+	}
+
+	/* Phones: it sits on the water, so white reads better. */
+	@media (max-width: 47.99em) {
+		.dive-section--home .dive-cue {
+			color: rgba(255, 255, 255, 0.9);
+		}
+
+		.dive-section--home .dive-cue i {
+			background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), transparent);
+		}
 	}
 
 	/* ------------------------------------------------------------------ */
